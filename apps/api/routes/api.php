@@ -31,6 +31,7 @@ use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ParcoursController;
 use App\Http\Controllers\QuestionsFrequentesController;
 use App\Http\Controllers\TemoignagesController;
@@ -69,6 +70,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/moi', [CompteController::class, 'destroy'])->name('moi.supprimer');
 
     Route::get('/referentiel', [ParcoursController::class, 'referentiel'])->name('referentiel');
+    Route::get('/moi/notifications', [NotificationController::class, 'index'])->name('notifications');
+    Route::post('/moi/notifications/tout-lire', [NotificationController::class, 'toutLire'])
+        ->name('notifications.tout-lire');
+    Route::post('/moi/notifications/{id}/lue', [NotificationController::class, 'lire'])
+        ->whereUuid('id')
+        ->name('notifications.lue');
+
     Route::get('/moi/parcours', [ParcoursController::class, 'show'])->name('parcours');
     Route::put('/moi/parcours', [ParcoursController::class, 'update'])->name('parcours.modifier');
     Route::get('/catalogue', CatalogueController::class)->name('catalogue');

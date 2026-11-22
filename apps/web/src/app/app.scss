@@ -150,11 +150,25 @@
   min-height: 2.75rem;
 }
 
+/* Cloche des notifications : à côté du bouton menu sur téléphone, après le menu sur grand écran. */
+.cloche-hote {
+  margin-inline: auto 0.5rem;
+}
+
 /* ---------- Grand écran ---------- */
 
 @media (min-width: 72rem) {
   .burger {
     display: none;
+  }
+
+  .menu {
+    order: 1;
+  }
+
+  .cloche-hote {
+    order: 2;
+    margin-inline: 0.75rem 0;
   }
 
   .menu {

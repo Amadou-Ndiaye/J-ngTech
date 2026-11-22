@@ -57,7 +57,7 @@ Analyse du 22/11/2026 de `specs/prompt-master.md` (sections 1 à 7.D) par rappor
 | #   | Étape                                                                                              | État    |
 | --- | -------------------------------------------------------------------------------------------------- | ------- |
 | P1  | Tableau de bord : en-tête (initiale, parcours, statut), cours en cartes, continuer, nouveaux cours | fait    |
-| P2  | Notifications internes                                                                             | à faire |
+| P2  | Notifications internes                                                                             | fait    |
 | P3  | Inscription et connexion par téléphone ou e-mail                                                   | à faire |
 | P4  | Profil académique : année scolaire, diplôme, type d'établissement, historique, UE                  | à faire |
 | P5  | Analyse Xarala avec captures ; accueil (cours populaires, cours gratuits) ; cartes distinctes      | à faire |

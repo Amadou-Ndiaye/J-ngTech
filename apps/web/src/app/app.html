@@ -6,6 +6,10 @@
       <app-logo />
     </a>
 
+    @if (auth.estConnecte() && !auth.estAdmin()) {
+      <app-cloche class="cloche-hote" />
+    }
+
     <button
       type="button"
       class="burger"

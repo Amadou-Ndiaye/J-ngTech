@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Notifications\AvisInterne;
+use App\Services\Notifications;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +22,26 @@ class Abonnement extends Model
 
     /** @var array<string, string> */
     protected $casts = ['debut' => 'date', 'fin' => 'date'];
+
+    /** L'élève est prévenu dans le site dès que l'administrateur active son Premium. */
+    protected static function booted(): void
+    {
+        static::created(function (Abonnement $abonnement) {
+            $fin = $abonnement->fin->toDateString();
+
+            if ($fin < now()->toDateString() || $abonnement->user === null) {
+                return;
+            }
+
+            $abonnement->user->notify(new AvisInterne(
+                AvisInterne::PREMIUM_ACTIVE,
+                'Votre Premium est activé',
+                'Toutes les leçons et tous les exercices sont ouverts jusqu’au '.Notifications::dateCourte($fin).'.',
+                '/catalogue',
+                ['fin' => $fin],
+            ));
+        });
+    }
 
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo

@@ -47,6 +47,7 @@ class CompteController extends Controller
         DB::transaction(function () use ($utilisateur) {
             // On efface aussi toutes ses sessions ouvertes (autres appareils compris).
             DB::table('sessions')->where('user_id', $utilisateur->id)->delete();
+            $utilisateur->notifications()->delete();
             $utilisateur->delete();
         });
 

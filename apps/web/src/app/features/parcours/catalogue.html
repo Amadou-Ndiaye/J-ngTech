@@ -77,6 +77,29 @@
           Aucun cours n'est encore disponible pour votre parcours. Les contenus sont ajoutés
           progressivement : revenez bientôt.
         </p>
+      } @else if (groupesUe().length > 0) {
+        @for (groupe of groupesUe(); track groupe.titre) {
+          <div class="ue">
+            <h3>
+              {{ groupe.titre }}
+              @if (groupe.detail) {
+                <span class="ue__detail">· {{ groupe.detail }}</span>
+              }
+            </h3>
+            <ul class="grille">
+              @for (matiere of groupe.matieres; track matiere.id) {
+                <li>
+                  <app-carte-mon-cours
+                    [cours]="matiere"
+                    [image]="image()"
+                    [precision]="precision(matiere)"
+                    [premiumActif]="premiumJusquAu() !== null"
+                  />
+                </li>
+              }
+            </ul>
+          </div>
+        }
       } @else {
         <ul class="grille">
           @for (matiere of cat.matieres; track matiere.id) {

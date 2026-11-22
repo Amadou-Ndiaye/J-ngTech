@@ -5,6 +5,7 @@ namespace App\Http\Requests\Admin;
 use App\Models\Cycle;
 use App\Models\Niveau;
 use App\Models\Programme;
+use App\Models\UniteEnseignement;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
@@ -25,6 +26,7 @@ class ProgrammeRequest extends FormRequest
             'niveau_id' => ['required', 'integer', 'exists:niveaux,id'],
             'serie_id' => ['nullable', 'integer', 'exists:series,id'],
             'filiere_id' => ['nullable', 'integer', 'exists:filieres,id'],
+            'unite_enseignement_id' => ['nullable', 'integer', 'exists:unites_enseignement,id'],
             'semestre' => ['nullable', 'integer', 'between:1,12'],
             'credits' => ['nullable', 'integer', 'between:1,60'],
         ];
@@ -36,6 +38,7 @@ class ProgrammeRequest extends FormRequest
         return [
             fn (Validator $validator) => $this->verifierReglesDuCycle($validator),
             fn (Validator $validator) => $this->verifierDoublon($validator),
+            fn (Validator $validator) => $this->verifierUnite($validator),
         ];
     }
 
@@ -70,10 +73,35 @@ class ProgrammeRequest extends FormRequest
             return;
         }
 
-        foreach (['filiere_id', 'semestre', 'credits'] as $champ) {
+        foreach (['filiere_id', 'unite_enseignement_id', 'semestre', 'credits'] as $champ) {
             if ($this->filled($champ)) {
                 $validator->errors()->add($champ, $interdit);
             }
+        }
+    }
+
+    /**
+     * L'UE doit correspondre au module : même niveau, même semestre,
+     * et UE commune ou de la même filière.
+     */
+    private function verifierUnite(Validator $validator): void
+    {
+        if ($validator->errors()->isNotEmpty() || ! $this->filled('unite_enseignement_id')) {
+            return;
+        }
+
+        $ue = UniteEnseignement::find($this->integer('unite_enseignement_id'));
+        $filiere = $this->filled('filiere_id') ? $this->integer('filiere_id') : null;
+
+        $correspond = $ue->niveau_id === $this->integer('niveau_id')
+            && $ue->semestre === $this->integer('semestre')
+            && ($ue->filiere_id === null || $ue->filiere_id === $filiere);
+
+        if (! $correspond) {
+            $validator->errors()->add(
+                'unite_enseignement_id',
+                'Cette UE ne correspond pas au niveau, au semestre ou à la filière du module.',
+            );
         }
     }
 

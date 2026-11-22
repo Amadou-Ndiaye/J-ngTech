@@ -5,6 +5,9 @@
     <p class="alerte" role="alert">{{ e.message }}</p>
   } @else if (page(); as m) {
     <h1>{{ m.matiere }}</h1>
+    @if (m.ue) {
+      <p class="aide">{{ m.ue }}</p>
+    }
     <p>
       {{ m.niveau }}
       @if (m.semestre) {

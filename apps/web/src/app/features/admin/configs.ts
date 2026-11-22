@@ -232,6 +232,7 @@ export const PROGRAMMES: ConfigRessource = {
     { libelle: 'Série / Filière', valeur: seriesOuFiliere },
     { libelle: 'Semestre', valeur: (p) => texte(p, 'semestre') },
     { libelle: 'Crédits', valeur: (p) => texte(p, 'credits') },
+    { libelle: 'UE', valeur: (p) => texte(p, 'unite_enseignement') },
   ],
   champs: [
     {
@@ -290,6 +291,78 @@ export const PROGRAMMES: ConfigRessource = {
       max: 60,
       visibleSi: auSuperieur,
     },
+    {
+      cle: 'unite_enseignement_id',
+      libelle: 'Unité d’enseignement (UE)',
+      type: 'choix',
+      aide: 'Facultatif. L’UE doit avoir le même niveau et le même semestre que le module.',
+      options: {
+        endpoint: 'unites-enseignement',
+        libelle: (u) =>
+          `${texte(u, 'niveau')} · S${texte(u, 'semestre')} · ${texte(u, 'intitule')}` +
+          (texte(u, 'filiere') ? ` (${texte(u, 'filiere')})` : ''),
+      },
+      visibleSi: auSuperieur,
+    },
+  ],
+};
+
+export const UNITES_ENSEIGNEMENT: ConfigRessource = {
+  titre: 'Unités d’enseignement',
+  singulier: 'unité d’enseignement',
+  endpoint: 'unites-enseignement',
+  description:
+    'Supérieur : une UE regroupe les modules d’un semestre (ex. « UE1 – Mathématiques fondamentales »). Rattachez ensuite chaque module à son UE dans « Programme ».',
+  nomElement: (u) => texte(u, 'intitule'),
+  colonnes: [
+    { libelle: 'Niveau', valeur: (u) => texte(u, 'niveau') },
+    { libelle: 'Semestre', valeur: (u) => `S${texte(u, 'semestre')}` },
+    { libelle: 'UE', valeur: (u) => texte(u, 'intitule') },
+    { libelle: 'Filière', valeur: (u) => texte(u, 'filiere') || 'Commune' },
+    { libelle: 'Crédits', valeur: (u) => texte(u, 'credits') },
+    { libelle: 'Modules', valeur: (u) => texte(u, 'nombre_modules') },
+  ],
+  champs: [
+    {
+      cle: 'niveau_id',
+      libelle: 'Niveau',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'niveaux',
+        libelle: (n) => `${texte(n, 'libelle')} (${texte(n, 'cycle', 'libelle')})`,
+      },
+    },
+    {
+      cle: 'semestre',
+      libelle: 'Semestre',
+      type: 'nombre',
+      obligatoire: true,
+      min: 1,
+      max: 10,
+      aide: 'L1 : S1 ou S2, L2 : S3 ou S4, L3 : S5 ou S6, M1 : S7 ou S8, M2 : S9 ou S10.',
+    },
+    {
+      cle: 'filiere_id',
+      libelle: 'Filière',
+      type: 'choix',
+      aide: 'Vide = UE commune à tous les établissements (contenus généraux).',
+      options: {
+        endpoint: 'filieres',
+        libelle: (f) => `${texte(f, 'libelle')} (${nomCourtEtablissement(f)})`,
+      },
+    },
+    { cle: 'code', libelle: 'Code', type: 'texte', aide: 'Facultatif, ex. UE1 ou INF111.' },
+    { cle: 'libelle', libelle: 'Intitulé', type: 'texte', obligatoire: true },
+    { cle: 'credits', libelle: 'Crédits', type: 'nombre', min: 1, max: 60 },
+    {
+      cle: 'ordre',
+      libelle: "Ordre d'affichage",
+      type: 'nombre',
+      obligatoire: true,
+      min: 1,
+      max: 99,
+    },
   ],
 };
 
@@ -306,6 +379,7 @@ export const PAGES_ADMIN = [
   { chemin: 'series', config: SERIES },
   { chemin: 'etablissements', config: ETABLISSEMENTS },
   { chemin: 'filieres', config: FILIERES },
+  { chemin: 'unites-enseignement', config: UNITES_ENSEIGNEMENT },
   { chemin: 'utilisateurs', config: UTILISATEURS },
   { chemin: 'premium', config: ABONNEMENTS },
   { chemin: 'questions-frequentes', config: QUESTIONS_FREQUENTES },

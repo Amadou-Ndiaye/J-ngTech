@@ -32,7 +32,7 @@ class CatalogueController extends Controller
         $prochaine = new ProchaineLecon($utilisateur, $acces);
 
         $programmes = $parcours->programmes()
-            ->with(['matiere', 'serie', 'chapitres'])
+            ->with(['matiere', 'serie', 'chapitres', 'uniteEnseignement'])
             ->join('matieres', 'matieres.id', '=', 'programmes.matiere_id')
             ->orderBy('matieres.libelle')
             ->select('programmes.*')
@@ -54,6 +54,8 @@ class CatalogueController extends Controller
                     'matiere_id' => $ligne->matiere_id,
                     'libelle' => $ligne->matiere->libelle,
                     'credits' => $ligne->credits,
+                    // Supérieur : l'UE qui regroupe ce module, ou null.
+                    'ue' => $ligne->uniteEnseignement?->resume(),
                     // Lycée : matière propre à sa série. Supérieur : matière de sa filière.
                     // Sinon : commune à toutes les séries / contenu général de la discipline.
                     'serie' => $ligne->serie?->code,

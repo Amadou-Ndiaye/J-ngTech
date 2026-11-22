@@ -30,13 +30,14 @@ describe('Configuration du programme', () => {
     expect(champsAffichesPour(2)).toEqual(['niveau_id', 'matiere_id', 'serie_id']);
   });
 
-  it('dans le supérieur : filière, semestre et crédits', () => {
+  it('dans le supérieur : filière, semestre, crédits et UE', () => {
     expect(champsAffichesPour(3)).toEqual([
       'niveau_id',
       'matiere_id',
       'filiere_id',
       'semestre',
       'credits',
+      'unite_enseignement_id',
     ]);
   });
 

@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\ReglageController;
 use App\Http\Controllers\Admin\SerieController;
 use App\Http\Controllers\Admin\StatistiquesController;
 use App\Http\Controllers\Admin\TemoignageAdminController;
+use App\Http\Controllers\Admin\UniteEnseignementController;
 use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\Auth\SessionController;
@@ -124,6 +125,8 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         Route::apiResource('abonnements', AbonnementController::class)->parameters(['abonnements' => 'id'])->except('show');
         Route::apiResource('questions-frequentes', QuestionFrequenteAdminController::class)
             ->parameters(['questions-frequentes' => 'id'])->except('show');
+        Route::apiResource('unites-enseignement', UniteEnseignementController::class)
+            ->parameters(['unites-enseignement' => 'id'])->except('show');
         Route::apiResource('temoignages', TemoignageAdminController::class)
             ->parameters(['temoignages' => 'id'])->except('show');
         Route::apiResource('reglages', ReglageController::class)->parameters(['reglages' => 'id'])->only(['index', 'update']);

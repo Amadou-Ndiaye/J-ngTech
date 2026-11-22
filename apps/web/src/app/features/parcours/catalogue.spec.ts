@@ -8,6 +8,7 @@ import {
   Catalogue as DonneesCatalogue,
   MatiereCatalogue,
   Parcours,
+  UniteEnseignement,
   resumerParcours,
 } from './parcours';
 import { ParcoursService } from './parcours.service';
@@ -42,6 +43,7 @@ function matiere(autres: Partial<MatiereCatalogue>): MatiereCatalogue {
     matiere_id: 1,
     libelle: 'Algèbre',
     credits: null,
+    ue: null,
     serie: null,
     specifique_filiere: false,
     nombre_chapitres: 2,
@@ -67,6 +69,11 @@ function donnees(autres: Partial<DonneesCatalogue> = {}): DonneesCatalogue {
     recommandations: [],
     ...autres,
   };
+}
+
+/** UE de 12 crédits. */
+function ue(id: number, code: string, libelle: string, ordre: number): UniteEnseignement {
+  return { id, code, libelle, credits: 12, ordre };
 }
 
 async function afficher(
@@ -255,5 +262,34 @@ describe('Catalogue (Mes cours)', () => {
     expect(recents).toEqual(['Analyse', 'Algèbre']);
     expect(element.querySelector('#titre-nouveaux')).not.toBeNull();
     expect(element.querySelector('.nouveautes')?.textContent).toContain('Physique');
+  });
+
+  it('supérieur : regroupe les modules par unité d’enseignement', async () => {
+    const element = await afficher(
+      donnees({
+        matieres: [
+          matiere({ id: 1, libelle: 'Algèbre', ue: ue(2, 'UE2', 'Maths', 2) }),
+          matiere({ id: 2, libelle: 'Anglais' }),
+          matiere({ id: 3, libelle: 'Algorithmique', ue: ue(1, 'UE1', 'Informatique', 1) }),
+        ],
+      }),
+    );
+
+    const blocs = [...element.querySelectorAll('.ue')].map((b) => ({
+      titre: b.querySelector('h3')?.textContent?.replace(/\s+/g, ' ').trim(),
+      cours: [...b.querySelectorAll('app-carte-mon-cours h3')].map((h) => h.textContent?.trim()),
+    }));
+    expect(blocs).toEqual([
+      { titre: 'UE1 – Informatique · 12 crédits', cours: ['Algorithmique'] },
+      { titre: 'UE2 – Maths · 12 crédits', cours: ['Algèbre'] },
+      { titre: 'Autres modules', cours: ['Anglais'] },
+    ]);
+  });
+
+  it('sans UE, la grille reste simple', async () => {
+    const element = await afficher(donnees({ matieres: [matiere({})] }));
+
+    expect(element.querySelector('.ue')).toBeNull();
+    expect(element.querySelectorAll('app-carte-mon-cours').length).toBe(1);
   });
 });

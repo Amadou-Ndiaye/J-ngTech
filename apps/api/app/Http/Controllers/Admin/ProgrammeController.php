@@ -12,7 +12,7 @@ use Illuminate\Http\Response;
 
 class ProgrammeController extends Controller
 {
-    private const RELATIONS = ['matiere', 'niveau.cycle', 'serie', 'filiere.etablissement'];
+    private const RELATIONS = ['matiere', 'niveau.cycle', 'serie', 'filiere.etablissement', 'uniteEnseignement'];
 
     public function index(): AnonymousResourceCollection
     {

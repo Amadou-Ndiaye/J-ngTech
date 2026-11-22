@@ -37,6 +37,7 @@ class MatiereController extends Controller
             'niveau' => $programme->niveau->libelle,
             'semestre' => $programme->semestre,
             'credits' => $programme->credits,
+            'ue' => $programme->uniteEnseignement?->intitule(),
             'premium_actif' => $acces->toutOuvert(),
             'score' => $score,
             'maitrise' => $progression->maitrise($score),

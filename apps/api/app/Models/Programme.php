@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
  * Ligne de programme : une matière enseignée à un niveau,
  * éventuellement pour une série (lycée) ou une filière et un semestre (supérieur).
  */
-#[Fillable(['matiere_id', 'niveau_id', 'serie_id', 'filiere_id', 'semestre', 'credits'])]
+#[Fillable(['matiere_id', 'niveau_id', 'serie_id', 'filiere_id', 'unite_enseignement_id', 'semestre', 'credits'])]
 class Programme extends Model
 {
     protected $table = 'programmes';
@@ -39,6 +39,16 @@ class Programme extends Model
     public function filiere(): BelongsTo
     {
         return $this->belongsTo(Filiere::class);
+    }
+
+    /**
+     * Supérieur : l'unité d'enseignement (UE) qui regroupe ce module, s'il y en a une.
+     *
+     * @return BelongsTo<UniteEnseignement, $this>
+     */
+    public function uniteEnseignement(): BelongsTo
+    {
+        return $this->belongsTo(UniteEnseignement::class);
     }
 
     /** Ex. « Licence 1 · Algèbre · Contenu général · S1 » (pour l'administration). */

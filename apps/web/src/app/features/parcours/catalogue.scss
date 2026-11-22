@@ -137,3 +137,20 @@
     animation: none;
   }
 }
+
+/* Supérieur : un bloc par unité d'enseignement (UE). */
+.ue {
+  margin-top: 1.5rem;
+}
+
+.ue h3 {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: 1.125rem;
+  border-bottom: 2px solid var(--jt-vert-pale);
+}
+
+.ue__detail {
+  font-weight: 400;
+  color: var(--jt-texte-doux);
+}

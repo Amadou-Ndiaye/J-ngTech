@@ -40,6 +40,8 @@ export interface PageMatiere {
   niveau: string;
   semestre: number | null;
   credits: number | null;
+  /** Supérieur : intitulé de l'UE, ex. « UE1 – Mathématiques fondamentales ». */
+  ue?: string | null;
   premium_actif: boolean;
   score: number | null;
   maitrise: Maitrise;

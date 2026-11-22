@@ -17,6 +17,7 @@ import {
   Catalogue as DonneesCatalogue,
   MatiereCatalogue,
   ProchaineLecon,
+  intituleUe,
   resumerParcours,
 } from './parcours';
 import { ParcoursService } from './parcours.service';
@@ -75,6 +76,45 @@ export class Catalogue implements OnInit {
     // oxlint-disable-next-line unicorn/no-array-sort
     const tries = ouverts.sort(parDateDeConsultation);
     return tries.slice(0, 3);
+  });
+
+  /**
+   * Supérieur : les modules regroupés par unité d'enseignement (UE), dans l'ordre des UE,
+   * puis « Autres modules ». Vide si aucun module n'a d'UE : la grille reste simple.
+   */
+  protected readonly groupesUe = computed(() => {
+    const matieres = this.catalogue()?.matieres ?? [];
+    if (!matieres.some((m) => m.ue)) {
+      return [];
+    }
+
+    const groupes = new Map<
+      number,
+      { titre: string; detail: string; matieres: MatiereCatalogue[]; ordre: number }
+    >();
+    const sansUe: MatiereCatalogue[] = [];
+    for (const m of matieres) {
+      if (!m.ue) {
+        sansUe.push(m);
+        continue;
+      }
+      const groupe = groupes.get(m.ue.id) ?? {
+        titre: intituleUe(m.ue),
+        detail: m.ue.credits ? `${m.ue.credits} crédits` : '',
+        matieres: [],
+        ordre: m.ue.ordre,
+      };
+      groupe.matieres.push(m);
+      groupes.set(m.ue.id, groupe);
+    }
+
+    const liste = [...groupes.values()];
+    // oxlint-disable-next-line unicorn/no-array-sort
+    liste.sort((a, b) => a.ordre - b.ordre);
+    if (sansUe.length > 0) {
+      liste.push({ titre: 'Autres modules', detail: '', matieres: sansUe, ordre: Infinity });
+    }
+    return liste;
   });
 
   /** Cours qui ont reçu une leçon ces 30 derniers jours. */

@@ -84,12 +84,28 @@ export interface Parcours extends Omit<ChoixParcours, 'annee_scolaire'> {
   filiere: (Filiere & { etablissement: Etablissement }) | null;
 }
 
+/** Unité d'enseignement (UE) du supérieur, qui regroupe des modules. */
+export interface UniteEnseignement {
+  id: number;
+  code: string | null;
+  libelle: string;
+  credits: number | null;
+  ordre: number;
+}
+
+/** Ex. « UE1 – Mathématiques fondamentales ». */
+export function intituleUe(ue: UniteEnseignement): string {
+  return ue.code ? `${ue.code} – ${ue.libelle}` : ue.libelle;
+}
+
 /** Une matière du catalogue de l'apprenant. */
 export interface MatiereCatalogue {
   id: number;
   matiere_id: number;
   libelle: string;
   credits: number | null;
+  /** Supérieur : l'UE qui regroupe ce module, ou null. */
+  ue: UniteEnseignement | null;
   /** Lycée : code de la série si la matière lui est propre, null si commune. */
   serie: string | null;
   /** Supérieur : vrai si propre à sa filière, faux si contenu général. */

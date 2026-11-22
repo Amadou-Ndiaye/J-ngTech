@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /**
  * Conditions d'utilisation : BROUILLON.
@@ -8,6 +9,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'app-conditions-utilisation',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink],
   template: `
     <section class="page">
       <p class="alerte" role="note">
@@ -26,6 +28,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <li>le fonctionnement des offres gratuite et Premium ;</li>
         <li>vos droits : consulter, corriger et supprimer vos données.</li>
       </ul>
+      <p>
+        Un premier brouillon de la
+        <a routerLink="/confidentialite">politique de confidentialité</a> est déjà disponible.
+      </p>
     </section>
   `,
 })

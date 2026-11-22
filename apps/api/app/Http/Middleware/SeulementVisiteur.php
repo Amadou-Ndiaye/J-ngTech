@@ -15,6 +15,12 @@ class SeulementVisiteur
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // Sans session (requête qui ne vient pas du site JàngTech), on refuse proprement
+        // au lieu de provoquer une erreur 500 dans la connexion ou l'inscription.
+        if (! $request->hasSession()) {
+            return response()->json(['message' => 'Requête refusée : utilisez le site JàngTech.'], 403);
+        }
+
         if (Auth::guard('web')->check()) {
             return response()->json(['message' => 'Vous êtes déjà connecté.'], 409);
         }

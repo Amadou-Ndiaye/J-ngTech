@@ -71,6 +71,11 @@ export const routes: Routes = [
       import('./features/legal/conditions-utilisation').then((m) => m.ConditionsUtilisation),
   },
   {
+    path: 'confidentialite',
+    title: 'Politique de confidentialité – JàngTech',
+    loadComponent: () => import('./features/legal/confidentialite').then((m) => m.Confidentialite),
+  },
+  {
     path: 'admin',
     canActivate: [adminGuard],
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),

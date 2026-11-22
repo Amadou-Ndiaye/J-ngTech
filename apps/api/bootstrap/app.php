@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EntetesSecurite;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Le front Angular s'authentifie par cookie de session sécurisé (Sanctum, mode SPA).
         $middleware->statefulApi();
+        $middleware->append(EntetesSecurite::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

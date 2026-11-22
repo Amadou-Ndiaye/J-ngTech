@@ -14,12 +14,13 @@ import { ContenuRiche } from '../../core/contenu/contenu-riche';
 import { PageLecon } from './apprentissage';
 import { ApprentissageService } from './apprentissage.service';
 import { ErreurContenu, lireErreurContenu } from './erreur-contenu';
+import { MediasLecon } from './medias-lecon';
 import { StatutContenu } from './statut-contenu';
 
 /** Lecture d'une leçon. */
 @Component({
   selector: 'app-lecon',
-  imports: [RouterLink, ContenuRiche, StatutContenu],
+  imports: [RouterLink, ContenuRiche, StatutContenu, MediasLecon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lecon.html',
 })

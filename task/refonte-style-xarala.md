@@ -23,6 +23,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 | 4   | Pages Collège / Lycée / Université                                                                                                               | fait (8996fdc) |
 | 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | fait (54a433d) |
 | 6   | À propos + contact                                                                                                                               | fait           |
+| 7   | Vidéos YouTube et PDF dans les leçons (admin : champ « Vidéo YouTube » + page « Documents PDF »)                                                 | fait           |
 
 Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /universite, /a-propos
 (contact par WhatsApp, rien n'est enregistré sur le site).

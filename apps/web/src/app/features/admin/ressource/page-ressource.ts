@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   OnInit,
+  viewChildren,
   computed,
   inject,
   input,
@@ -46,6 +47,7 @@ export class PageRessource implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly titreFormulaire = viewChild<ElementRef<HTMLElement>>('titreFormulaire');
+  private readonly champsFichier = viewChildren<ElementRef<HTMLInputElement>>('champFichier');
 
   protected readonly formulaire = new FormGroup<Record<string, FormControl<unknown>>>({});
 
@@ -73,7 +75,9 @@ export class PageRessource implements OnInit {
         champ.cle,
         new FormControl<unknown>(
           valeurParDefaut(champ),
-          champ.obligatoire && champ.type !== 'case' ? Validators.required : null,
+          champ.obligatoire && champ.type !== 'case' && champ.type !== 'fichier'
+            ? Validators.required
+            : null,
         ),
       );
     }
@@ -90,20 +94,59 @@ export class PageRessource implements OnInit {
     this.enEdition.set(element);
     this.formulaire.reset(valeursParDefaut(this.config().champs));
     for (const champ of this.config().champs) {
-      this.formulaire.controls[champ.cle].setValue(element[champ.cle] ?? null);
+      // Un fichier n'est jamais pré-rempli : laisser vide garde le fichier actuel.
+      if (champ.type !== 'fichier') {
+        this.formulaire.controls[champ.cle].setValue(element[champ.cle] ?? null);
+      }
     }
+    this.viderChampsFichier();
     this.titreFormulaire()?.nativeElement.focus();
   }
 
   protected annuler(): void {
     this.enEdition.set(null);
     this.formulaire.reset(valeursParDefaut(this.config().champs));
+    this.viderChampsFichier();
     this.erreurs.set(AUCUNE_ERREUR);
+  }
+
+  /** Fichier choisi dans un champ « fichier ». */
+  protected choisirFichier(champ: ChampAdmin, evenement: Event): void {
+    const fichier = (evenement.target as HTMLInputElement).files?.[0] ?? null;
+    this.formulaire.controls[champ.cle].setValue(fichier);
+  }
+
+  /** Un fichier est exigé à l'ajout (pas à la modification) quand le champ est obligatoire. */
+  private fichierManquant(): boolean {
+    if (this.enEdition()) {
+      return false;
+    }
+    const manquants = this.champsVisibles().filter(
+      (champ) =>
+        champ.type === 'fichier' && champ.obligatoire && !this.formulaire.controls[champ.cle].value,
+    );
+    if (manquants.length === 0) {
+      return false;
+    }
+    this.erreurs.set({
+      champs: Object.fromEntries(manquants.map((champ) => [champ.cle, 'Choisissez un fichier.'])),
+      general: null,
+    });
+    return true;
+  }
+
+  private viderChampsFichier(): void {
+    for (const champ of this.champsFichier()) {
+      champ.nativeElement.value = '';
+    }
   }
 
   protected async enregistrer(): Promise<void> {
     if (this.formulaire.invalid) {
       this.formulaire.markAllAsTouched();
+      return;
+    }
+    if (this.fichierManquant()) {
       return;
     }
 

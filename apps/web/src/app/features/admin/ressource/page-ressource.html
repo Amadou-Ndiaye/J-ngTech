@@ -27,7 +27,7 @@
         <div class="champ">
           <label [for]="'champ-' + champ.cle">
             {{ champ.libelle }}
-            @if (!champ.obligatoire) {
+            @if (!champ.obligatoire || (champ.type === 'fichier' && enEdition())) {
               <span class="facultatif">(facultatif)</span>
             }
           </label>
@@ -60,6 +60,17 @@
                 type="checkbox"
                 [id]="'champ-' + champ.cle"
                 [formControlName]="champ.cle"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              />
+            }
+            @case ('fichier') {
+              <input
+                #champFichier
+                type="file"
+                [id]="'champ-' + champ.cle"
+                [attr.accept]="champ.accepte ?? null"
+                (change)="choisirFichier(champ, $event)"
+                [attr.aria-invalid]="!!messageErreur(champ)"
                 [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
               />
             }

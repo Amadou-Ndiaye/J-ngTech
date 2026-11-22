@@ -23,6 +23,7 @@ class LeconAdminController extends RessourceAdminController
             'titre' => ['required', 'string', 'max:200'],
             'ordre' => ['required', 'integer', 'between:1,500'],
             'contenu' => ['required', 'string', 'max:100000'],
+            'video_url' => ['nullable', 'string', 'max:255'],
             ...self::reglesStatut(),
         ];
     }
@@ -41,6 +42,13 @@ class LeconAdminController extends RessourceAdminController
             'premium' => ['required', 'boolean'],
             'publie' => ['required', 'boolean'],
         ];
+    }
+
+    protected function verifier(array $donnees, ?Model $element): void
+    {
+        if (! empty($donnees['video_url']) && Lecon::idYoutube($donnees['video_url']) === null) {
+            $this->erreur('video_url', 'Collez le lien d’une vidéo YouTube (ex. https://www.youtube.com/watch?v=…).');
+        }
     }
 
     protected function messages(): array
@@ -62,6 +70,7 @@ class LeconAdminController extends RessourceAdminController
             'titre' => $element->titre,
             'ordre' => $element->ordre,
             'contenu' => $element->contenu,
+            'video_url' => $element->video_url,
             'statut' => $element->statut,
             'source' => $element->source,
             'premium' => $element->premium,

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Document;
 use App\Models\Lecon;
 use App\Models\Lecture;
 use App\Services\AccesContenu;
@@ -29,6 +30,13 @@ class LeconController extends Controller
             'id' => $lecon->id,
             'titre' => $lecon->titre,
             'contenu' => $lecon->contenu,
+            // Seul l'identifiant est envoyé : Angular construit lui-même l'adresse YouTube.
+            'video_youtube_id' => Lecon::idYoutube($lecon->video_url),
+            'documents' => $lecon->documents->map(fn (Document $document) => [
+                'id' => $document->id,
+                'titre' => $document->titre,
+                'taille' => $document->taille,
+            ])->values(),
             'statut' => $lecon->statut,
             'source' => $lecon->source,
             'premium' => $lecon->premium,

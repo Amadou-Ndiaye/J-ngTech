@@ -1,3 +1,4 @@
+import { tailleLisible } from '../../core/format/taille';
 import { ChampAdmin, ConfigRessource, OptionChoix, texte } from './ressource/ressource';
 
 /*
@@ -118,7 +119,56 @@ export const LECONS: ConfigRessource = {
     { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
     ORDRE,
     { cle: 'contenu', libelle: 'Contenu', type: 'texte-long', obligatoire: true, lignes: 14 },
+    {
+      cle: 'video_url',
+      libelle: 'Vidéo YouTube',
+      type: 'texte',
+      aide: 'Collez le lien de la vidéo (publique ou « non répertoriée »), ex. https://www.youtube.com/watch?v=… Les PDF s’ajoutent dans la page « Documents PDF ».',
+    },
     ...CHAMPS_STATUT,
+  ],
+};
+
+export const DOCUMENTS: ConfigRessource = {
+  titre: 'Documents PDF',
+  singulier: 'document',
+  endpoint: 'documents',
+  description:
+    'Fiches, sujets ou corrigés en PDF (10 Mo au maximum), rattachés à une leçon. Ils sont gratuits ou Premium comme leur leçon.',
+  nomElement: (d) => texte(d, 'titre'),
+  colonnes: [
+    { libelle: 'Leçon', valeur: (d) => texte(d, 'lecon') },
+    { libelle: 'Ordre', valeur: (d) => texte(d, 'ordre') },
+    { libelle: 'Document', valeur: (d) => texte(d, 'titre') },
+    { libelle: 'Taille', valeur: (d) => tailleLisible(Number(d['taille'] ?? 0)) },
+  ],
+  champs: [
+    {
+      cle: 'lecon_id',
+      libelle: 'Leçon',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'lecons',
+        libelle: (l) => `${texte(l, 'chapitre')} · ${texte(l, 'titre')}`,
+      },
+    },
+    {
+      cle: 'titre',
+      libelle: 'Titre',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Ex. « Fiche de révision », « Sujet BFEM 2024 », « Corrigé ».',
+    },
+    ORDRE,
+    {
+      cle: 'fichier',
+      libelle: 'Fichier PDF',
+      type: 'fichier',
+      accepte: 'application/pdf,.pdf',
+      obligatoire: true,
+      aide: 'À la modification, laissez vide pour garder le fichier actuel.',
+    },
   ],
 };
 

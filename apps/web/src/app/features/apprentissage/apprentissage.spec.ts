@@ -39,6 +39,8 @@ const LECON: PageLecon = {
   id: 7,
   titre: 'Résoudre une équation',
   contenu: '## Méthode\n\nOn isole $x$.',
+  video_youtube_id: null,
+  documents: [],
   statut: 'demonstration',
   source: null,
   premium: false,
@@ -102,6 +104,44 @@ describe('Leçon', () => {
 
     expect(service.terminerLecon).toHaveBeenCalledWith(7);
     expect(element.textContent).toContain('Leçon terminée');
+  });
+
+  it("n'affiche ni vidéo ni documents quand la leçon n'en a pas", async () => {
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.textContent).not.toContain('Regarder la vidéo');
+    expect(element.textContent).not.toContain('Documents PDF');
+  });
+
+  it('charge la vidéo YouTube seulement au clic', async () => {
+    service.lecon.mockResolvedValue({ ...LECON, video_youtube_id: 'dQw4w9WgXcQ' });
+    const fixture = await afficher(Lecon);
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('iframe')).toBeNull();
+    [...element.querySelectorAll('button')]
+      .find((b) => b.textContent?.includes('Regarder la vidéo'))!
+      .click();
+    await stabiliser(fixture);
+
+    expect(element.querySelector('iframe')?.getAttribute('src')).toBe(
+      'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+    );
+  });
+
+  it('propose d’ouvrir et de télécharger chaque PDF', async () => {
+    service.lecon.mockResolvedValue({
+      ...LECON,
+      documents: [{ id: 4, titre: 'Fiche de révision', taille: 870_000 }],
+    });
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.textContent).toContain('Fiche de révision');
+    expect(element.textContent).toContain('(PDF, 850 Ko)');
+    expect(element.querySelector('a[href="/api/documents/4"]')?.getAttribute('target')).toBe(
+      '_blank',
+    );
+    expect(element.querySelector('a[href="/api/documents/4?telecharger=1"]')).not.toBeNull();
   });
 
   it('explique quand une leçon est réservée au Premium', async () => {

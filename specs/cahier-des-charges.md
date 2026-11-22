@@ -355,7 +355,11 @@ Avertissement : les points juridiques de cette section sont à vérifier auprès
 
 ### C. Format des contenus
 
-- MVP : contenus textuels et exercices. Pas de vidéo.
+- MVP : contenus textuels et exercices.
+- Ajout du 22/11/2026 (demande du porteur de projet) : chaque leçon peut avoir une vidéo YouTube et des documents PDF.
+  - Vidéo : lien YouTube (publique ou non répertoriée), chargée seulement quand l'élève appuie sur « Regarder ». Aucune vidéo hébergée sur nos serveurs.
+  - PDF : envoyés par l'administrateur (10 Mo au maximum), que l'élève peut ouvrir ou télécharger.
+  - Même règle d'accès que la leçon : parcours, publication, gratuit / Premium.
 - Schémas et images légers autorisés lorsqu'ils sont indispensables (géométrie, sciences).
 - Formules mathématiques et scientifiques affichées avec KaTeX.
 

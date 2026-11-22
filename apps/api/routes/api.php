@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AbonnementController;
 use App\Http\Controllers\Admin\ChapitreController;
 use App\Http\Controllers\Admin\CycleController;
+use App\Http\Controllers\Admin\DocumentAdminController;
 use App\Http\Controllers\Admin\EtablissementController;
 use App\Http\Controllers\Admin\ExerciceAdminController;
 use App\Http\Controllers\Admin\FiliereController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\CatalogueCoursController;
 use App\Http\Controllers\ChiffresController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\CoursController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
@@ -68,6 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/matieres/{programme}', [MatiereApprenantController::class, 'show'])->name('matiere');
     Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');
     Route::post('/lecons/{lecon}/terminee', [LeconController::class, 'terminer'])->name('lecon.terminee');
+    Route::get('/documents/{document}', DocumentController::class)->name('document');
     Route::get('/exercices/{exercice}', [ExerciceController::class, 'show'])->name('exercice');
     Route::post('/exercices/{exercice}/tentatives', [ExerciceController::class, 'repondre'])
         ->middleware('throttle:60,1')
@@ -93,6 +96,8 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         // Contenus (étapes 4 et 5).
         Route::apiResource('chapitres', ChapitreController::class)->parameters(['chapitres' => 'id'])->except('show');
         Route::apiResource('lecons', LeconAdminController::class)->parameters(['lecons' => 'id'])->except('show');
+        // Documents PDF : envoi en multipart, donc POST (avec _method=PUT pour une modification).
+        Route::apiResource('documents', DocumentAdminController::class)->parameters(['documents' => 'id'])->except('show');
         Route::apiResource('exercices', ExerciceAdminController::class)->parameters(['exercices' => 'id'])->except('show');
         Route::apiResource('questions', QuestionController::class)->parameters(['questions' => 'id'])->except('show');
 

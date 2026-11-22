@@ -30,7 +30,13 @@ export type ConditionAffichage = (
 export interface ChampAdmin {
   cle: string;
   libelle: string;
-  type: 'texte' | 'texte-long' | 'nombre' | 'choix' | 'case' | 'date';
+  /**
+   * « fichier » : envoyé en multipart. Obligatoire à l'ajout seulement (s'il est « obligatoire ») ;
+   * à la modification, laisser vide garde le fichier actuel.
+   */
+  type: 'texte' | 'texte-long' | 'nombre' | 'choix' | 'case' | 'date' | 'fichier';
+  /** Types de fichier acceptés (attribut « accept »), ex. « application/pdf ». */
+  accepte?: string;
   /** Hauteur d'un champ « texte-long », en lignes. */
   lignes?: number;
   obligatoire?: boolean;

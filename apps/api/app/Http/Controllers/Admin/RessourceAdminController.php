@@ -52,6 +52,18 @@ abstract class RessourceAdminController extends Controller
      */
     protected function verifier(array $donnees, ?Model $element): void {}
 
+    /**
+     * Dernière transformation avant l'enregistrement (ex. ranger un fichier envoyé).
+     *
+     * @param  array<string, mixed>  $donnees
+     * @param  TModele|null  $element
+     * @return array<string, mixed>
+     */
+    protected function completer(Request $request, array $donnees, ?Model $element): array
+    {
+        return $donnees;
+    }
+
     public function index(): JsonResponse
     {
         return response()->json(['data' => $this->liste()->map(fn (Model $e) => $this->presenter($e))->values()]);
@@ -83,6 +95,7 @@ abstract class RessourceAdminController extends Controller
         $existant = $element->exists ? $element : null;
         $donnees = $request->validate($this->regles($request, $existant), $this->messages());
         $this->verifier($donnees, $existant);
+        $donnees = $this->completer($request, $donnees, $existant);
 
         $element->fill($donnees)->save();
 

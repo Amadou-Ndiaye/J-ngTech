@@ -70,6 +70,20 @@ Une équation est une égalité qui contient une inconnue, souvent notée $x$.
 - donc $x = 2$
 ```
 
+#### Ajouter une vidéo (facultatif)
+
+1. Mettre la vidéo sur YouTube, en **Publique** ou **Non répertoriée** (une vidéo « Privée » ne pourra pas être lue).
+2. Copier son lien (bouton **Partager** sur YouTube).
+3. Dans la leçon, le coller dans le champ **Vidéo YouTube**.
+
+L'élève voit un bouton **▶ Regarder la vidéo** : la vidéo ne se charge que s'il appuie dessus, pour ne pas consommer ses données mobiles.
+
+#### Ajouter un PDF (facultatif)
+
+Menu **Documents PDF** → **Ajouter** : choisir la **leçon**, donner un **titre** (ex. « Fiche de révision », « Corrigé »), un **ordre**, puis choisir le **fichier PDF** (10 Mo au maximum ; compressez-le s'il est plus lourd).
+
+L'élève peut **ouvrir** le PDF ou le **télécharger** pour réviser sans connexion. Un PDF est gratuit ou Premium **comme sa leçon**. Une leçon qui a encore des PDF ne peut pas être supprimée : supprimez d'abord ses PDF.
+
 ### Étape 5 — Les exercices et leurs questions
 
 1. Menu **Exercices** → **Ajouter** : choisir le chapitre, donner un titre (ex. « Quiz : les accords »).

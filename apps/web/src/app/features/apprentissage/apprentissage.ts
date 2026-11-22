@@ -43,10 +43,19 @@ export interface PageMatiere {
   chapitres: ChapitreMatiere[];
 }
 
+export interface DocumentLecon {
+  id: number;
+  titre: string;
+  /** Taille en octets. */
+  taille: number;
+}
+
 export interface PageLecon {
   id: number;
   titre: string;
   contenu: string;
+  video_youtube_id: string | null;
+  documents: DocumentLecon[];
   statut: Statut;
   source: string | null;
   premium: boolean;

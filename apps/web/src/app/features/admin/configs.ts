@@ -1,6 +1,7 @@
 import {
   ABONNEMENTS,
   CHAPITRES,
+  DOCUMENTS,
   EXERCICES,
   LECONS,
   QUESTIONS,
@@ -270,6 +271,7 @@ export const PAGES_ADMIN = [
   { chemin: 'programme', config: PROGRAMMES },
   { chemin: 'chapitres', config: CHAPITRES },
   { chemin: 'lecons', config: LECONS },
+  { chemin: 'documents', config: DOCUMENTS },
   { chemin: 'exercices', config: EXERCICES },
   { chemin: 'questions', config: QUESTIONS },
   { chemin: 'matieres', config: MATIERES },

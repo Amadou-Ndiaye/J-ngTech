@@ -54,6 +54,7 @@ import { Logo } from './logo';
 
         <nav aria-label="Informations">
           <h2>Informations</h2>
+          <a routerLink="/questions-frequentes">Questions fréquentes</a>
           <a routerLink="/conditions-utilisation">Conditions d'utilisation</a>
           <a routerLink="/confidentialite">Politique de confidentialité</a>
         </nav>

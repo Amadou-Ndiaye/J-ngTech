@@ -26,6 +26,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 | 7   | Vidéos YouTube et PDF dans les leçons (admin : champ « Vidéo YouTube » + page « Documents PDF »)                                                 | fait           |
 | 8   | « Mes cours » : leçon à commencer/reprendre/continuer, avancement par matière, repères vidéo/PDF (voir `specs/proposition-suite-refonte.md`)     | fait           |
 | 9   | Page publique « Gratuit et Premium » : comparatif, formules (prix dans `core/offres.ts`, « bientôt disponible » tant que non fixé), WhatsApp     | fait           |
+| 10  | Page publique « Questions fréquentes » (/questions-frequentes), 10 questions de départ, administrable                                            | fait           |
 
 Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /universite, /a-propos
 (contact par WhatsApp, rien n'est enregistré sur le site).

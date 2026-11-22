@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\MatiereController;
 use App\Http\Controllers\Admin\NiveauController;
 use App\Http\Controllers\Admin\ProgrammeController;
 use App\Http\Controllers\Admin\QuestionController;
+use App\Http\Controllers\Admin\QuestionFrequenteAdminController;
 use App\Http\Controllers\Admin\ReglageController;
 use App\Http\Controllers\Admin\SerieController;
 use App\Http\Controllers\Admin\StatistiquesController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
 use App\Http\Controllers\ParcoursController;
+use App\Http\Controllers\QuestionsFrequentesController;
 use App\Http\Middleware\EstAdmin;
 use App\Http\Middleware\SeulementVisiteur;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +40,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('health');
 Route::get('/chiffres', ChiffresController::class)->name('chiffres');
+Route::get('/questions-frequentes', QuestionsFrequentesController::class)->name('questions-frequentes');
 Route::get('/cours', CoursController::class)->name('cours');
 Route::get('/cours/catalogue', CatalogueCoursController::class)->name('cours.catalogue');
 Route::get('/cours/{programme}', FicheCoursController::class)
@@ -104,6 +107,8 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         // Utilisateurs, Premium, réglages et statistiques (étapes 6 et 7).
         Route::apiResource('utilisateurs', UtilisateurController::class)->only(['index', 'update']);
         Route::apiResource('abonnements', AbonnementController::class)->parameters(['abonnements' => 'id'])->except('show');
+        Route::apiResource('questions-frequentes', QuestionFrequenteAdminController::class)
+            ->parameters(['questions-frequentes' => 'id'])->except('show');
         Route::apiResource('reglages', ReglageController::class)->parameters(['reglages' => 'id'])->only(['index', 'update']);
         Route::get('/statistiques', StatistiquesController::class)->name('statistiques');
     });

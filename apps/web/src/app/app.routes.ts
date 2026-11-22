@@ -92,6 +92,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/apprentissage/exercice').then((m) => m.Exercice),
   },
   {
+    path: 'questions-frequentes',
+    title: 'Questions fréquentes – JàngTech',
+    loadComponent: () =>
+      import('./features/faq/questions-frequentes').then((m) => m.QuestionsFrequentes),
+  },
+  {
     path: 'premium',
     title: 'Gratuit et Premium – JàngTech',
     // Page publique : un visiteur peut comparer les offres avant de créer son compte.

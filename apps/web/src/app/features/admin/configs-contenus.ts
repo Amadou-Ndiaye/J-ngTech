@@ -129,6 +129,33 @@ export const LECONS: ConfigRessource = {
   ],
 };
 
+export const QUESTIONS_FREQUENTES: ConfigRessource = {
+  titre: 'Questions fréquentes',
+  singulier: 'question fréquente',
+  endpoint: 'questions-frequentes',
+  description:
+    'Questions de la page publique « Questions fréquentes ». Décochez « Publiée » pour masquer une question sans la supprimer.',
+  nomElement: (q) => texte(q, 'question').slice(0, 60),
+  colonnes: [
+    { libelle: 'Ordre', valeur: (q) => texte(q, 'ordre') },
+    { libelle: 'Question', valeur: (q) => texte(q, 'question') },
+    { libelle: 'Publiée', valeur: (q) => ouiNon(q['publie']) },
+  ],
+  champs: [
+    { cle: 'question', libelle: 'Question', type: 'texte', obligatoire: true },
+    {
+      cle: 'reponse',
+      libelle: 'Réponse',
+      type: 'texte-long',
+      obligatoire: true,
+      lignes: 5,
+      aide: 'Texte simple. Un retour à la ligne est conservé.',
+    },
+    ORDRE,
+    { cle: 'publie', libelle: 'Publiée (visible sur le site)', type: 'case' },
+  ],
+};
+
 export const DOCUMENTS: ConfigRessource = {
   titre: 'Documents PDF',
   singulier: 'document',

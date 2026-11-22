@@ -5,6 +5,7 @@ import {
   EXERCICES,
   LECONS,
   QUESTIONS,
+  QUESTIONS_FREQUENTES,
   REGLAGES,
   UTILISATEURS,
 } from './configs-contenus';
@@ -281,5 +282,6 @@ export const PAGES_ADMIN = [
   { chemin: 'filieres', config: FILIERES },
   { chemin: 'utilisateurs', config: UTILISATEURS },
   { chemin: 'premium', config: ABONNEMENTS },
+  { chemin: 'questions-frequentes', config: QUESTIONS_FREQUENTES },
   { chemin: 'reglages', config: REGLAGES },
 ] as const;

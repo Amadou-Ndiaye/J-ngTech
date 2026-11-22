@@ -56,6 +56,15 @@
       </div>
 
       <div class="menu__actions">
+        <a class="lien-whatsapp" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3 5c.3 0 .6 0 .8.6l.8 1.9c0 .3 0 .5-.2.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.5.2.6.5.6.8 0 1.2-1 2.2-2.3 2.2C9.6 17.6 6.4 14.4 6.4 10.8 6.4 9.4 7.6 8 9 8z"
+            />
+          </svg>
+          WhatsApp
+          <span class="visuellement-cache">: {{ contact.whatsappAffiche }} (nouvel onglet)</span>
+        </a>
         @if (auth.estConnecte()) {
           <a
             class="bouton bouton--secondaire"
@@ -92,3 +101,5 @@
 <main id="contenu" tabindex="-1">
   <router-outlet />
 </main>
+
+<app-pied-de-page />

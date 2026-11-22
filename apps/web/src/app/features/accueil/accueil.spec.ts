@@ -10,10 +10,25 @@ import { Accueil } from './accueil';
 
 const CHIFFRES = { niveaux: 12, matieres: 1, lecons: 9, exercices: 7 };
 
+const COURS = [
+  {
+    id: 4,
+    matiere: 'Mathématiques',
+    niveau: 'Terminale',
+    serie: 'S2',
+    semestre: null,
+    cycle: 'secondaire',
+    chapitres: 2,
+    lecons: 5,
+    exercices: 1,
+  },
+];
+
 /** Texte de chaque tuile de chiffres, ex. « Niveaux 12 ». */
 function tuiles(page: HTMLElement): string[] {
-  return [...page.querySelectorAll('.chiffres div')].map((d) =>
-    (d.textContent ?? '').replace(/\s+/g, ' ').trim(),
+  return [...page.querySelectorAll('.chiffres div')].map(
+    (d) =>
+      `${d.querySelector('dt')?.textContent?.trim()} ${d.querySelector('dd')?.textContent?.trim()}`,
   );
 }
 
@@ -57,12 +72,16 @@ describe('Accueil', () => {
     });
     const fixture = TestBed.createComponent(Accueil);
     TestBed.tick();
-    const requete = TestBed.inject(HttpTestingController).expectOne('/api/chiffres');
+    const http = TestBed.inject(HttpTestingController);
+    const requete = http.expectOne('/api/chiffres');
     if (chiffres === 'erreur') {
       requete.flush(null, { status: 500, statusText: 'Erreur' });
     } else {
       requete.flush({ data: chiffres });
     }
+    // La section des cours (composant enfant) lance sa propre requête.
+    TestBed.tick();
+    http.expectOne('/api/cours').flush({ data: COURS });
     await fixture.whenStable();
     return fixture.nativeElement;
   }
@@ -80,7 +99,7 @@ describe('Accueil', () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    for (const texte of ['Explorer', 'Commencer', 'Découvrir Premium']) {
+    for (const texte of ['Voir le programme', 'Commencer', 'Découvrir Premium']) {
       expect(lien(page, texte)?.getAttribute('href')).toBe('/inscription');
     }
   });
@@ -118,14 +137,36 @@ describe('Accueil', () => {
     expect(page.querySelector('h1')).not.toBeNull();
   });
 
-  it('affiche les liens vers les documents légaux', async () => {
+  it('affiche les vrais cours en cartes avec image', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+    const carte = page.querySelector('.carte-cours');
+
+    expect(carte?.querySelector('h3')?.textContent).toContain('Mathématiques');
+    expect(carte?.querySelector('.etiquette')?.textContent).toContain('Terminale S2');
+    expect(carte?.querySelector('img')?.getAttribute('src')).toContain('lycee');
+    expect(carte?.textContent).toContain('2 chapitres');
+    expect(carte?.textContent).toContain('5 leçons');
+    expect(carte?.textContent).toContain('1 exercice');
+    expect(carte?.querySelector('a')?.getAttribute('href')).toBe('/inscription');
+  });
+
+  it('propose de nous écrire sur WhatsApp', async () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    expect(lien(page, "Conditions d'utilisation")?.getAttribute('href')).toBe(
-      '/conditions-utilisation',
+    expect(lien(page, 'Écrire sur WhatsApp')?.getAttribute('href')).toBe(
+      'https://wa.me/221775887104',
     );
-    expect(lien(page, 'confidentialité')?.getAttribute('href')).toBe('/confidentialite');
+    expect(page.textContent).toContain('77 588 71 04');
+  });
+
+  it('signale clairement les témoignages provisoires', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+
+    expect(page.querySelectorAll('blockquote').length).toBe(3);
+    expect(page.querySelectorAll('.exemple').length).toBe(3);
   });
 
   it('envoie un apprenant connecté vers ses matières', async () => {

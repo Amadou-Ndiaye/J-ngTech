@@ -21,9 +21,12 @@ import { ParcoursService } from './parcours.service';
     }
 
     .matiere {
-      padding: 1rem;
-      border: 1px solid #d0d0d0;
-      border-radius: var(--rayon);
+      padding: 1.25rem;
+      background: #fff;
+      border: 1px solid #e3ebe6;
+      border-top: 4px solid var(--couleur-principale);
+      border-radius: 1rem;
+      box-shadow: var(--ombre-carte);
     }
 
     .matiere h3 {

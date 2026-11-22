@@ -1,4 +1,4 @@
-<!-- Flèche réutilisée dans les boutons (décorative). -->
+<!-- Flèche réutilisée dans les liens (décorative). -->
 <ng-template #fleche>
   <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -22,41 +22,48 @@
   </section>
 }
 
-<!-- 3. Atouts -->
-<section class="section conteneur" aria-labelledby="titre-atouts">
+<!-- 3. Cours : vrais cours de la base, en cartes avec image -->
+<app-accueil-cours [lien]="lienDepart()" />
+
+<!-- 4. Niveaux : cartes avec image -->
+<section id="niveaux" class="section conteneur" aria-labelledby="titre-niveaux">
   <header class="section__tete">
-    <p class="surtitre">Pourquoi JàngTech&nbsp;?</p>
-    <h2 id="titre-atouts">Tout ce qu'il faut pour progresser</h2>
+    <p class="surtitre">Nos parcours</p>
+    <h2 id="titre-niveaux">Du collège à l'université</h2>
+    <p>Choisis ton niveau : tu retrouves les matières et les chapitres de ta classe.</p>
   </header>
-  <ul class="grille grille--4">
-    @for (atout of atouts; track atout.titre) {
-      <li class="carte-atout">
-        <span class="tuile" [class]="'tuile--' + atout.couleur">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="atout.icone" /></svg>
-        </span>
-        <h3>{{ atout.titre }}</h3>
-        <p>{{ atout.texte }}</p>
+  <ul class="grille grille--3">
+    @for (cycle of cycles; track cycle.nom) {
+      <li class="carte-niveau">
+        <img [ngSrc]="cycle.image" width="400" height="220" alt="" />
+        <div class="carte-niveau__corps">
+          <h3>{{ cycle.nom }}</h3>
+          <p>{{ cycle.niveaux }}</p>
+          <p class="carte-niveau__examen">{{ cycle.examen }}</p>
+          <a [routerLink]="lienDepart()" [attr.aria-label]="'Voir le programme : ' + cycle.nom">
+            Voir le programme <ng-container [ngTemplateOutlet]="fleche" />
+          </a>
+        </div>
       </li>
     }
   </ul>
 </section>
 
-<!-- 4. Niveaux -->
-<section id="niveaux" class="section section--teintee" aria-labelledby="titre-niveaux">
+<!-- 4. Pourquoi JàngTech -->
+<section class="section section--teintee" aria-labelledby="titre-atouts">
   <div class="conteneur">
     <header class="section__tete">
-      <p class="surtitre">Pour chaque élève</p>
-      <h2 id="titre-niveaux">Choisis ton niveau</h2>
+      <p class="surtitre">Pourquoi JàngTech&nbsp;?</p>
+      <h2 id="titre-atouts">Tout ce qu'il faut pour progresser</h2>
     </header>
-    <ul class="grille grille--3">
-      @for (cycle of cycles; track cycle.nom) {
-        <li class="carte-niveau" [class]="'carte-niveau--' + cycle.couleur">
-          <h3>{{ cycle.nom }}</h3>
-          <p>{{ cycle.niveaux }}</p>
-          <p class="carte-niveau__examen">{{ cycle.examen }}</p>
-          <a [routerLink]="lienDepart()" [attr.aria-label]="'Explorer : ' + cycle.nom">
-            Explorer <ng-container [ngTemplateOutlet]="fleche" />
-          </a>
+    <ul class="grille grille--4">
+      @for (atout of atouts; track atout.titre) {
+        <li class="carte-atout">
+          <span class="tuile" [class]="'tuile--' + atout.couleur">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="atout.icone" /></svg>
+          </span>
+          <h3>{{ atout.titre }}</h3>
+          <p>{{ atout.texte }}</p>
         </li>
       }
     </ul>
@@ -79,12 +86,16 @@
   </ol>
 </section>
 
-<!-- 6. Gratuit / Premium -->
+<!-- 6. Témoignages -->
+<app-accueil-temoignages />
+
+<!-- 7. Gratuit / Premium -->
 <section id="offres" class="section section--teintee" aria-labelledby="titre-offres">
   <div class="conteneur">
     <header class="section__tete">
       <p class="surtitre">Nos offres</p>
-      <h2 id="titre-offres">Gratuit ou Premium</h2>
+      <h2 id="titre-offres">Commence gratuitement</h2>
+      <p>Passe au Premium quand tu veux aller plus loin.</p>
     </header>
     <div class="grille grille--2 offres">
       <article class="offre">
@@ -108,43 +119,34 @@
           <li>Un suivi plus détaillé de ta progression</li>
           <li>Paiement par mobile money (Wave, Orange Money…)</li>
         </ul>
-        <a class="bouton bouton--clair" [routerLink]="auth.utilisateur() ? '/premium' : '/inscription'">Découvrir Premium</a>
+        <a
+          class="bouton bouton--clair"
+          [routerLink]="auth.utilisateur() ? '/premium' : '/inscription'"
+        >
+          Découvrir Premium
+        </a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 7. Dernier appel -->
+<!-- 8. Contact WhatsApp -->
 <section class="conteneur appel" aria-labelledby="titre-appel">
   <div class="appel__boite">
-    <h2 id="titre-appel">Prêt à réviser autrement&nbsp;?</h2>
-    <p>Crée ton compte en une minute avec ton numéro de téléphone.</p>
-    <a class="bouton bouton--clair bouton--grand" [routerLink]="lienDepart()">
-      {{ texteDepart() }}
-      <ng-container [ngTemplateOutlet]="fleche" />
-    </a>
+    <h2 id="titre-appel">Une question&nbsp;? Parlons-en sur WhatsApp</h2>
+    <p>
+      Élève ou parent, écris-nous au {{ contact.whatsappAffiche }} : nous t'aidons à choisir ton
+      parcours ou à activer le Premium.
+    </p>
+    <div class="appel__actions">
+      <a class="bouton bouton--clair bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+        Écrire sur WhatsApp
+        <span class="visuellement-cache">(nouvel onglet)</span>
+      </a>
+      <a class="bouton bouton--contour bouton--grand" [routerLink]="lienDepart()">
+        {{ texteDepart() }}
+        <ng-container [ngTemplateOutlet]="fleche" />
+      </a>
+    </div>
   </div>
 </section>
-
-<footer class="pied">
-  <div class="conteneur pied__grille">
-    <div>
-      <p class="pied__logo">Jàng<span>Tech</span></p>
-      <p>
-        La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal. Un projet
-        Minka-Tech.
-      </p>
-    </div>
-    <nav aria-label="Plateforme">
-      <h2>Plateforme</h2>
-      <a routerLink="/" fragment="niveaux">Niveaux</a>
-      <a routerLink="/" fragment="fonctionnement">Comment ça marche</a>
-      <a routerLink="/" fragment="offres">Gratuit et Premium</a>
-    </nav>
-    <nav aria-label="Informations légales">
-      <h2>Informations</h2>
-      <a routerLink="/conditions-utilisation">Conditions d'utilisation</a>
-      <a routerLink="/confidentialite">Politique de confidentialité</a>
-    </nav>
-  </div>
-</footer>

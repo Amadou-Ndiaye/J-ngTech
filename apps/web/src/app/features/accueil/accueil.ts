@@ -1,10 +1,13 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { CONTACT } from '../../core/contact';
 import { AccueilBanniere } from './accueil-banniere';
+import { AccueilCours } from './accueil-cours';
+import { AccueilTemoignages } from './accueil-temoignages';
 
 type Couleur = 'vert' | 'bleu' | 'orange' | 'violet';
 
@@ -27,33 +30,47 @@ function libelle(nombre: number, singulier: string, pluriel: string): string {
  */
 @Component({
   selector: 'app-accueil',
-  imports: [RouterLink, NgTemplateOutlet, AccueilBanniere],
+  imports: [
+    RouterLink,
+    NgTemplateOutlet,
+    NgOptimizedImage,
+    AccueilBanniere,
+    AccueilCours,
+    AccueilTemoignages,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',
   styleUrl: './accueil.scss',
 })
 export class Accueil {
   protected readonly auth = inject(AuthService);
+  protected readonly contact = CONTACT;
 
   /** Les trois cycles du cahier des charges (section 4). */
+  /** `image` : fichier de public/images, à remplacer par une photo (400 × 220). */
   protected readonly cycles: readonly {
     nom: string;
     niveaux: string;
     examen: string;
-    couleur: Couleur;
+    image: string;
   }[] = [
-    { nom: 'Collège', niveaux: 'De la 6e à la 3e', examen: 'Préparation au BFEM', couleur: 'vert' },
+    {
+      nom: 'Collège',
+      niveaux: 'De la 6e à la 3e',
+      examen: 'Préparation au BFEM',
+      image: 'images/college.svg',
+    },
     {
       nom: 'Lycée',
       niveaux: 'De la 2nde à la Terminale, selon ta série',
       examen: 'Préparation au baccalauréat',
-      couleur: 'bleu',
+      image: 'images/lycee.svg',
     },
     {
       nom: 'Université',
       niveaux: 'Licence et Master (LMD)',
       examen: 'Selon ton établissement, ta filière et ton semestre',
-      couleur: 'orange',
+      image: 'images/universite.svg',
     },
   ];
 

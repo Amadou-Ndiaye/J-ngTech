@@ -131,6 +131,30 @@
   border: 1px solid #d5ddd8;
 }
 
+.lien-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  font-weight: 600;
+  color: #0b6b3a;
+  text-decoration: none;
+  background: #e7f8ee;
+  border-radius: 999px;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: #16a34a;
+  }
+
+  &:hover {
+    background: #d1f2df;
+  }
+}
+
 .bouton-deconnexion {
   font: inherit;
   font-weight: 500;

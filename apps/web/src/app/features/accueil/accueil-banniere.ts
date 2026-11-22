@@ -1,12 +1,13 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 
-/** Bannière du haut de l'accueil : titre, boutons et dessin d'un téléphone. */
+/** Bannière du haut de l'accueil : titre, boutons et image. */
 @Component({
   selector: 'app-accueil-banniere',
-  imports: [RouterLink],
+  imports: [RouterLink, NgOptimizedImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil-banniere.html',
   styleUrl: './accueil-banniere.scss',

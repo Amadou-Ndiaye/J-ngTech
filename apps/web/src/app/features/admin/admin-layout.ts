@@ -28,17 +28,18 @@ import { PAGES_ADMIN } from './configs';
     <router-outlet />
   `,
   styles: `
+    /* Barre vert foncé, posée sur la bande verte des pages. */
     .menu-admin {
       padding: 0.5rem 1rem;
-      background: #f1f5f2;
-      border-bottom: 1px solid #d0d0d0;
+      background: #062e1e;
     }
 
     ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.25rem 1rem;
-      margin: 0;
+      gap: 0.25rem;
+      max-width: 72rem;
+      margin: 0 auto;
       padding: 0;
       list-style: none;
     }
@@ -46,12 +47,26 @@ import { PAGES_ADMIN } from './configs';
     a {
       display: inline-flex;
       align-items: center;
-      min-height: 2.75rem;
-      color: var(--couleur-principale);
+      min-height: 2.5rem;
+      padding-inline: 0.75rem;
+      color: #e3f1e9;
+      text-decoration: none;
+      border-radius: 999px;
+    }
+
+    a:hover {
+      color: #fff;
+      background: rgb(255 255 255 / 12%);
+    }
+
+    a:focus-visible {
+      outline-color: #fcd34d;
     }
 
     a.actif {
       font-weight: 700;
+      color: #062e1e;
+      background: #fcd34d;
     }
   `,
 })

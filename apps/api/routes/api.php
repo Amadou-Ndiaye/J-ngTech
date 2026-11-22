@@ -20,6 +20,7 @@ use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\ChiffresController;
 use App\Http\Controllers\CompteController;
+use App\Http\Controllers\CoursController;
 use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\LeconController;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('health');
 Route::get('/chiffres', ChiffresController::class)->name('chiffres');
+Route::get('/cours', CoursController::class)->name('cours');
 
 // Réservées aux visiteurs non connectés.
 Route::middleware(SeulementVisiteur::class)->group(function () {

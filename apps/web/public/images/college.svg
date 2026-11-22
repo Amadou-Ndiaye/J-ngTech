@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <!-- Image provisoire du collège : à remplacer par une photo (400 × 220). -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#138a57"/><stop offset="1" stop-color="#073f28"/></linearGradient></defs>
+  <rect width="400" height="220" fill="url(#g)"/>
+  <circle cx="340" cy="40" r="70" fill="#fff" opacity=".08"/>
+  <rect x="140" y="50" width="120" height="130" rx="10" fill="#fff"/>
+  <rect x="140" y="50" width="20" height="130" rx="6" fill="#fcd34d"/>
+  <rect x="175" y="75" width="70" height="8" rx="4" fill="#0b5d3b"/>
+  <rect x="175" y="95" width="55" height="6" rx="3" fill="#b9dcc7"/>
+  <rect x="175" y="110" width="62" height="6" rx="3" fill="#b9dcc7"/>
+  <rect x="175" y="125" width="45" height="6" rx="3" fill="#b9dcc7"/>
+</svg>

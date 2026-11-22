@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 /**
  * Ligne de programme : une matière enseignée à un niveau,
@@ -61,5 +62,17 @@ class Programme extends Model
     public function chapitres(): HasMany
     {
         return $this->hasMany(Chapitre::class)->orderBy('ordre')->orderBy('id');
+    }
+
+    /** @return HasManyThrough<Lecon, Chapitre, $this> */
+    public function lecons(): HasManyThrough
+    {
+        return $this->hasManyThrough(Lecon::class, Chapitre::class);
+    }
+
+    /** @return HasManyThrough<Exercice, Chapitre, $this> */
+    public function exercices(): HasManyThrough
+    {
+        return $this->hasManyThrough(Exercice::class, Chapitre::class);
     }
 }

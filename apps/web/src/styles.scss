@@ -5,11 +5,13 @@
   --couleur-principale-fonce: #084a2f;
   --couleur-texte: #1a1a1a;
   --couleur-texte-doux: #4a4a4a;
-  --couleur-bordure: #8a8a8a;
+  --couleur-bordure: #8a9a91;
+  --couleur-fond: #f3f7f5;
+  --ombre-carte: 0 10px 30px -18px rgb(7 63 40 / 30%);
   --couleur-erreur: #b3261e;
   --couleur-fond-erreur: #fdecea;
   --couleur-danger: #b3261e;
-  --rayon: 0.5rem;
+  --rayon: 0.75rem;
 }
 
 *,
@@ -24,7 +26,24 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--couleur-texte);
-  background: #ffffff;
+  background: var(--couleur-fond);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--couleur-principale-fonce);
+}
+
+h2 {
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--couleur-principale);
 }
 
 /* Contour bien visible pour la navigation au clavier. */
@@ -35,14 +54,49 @@ body {
 
 /* ---------- Mise en page ---------- */
 
+/* Bande vert foncé en haut de chaque page ; l'accueil la recouvre par sa bannière. */
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: 60vh;
+}
+
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 10rem;
+  background:
+    radial-gradient(circle at 85% 0%, rgb(34 197 94 / 25%) 0, transparent 45%),
+    linear-gradient(160deg, #0b5d3b, #073f28);
+}
+
+/* Contenu de chaque page : une carte blanche qui chevauche la bande verte. */
 .page {
-  max-width: 32rem;
-  margin-inline: auto;
-  padding: 1rem;
+  max-width: 34rem;
+  margin: 1.5rem 0.75rem 0;
+  padding: 1.5rem 1.25rem;
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 50px -25px rgb(7 63 40 / 45%);
+}
+
+@media (min-width: 36rem) {
+  .page {
+    margin: 2.5rem auto 0;
+    padding: 2rem;
+  }
 }
 
 .page--large {
   max-width: 64rem;
+}
+
+@media (min-width: 36rem) and (max-width: 66rem) {
+  .page--large {
+    margin-inline: 1rem;
+  }
 }
 
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran. */
@@ -85,8 +139,27 @@ body {
   min-height: 2.75rem; /* Zone tactile confortable. */
   padding: 0.5rem 0.75rem;
   font: inherit;
+  background: #fbfdfc;
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--rayon);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.champ input:focus,
+.champ textarea:focus,
+.champ select:focus {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 3px rgb(11 93 59 / 18%);
+  outline: none;
+}
+
+.champ input:focus-visible,
+.champ textarea:focus-visible,
+.champ select:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 1px;
 }
 
 .champ input[aria-invalid='true'],
@@ -114,6 +187,7 @@ body {
 
 .alerte {
   padding: 0.75rem 1rem;
+  border-left: 4px solid var(--couleur-erreur);
   border-radius: var(--rayon);
   color: var(--couleur-erreur);
   background: var(--couleur-fond-erreur);
@@ -148,8 +222,16 @@ body {
   background: var(--couleur-principale);
   border: 0;
   border-radius: var(--rayon);
+  box-shadow: 0 6px 16px -10px rgb(7 63 40 / 60%);
   cursor: pointer;
   text-decoration: none;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.bouton:active {
+  transform: translateY(1px);
 }
 
 .bouton:hover {
@@ -165,6 +247,7 @@ body {
   color: var(--couleur-principale);
   background: transparent;
   border: 2px solid var(--couleur-principale);
+  box-shadow: none;
 }
 
 .bouton--secondaire:hover {
@@ -183,6 +266,7 @@ body {
 
 .succes {
   padding: 0.75rem 1rem;
+  border-left: 4px solid #2e7d32;
   border-radius: var(--rayon);
   color: #1b5e20;
   background: #e8f5e9;
@@ -190,9 +274,11 @@ body {
 
 .carte {
   margin-block: 1rem;
-  padding: 1rem;
-  border: 1px solid #d0d0d0;
-  border-radius: var(--rayon);
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e3ebe6;
+  border-radius: 1rem;
+  box-shadow: var(--ombre-carte);
 }
 
 .carte h2 {
@@ -233,12 +319,26 @@ body {
 }
 
 .liste-contenus {
-  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
 }
 
 .liste-contenus li {
-  min-height: 2.75rem;
-  padding-block: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  background: #f7faf8;
+  border: 1px solid #e3ebe6;
+  border-radius: var(--rayon);
+}
+
+.liste-contenus li:hover {
+  border-color: #b9dcc7;
 }
 
 .statut-contenu {
@@ -272,14 +372,17 @@ body {
 .encadre {
   display: block;
   margin-block: 1rem;
-  padding: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
   border-left: 4px solid var(--couleur-principale);
   border-radius: var(--rayon);
-  background: #f1f5f2;
+  background: #eef7f1;
 }
 
 .question {
   margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e3ebe6;
+  border-radius: 1rem;
 }
 
 .question legend {
@@ -350,4 +453,38 @@ body {
   &:hover {
     background: #e8f5ee;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .carte-niveau:hover {
+    transform: none !important;
+  }
+}
+
+/* Couleurs des icônes en tuile (accueil). */
+
+.tuile--vert {
+  color: var(--couleur-principale);
+  background: #dcf2e4;
+}
+
+.tuile--bleu {
+  color: #1d4ed8;
+  background: #e0eaff;
+}
+
+.tuile--orange {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.tuile--violet {
+  color: #6b21a8;
+  background: #f3e8ff;
 }

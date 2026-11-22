@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Illustration : un élève révise sur son téléphone">
+  <!-- Image provisoire : à remplacer par une vraie photo (banniere.jpg ou banniere.webp). -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f7ef"/>
+      <stop offset="1" stop-color="#fff8dc"/>
+    </linearGradient>
+    <linearGradient id="vert" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#138a57"/>
+      <stop offset="1" stop-color="#0b5d3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="520" rx="36" fill="url(#fond)"/>
+  <!-- Formules qui flottent -->
+  <g fill="#0b5d3b" opacity=".35" font-family="Georgia, serif" font-size="30" font-style="italic">
+    <text x="60" y="90">x² + 2x</text>
+    <text x="470" y="80">π r²</text>
+    <text x="500" y="440">√9 = 3</text>
+    <text x="40" y="460">a/b</text>
+  </g>
+  <!-- Livres -->
+  <rect x="70" y="330" width="210" height="34" rx="6" fill="#fcd34d"/>
+  <rect x="85" y="296" width="190" height="34" rx="6" fill="#0b5d3b"/>
+  <rect x="78" y="262" width="200" height="34" rx="6" fill="#1d4ed8"/>
+  <!-- Personnage -->
+  <circle cx="390" cy="190" r="58" fill="#7a4a2a"/>
+  <path d="M332 180c0-46 30-70 58-70s58 24 58 70c-14-24-34-34-58-34s-44 10-58 34z" fill="#1f2933"/>
+  <path d="M290 470c0-96 44-160 100-160s100 64 100 160z" fill="url(#vert)"/>
+  <!-- Téléphone -->
+  <rect x="352" y="330" width="78" height="128" rx="14" fill="#1f2933"/>
+  <rect x="360" y="342" width="62" height="100" rx="8" fill="#fff"/>
+  <rect x="368" y="356" width="46" height="8" rx="4" fill="#0b5d3b"/>
+  <rect x="368" y="372" width="34" height="6" rx="3" fill="#cfd8d3"/>
+  <rect x="368" y="386" width="46" height="18" rx="5" fill="#dcf2e4"/>
+  <circle cx="380" cy="424" r="8" fill="#16a34a"/>
+  <path d="M376 424l3 3 6-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Toque -->
+  <path d="M470 120l70-30 70 30-70 30z" fill="#1f2933"/>
+  <path d="M500 133v28c20 12 60 12 80 0v-28l-40 17z" fill="#1f2933"/>
+  <path d="M600 124v40" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/>
+</svg>

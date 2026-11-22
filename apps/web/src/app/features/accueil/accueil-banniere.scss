@@ -71,6 +71,7 @@ h1 {
   margin: 0 0 1rem;
   font-size: 2.25rem;
   font-weight: 800;
+  color: #fff;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -108,96 +109,17 @@ h1 {
   }
 }
 
-/* Illustration du téléphone */
-.telephone {
-  justify-self: center;
-  width: min(18rem, 100%);
-  padding: 0.75rem;
-  background: #111a16;
-  border: 1px solid rgb(255 255 255 / 15%);
-  border-radius: 2.25rem;
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 60%);
-  transform: rotate(2deg);
-}
-
-.telephone__ecran {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.5rem 1rem;
-  background: #fff;
-  border-radius: 1.75rem;
-
-  p {
-    margin: 0;
-  }
-}
-
-.telephone__matiere {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: $vert;
-}
-
-.telephone__titre {
-  font-size: 1.125rem;
-  font-weight: 800;
-}
-
-.telephone__barre {
-  height: 0.5rem;
-  background: #e5efe9;
-  border-radius: 999px;
-
-  span {
-    display: block;
-    width: 75%;
-    height: 100%;
-    background: linear-gradient(90deg, $vert, #22c55e);
-    border-radius: inherit;
-  }
-}
-
-.telephone__legende {
-  font-size: 0.8125rem;
-  color: var(--couleur-texte-doux);
-}
-
-.telephone__carte {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-  padding: 0.75rem;
-  border-radius: 1rem;
-
-  small {
-    display: block;
-    color: var(--couleur-texte-doux);
-  }
-}
-
-.telephone__carte--score {
-  background: #ecfdf3;
-}
-
-.telephone__carte--conseil {
-  background: #fff7e6;
-}
-
-.ico-rond {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  font-weight: 800;
-  color: #fff;
-  background: $vert;
-  border-radius: 50%;
-
-  .telephone__carte--conseil & {
-    background: #b45309;
-  }
+/* Image de la bannière */
+/* object-fit : n'importe quelle photo remplit le cadre sans être déformée. */
+.hero__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 520;
+  object-fit: cover;
+  border: 6px solid rgb(255 255 255 / 12%);
+  border-radius: 2rem;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 55%);
 }
 
 @media (min-width: 40rem) {

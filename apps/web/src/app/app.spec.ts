@@ -29,6 +29,17 @@ describe('App', () => {
     expect(nav).not.toContain('Mon compte');
   });
 
+  it('affiche le pied de page avec les documents légaux et WhatsApp', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const pied = (fixture.nativeElement as HTMLElement).querySelector('footer');
+    const liens = [...(pied?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+
+    expect(liens).toContain('/conditions-utilisation');
+    expect(liens).toContain('/confidentialite');
+    expect(liens).toContain('https://wa.me/221775887104');
+  });
+
   it('ouvre et ferme le menu sur téléphone avec le bouton', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

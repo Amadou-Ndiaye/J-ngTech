@@ -4,11 +4,13 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 
 import { AuthService } from './core/auth/auth.service';
+import { CONTACT } from './core/contact';
+import { PiedDePage } from './core/layout/pied-de-page';
 
-/** Coquille de l'application : menu commun + zone où s'affichent les pages. */
+/** Coquille de l'application : menu commun, page affichée et pied de page. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, PiedDePage],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +18,7 @@ import { AuthService } from './core/auth/auth.service';
 })
 export class App {
   protected readonly auth = inject(AuthService);
+  protected readonly contact = CONTACT;
 
   /** Menu déroulant sur téléphone (sur grand écran, il est toujours affiché). */
   protected readonly menuOuvert = signal(false);

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Niveau d'études : 6e, Terminale, Licence 1… */
-#[Fillable(['cycle_id', 'code', 'libelle', 'ordre', 'premier_semestre'])]
+#[Fillable(['cycle_id', 'code', 'libelle', 'diplome', 'ordre', 'premier_semestre'])]
 class Niveau extends Model
 {
     protected $table = 'niveaux';

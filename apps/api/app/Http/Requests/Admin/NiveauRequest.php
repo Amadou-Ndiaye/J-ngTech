@@ -19,6 +19,7 @@ class NiveauRequest extends FormRequest
                 Rule::unique('niveaux', 'code')->ignore($this->route('niveau')),
             ],
             'libelle' => ['required', 'string', 'max:100'],
+            'diplome' => ['nullable', 'string', 'max:60'],
             'ordre' => ['required', 'integer', 'between:1,50'],
             'premier_semestre' => ['nullable', 'integer', 'between:1,11'],
         ];
@@ -49,6 +50,9 @@ class NiveauRequest extends FormRequest
             }
             if (! $estSuperieur && $this->filled('premier_semestre')) {
                 $validator->errors()->add('premier_semestre', 'Les semestres ne concernent que le supérieur.');
+            }
+            if (! $estSuperieur && $this->filled('diplome')) {
+                $validator->errors()->add('diplome', 'Le diplôme ne concerne que le supérieur.');
             }
         }];
     }

@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -15,10 +16,15 @@ import {
   CodeCycle,
   ChoixParcours,
   Parcours,
+  CATEGORIES_ETABLISSEMENT,
+  Niveau,
   ParcoursPasse,
   Referentiel,
   nomCourt,
 } from './parcours';
+
+/** Groupe des niveaux du supérieur sans diplôme renseigné. */
+const SANS_DIPLOME = 'Autres formations';
 import { ParcoursService } from './parcours.service';
 
 /** Valeur choisie quand l'établissement ou la filière n'est pas dans la liste. */
@@ -33,7 +39,7 @@ const AUCUNE_ERREUR: ErreursFormulaire = { champs: {}, general: null };
  */
 @Component({
   selector: 'app-mon-parcours',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mon-parcours.html',
   styles: `
@@ -93,6 +99,8 @@ export class MonParcours implements OnInit {
 
   protected readonly formulaire = new FormGroup({
     cycle: new FormControl<CodeCycle | null>(null),
+    // Supérieur seulement : sert à filtrer les niveaux (non envoyé à l'API).
+    diplome: new FormControl<string | null>(null),
     niveau_id: new FormControl<number | null>(null),
     serie_id: new FormControl<number | null>(null),
     etablissement: new FormControl<ChoixListe>(null),
@@ -114,9 +122,34 @@ export class MonParcours implements OnInit {
 
   protected readonly cycle = computed(() => this.valeurs().cycle ?? null);
 
-  protected readonly niveaux = computed(
+  /** Tous les niveaux du cycle choisi. */
+  private readonly niveauxDuCycle = computed(
     () => this.referentiel()?.cycles.find((c) => c.code === this.cycle())?.niveaux ?? [],
   );
+
+  /** Supérieur : les diplômes proposés (Licence, Master…), dans l'ordre des niveaux. */
+  protected readonly diplomes = computed(() =>
+    this.cycle() === 'superieur' ? [...new Set(this.niveauxDuCycle().map(diplomeDe))] : [],
+  );
+
+  /** Le choix du diplôme n'est demandé que s'il y en a plusieurs. */
+  protected readonly choisirLeDiplome = computed(() => this.diplomes().length > 1);
+
+  /** Niveaux proposés : ceux du cycle, et du diplôme choisi s'il y a lieu. */
+  protected readonly niveaux = computed(() => {
+    const niveaux = this.niveauxDuCycle();
+    const diplome = this.valeurs().diplome;
+    return this.choisirLeDiplome() ? niveaux.filter((n) => diplomeDe(n) === diplome) : niveaux;
+  });
+
+  /** Établissements regroupés par catégorie (université, école, institut). */
+  protected readonly groupesEtablissements = computed(() => {
+    const etablissements = this.referentiel()?.etablissements ?? [];
+    return CATEGORIES_ETABLISSEMENT.map((c) => ({
+      titre: c.titre,
+      etablissements: etablissements.filter((e) => (e.categorie ?? 'universite') === c.code),
+    })).filter((groupe) => groupe.etablissements.length > 0);
+  });
 
   protected readonly semestres = computed(
     () => this.niveaux().find((n) => n.id === this.valeurs().niveau_id)?.semestres ?? [],
@@ -155,12 +188,18 @@ export class MonParcours implements OnInit {
   /** Changer de cycle efface les choix qui dépendaient de l'ancien. */
   protected choisirCycle(): void {
     this.formulaire.patchValue({
+      diplome: null,
       niveau_id: null,
       serie_id: null,
       etablissement: null,
       filiere: null,
       semestre: null,
     });
+  }
+
+  /** Changer de diplôme efface le niveau, qui en dépendait. */
+  protected choisirDiplome(): void {
+    this.formulaire.patchValue({ niveau_id: null, semestre: null });
   }
 
   protected choisirNiveau(): void {
@@ -222,8 +261,12 @@ export class MonParcours implements OnInit {
       manquants['cycle'] = 'Choisissez votre cycle.';
       return manquants;
     }
+    if (v.cycle === 'superieur' && this.choisirLeDiplome() && !v.diplome) {
+      manquants['diplome'] = 'Choisissez votre diplôme.';
+    }
     if (!v.niveau_id) {
-      manquants['niveau_id'] = 'Choisissez votre niveau.';
+      manquants['niveau_id'] =
+        v.cycle === 'superieur' ? "Choisissez votre niveau d'études." : 'Choisissez votre classe.';
     }
     if (v.cycle === 'secondaire' && !v.serie_id) {
       manquants['serie_id'] = 'Choisissez votre série.';
@@ -259,6 +302,7 @@ export class MonParcours implements OnInit {
 
     this.formulaire.setValue({
       cycle: parcours.niveau.cycle.code,
+      diplome: superieur ? diplomeDe(parcours.niveau) : null,
       niveau_id: parcours.niveau_id,
       serie_id: parcours.serie_id,
       etablissement: superieur ? (parcours.filiere?.etablissement_id ?? HORS_LISTE) : null,
@@ -267,4 +311,8 @@ export class MonParcours implements OnInit {
       annee_scolaire: parcours.annee_scolaire ?? this.referentiel()?.annee_courante ?? null,
     });
   }
+}
+
+function diplomeDe(niveau: Niveau): string {
+  return niveau.diplome || SANS_DIPLOME;
 }

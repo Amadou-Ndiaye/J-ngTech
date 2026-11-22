@@ -60,11 +60,23 @@ class ReferentielsAdminTest extends AdminTestCase
 
     public function test_un_etablissement_est_public_ou_prive(): void
     {
-        $this->postJson('/api/admin/etablissements', ['nom' => 'Université A', 'type' => 'public'])
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Université A', 'categorie' => 'universite', 'type' => 'public'])
             ->assertCreated();
 
-        $this->postJson('/api/admin/etablissements', ['nom' => 'Université B', 'type' => 'autre'])
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Université B', 'categorie' => 'universite', 'type' => 'autre'])
             ->assertJsonValidationErrors('type');
+    }
+
+    public function test_un_etablissement_est_une_universite_une_ecole_ou_un_institut(): void
+    {
+        $this->postJson('/api/admin/etablissements', ['nom' => 'École A', 'categorie' => 'ecole', 'type' => 'prive'])
+            ->assertCreated()
+            ->assertJsonPath('data.categorie', 'ecole');
+
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Lycée B', 'categorie' => 'lycee', 'type' => 'public'])
+            ->assertJsonValidationErrors('categorie');
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Sans catégorie', 'type' => 'public'])
+            ->assertJsonValidationErrors('categorie');
     }
 
     public function test_une_filiere_appartient_a_un_etablissement(): void
@@ -106,7 +118,10 @@ class ReferentielsAdminTest extends AdminTestCase
             'libelle' => 'BTS 1re année',
             'ordre' => 10,
             'premier_semestre' => 1,
-        ])->assertCreated()->assertJsonPath('data.cycle.code', 'superieur');
+            'diplome' => 'BTS',
+        ])->assertCreated()
+            ->assertJsonPath('data.cycle.code', 'superieur')
+            ->assertJsonPath('data.diplome', 'BTS');
 
         $this->postJson('/api/admin/niveaux', [
             'cycle_id' => $cycle->id,
@@ -127,6 +142,21 @@ class ReferentielsAdminTest extends AdminTestCase
 
         $this->postJson('/api/admin/niveaux', ['cycle_id' => $moyen->id, 'code' => 'cm2', 'libelle' => 'X', 'ordre' => 9, 'premier_semestre' => 1])
             ->assertJsonValidationErrors(['premier_semestre' => 'Les semestres ne concernent que le supérieur.']);
+    }
+
+    public function test_le_diplome_ne_concerne_que_le_superieur(): void
+    {
+        $moyen = Cycle::where('code', Cycle::MOYEN)->first();
+
+        $this->postJson('/api/admin/niveaux', ['cycle_id' => $moyen->id, 'code' => 'cm2', 'libelle' => 'X', 'ordre' => 9, 'diplome' => 'Licence'])
+            ->assertJsonValidationErrors(['diplome' => 'Le diplôme ne concerne que le supérieur.']);
+    }
+
+    public function test_les_niveaux_standard_ont_leur_diplome(): void
+    {
+        $this->assertSame('Licence', $this->niveau('l3')->diplome);
+        $this->assertSame('Master', $this->niveau('m1')->diplome);
+        $this->assertNull($this->niveau('3e')->diplome);
     }
 
     public function test_les_niveaux_du_superieur_suivent_la_numerotation_lmd(): void

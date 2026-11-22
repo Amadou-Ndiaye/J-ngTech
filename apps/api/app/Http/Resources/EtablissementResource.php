@@ -16,6 +16,7 @@ class EtablissementResource extends JsonResource
             'id' => $this->id,
             'nom' => $this->nom,
             'sigle' => $this->sigle,
+            'categorie' => $this->categorie,
             'type' => $this->type,
             'ville' => $this->ville,
         ];

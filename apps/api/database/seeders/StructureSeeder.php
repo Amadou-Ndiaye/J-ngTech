@@ -55,6 +55,12 @@ class StructureSeeder extends Seeder
                     [
                         'cycle_id' => $cycle->id,
                         'libelle' => $libelle,
+                        // Supérieur : l1-l3 → Licence, m1-m2 → Master.
+                        'diplome' => match ($code[0] ?? '') {
+                            'l' => $codeCycle === Cycle::SUPERIEUR ? 'Licence' : null,
+                            'm' => $codeCycle === Cycle::SUPERIEUR ? 'Master' : null,
+                            default => null,
+                        },
                         'ordre' => $ordre,
                         // Supérieur, numérotation LMD : L1 = S1-S2, L2 = S3-S4… M2 = S9-S10.
                         'premier_semestre' => $codeCycle === Cycle::SUPERIEUR ? 2 * $ordre - 1 : null,

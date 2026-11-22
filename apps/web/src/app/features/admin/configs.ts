@@ -32,6 +32,7 @@ export const NIVEAUX: ConfigRessource = {
   colonnes: [
     { libelle: 'Cycle', valeur: (n) => texte(n, 'cycle', 'libelle') },
     { libelle: 'Niveau', valeur: (n) => texte(n, 'libelle') },
+    { libelle: 'Diplôme', valeur: (n) => texte(n, 'diplome') || '—' },
     { libelle: 'Code', valeur: (n) => texte(n, 'code') },
     { libelle: 'Ordre', valeur: (n) => texte(n, 'ordre') },
   ],
@@ -68,6 +69,13 @@ export const NIVEAUX: ConfigRessource = {
       aide: 'Numérotation LMD : 1 pour L1 (S1-S2), 3 pour L2 (S3-S4)… 9 pour M2 (S9-S10).',
       visibleSi: (valeurs, options) => codeDuCycleChoisi(valeurs, options) === 'superieur',
     },
+    {
+      cle: 'diplome',
+      libelle: 'Diplôme préparé',
+      type: 'texte',
+      aide: 'Ex. Licence, Master, BTS, DUT. Les apprenants choisissent d’abord leur diplôme.',
+      visibleSi: (valeurs, options) => codeDuCycleChoisi(valeurs, options) === 'superieur',
+    },
   ],
 };
 
@@ -96,6 +104,12 @@ export const SERIES: ConfigRessource = {
   ],
 };
 
+const CATEGORIES: OptionChoix[] = [
+  { valeur: 'universite', libelle: 'Université' },
+  { valeur: 'ecole', libelle: 'École supérieure' },
+  { valeur: 'institut', libelle: 'Institut de formation' },
+];
+
 const TYPES_ETABLISSEMENT: OptionChoix[] = [
   { valeur: 'public', libelle: 'Public' },
   { valeur: 'prive', libelle: 'Privé' },
@@ -105,11 +119,15 @@ export const ETABLISSEMENTS: ConfigRessource = {
   titre: 'Établissements',
   singulier: 'établissement',
   endpoint: 'etablissements',
-  description: "Établissements d'enseignement supérieur.",
+  description: 'Universités, écoles supérieures et instituts de formation.',
   nomElement: (e) => texte(e, 'nom'),
   colonnes: [
     { libelle: 'Nom', valeur: (e) => texte(e, 'nom') },
     { libelle: 'Sigle', valeur: (e) => texte(e, 'sigle') },
+    {
+      libelle: 'Catégorie',
+      valeur: (e) => CATEGORIES.find((c) => c.valeur === texte(e, 'categorie'))?.libelle ?? '',
+    },
     {
       libelle: 'Type',
       valeur: (e) => (texte(e, 'type') === 'prive' ? 'Privé' : 'Public'),
@@ -119,6 +137,13 @@ export const ETABLISSEMENTS: ConfigRessource = {
   champs: [
     { cle: 'nom', libelle: 'Nom', type: 'texte', obligatoire: true },
     { cle: 'sigle', libelle: 'Sigle', type: 'texte' },
+    {
+      cle: 'categorie',
+      libelle: 'Catégorie',
+      type: 'choix',
+      obligatoire: true,
+      options: { statique: CATEGORIES },
+    },
     {
       cle: 'type',
       libelle: 'Type',

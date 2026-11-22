@@ -26,23 +26,8 @@
         <p class="erreur" role="alert">{{ messageErreur('cycle') }}</p>
       </fieldset>
 
-      @if (cycle()) {
-        <div class="champ">
-          <label for="niveau">Niveau</label>
-          <select
-            id="niveau"
-            formControlName="niveau_id"
-            (change)="choisirNiveau()"
-            [attr.aria-invalid]="!!messageErreur('niveau_id')"
-            aria-describedby="niveau-erreur"
-          >
-            <option [ngValue]="null">— Choisir —</option>
-            @for (n of niveaux(); track n.id) {
-              <option [ngValue]="n.id">{{ n.libelle }}</option>
-            }
-          </select>
-          <p id="niveau-erreur" class="erreur">{{ messageErreur('niveau_id') }}</p>
-        </div>
+      @if (cycle() === 'moyen' || cycle() === 'secondaire') {
+        <ng-container [ngTemplateOutlet]="choixNiveau" />
       }
 
       @if (cycle() === 'secondaire') {
@@ -70,7 +55,7 @@
 
       @if (cycle() === 'superieur') {
         <div class="champ">
-          <label for="etablissement">Établissement</label>
+          <label for="etablissement">Université ou établissement</label>
           <select
             id="etablissement"
             formControlName="etablissement"
@@ -79,8 +64,12 @@
             aria-describedby="etablissement-erreur"
           >
             <option [ngValue]="null">— Choisir —</option>
-            @for (e of ref.etablissements; track e.id) {
-              <option [ngValue]="e.id">{{ e.nom }}</option>
+            @for (groupe of groupesEtablissements(); track groupe.titre) {
+              <optgroup [label]="groupe.titre">
+                @for (e of groupe.etablissements; track e.id) {
+                  <option [ngValue]="e.id">{{ e.nom }}</option>
+                }
+              </optgroup>
             }
             <option [ngValue]="HORS_LISTE">Mon établissement n'est pas dans la liste</option>
           </select>
@@ -89,7 +78,7 @@
 
         @if (etablissementChoisi()) {
           <div class="champ">
-            <label for="filiere">Filière</label>
+            <label for="filiere">Formation ou filière</label>
             <select
               id="filiere"
               formControlName="filiere"
@@ -111,6 +100,28 @@
             Vous verrez les contenus généraux de votre niveau (exemple : « Algèbre linéaire –
             Licence 1 »), valables quel que soit votre établissement.
           </p>
+        }
+
+        @if (choisirLeDiplome()) {
+          <fieldset class="champ">
+            <legend>Diplôme préparé</legend>
+            @for (d of diplomes(); track d) {
+              <label class="choix">
+                <input
+                  type="radio"
+                  formControlName="diplome"
+                  [value]="d"
+                  (change)="choisirDiplome()"
+                />
+                {{ d }}
+              </label>
+            }
+            <p class="erreur" role="alert">{{ messageErreur('diplome') }}</p>
+          </fieldset>
+        }
+
+        @if (!choisirLeDiplome() || formulaire.controls.diplome.value) {
+          <ng-container [ngTemplateOutlet]="choixNiveau" />
         }
 
         @if (semestres().length > 0) {
@@ -181,3 +192,22 @@
     }
   }
 </section>
+
+<ng-template #choixNiveau>
+  <div class="champ">
+    <label for="niveau">{{ cycle() === 'superieur' ? "Niveau d'études" : 'Classe' }}</label>
+    <select
+      id="niveau"
+      [formControl]="formulaire.controls.niveau_id"
+      (change)="choisirNiveau()"
+      [attr.aria-invalid]="!!messageErreur('niveau_id')"
+      aria-describedby="niveau-erreur"
+    >
+      <option [ngValue]="null">— Choisir —</option>
+      @for (n of niveaux(); track n.id) {
+        <option [ngValue]="n.id">{{ n.libelle }}</option>
+      }
+    </select>
+    <p id="niveau-erreur" class="erreur">{{ messageErreur('niveau_id') }}</p>
+  </div>
+</ng-template>

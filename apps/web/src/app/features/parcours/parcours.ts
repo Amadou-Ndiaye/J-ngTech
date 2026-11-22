@@ -9,6 +9,8 @@ export interface Niveau {
   cycle_id: number;
   code: string;
   libelle: string;
+  /** Supérieur : diplôme préparé (Licence, Master…). Null ou absent ailleurs. */
+  diplome?: string | null;
   ordre: number;
   /** Dans le supérieur, les 2 semestres du niveau (ex. L2 → [3, 4]). Vide sinon. */
   semestres: number[];
@@ -28,11 +30,23 @@ export interface Serie {
   libelle: string;
 }
 
+export type CategorieEtablissement = 'universite' | 'ecole' | 'institut';
+
 export interface Etablissement {
   id: number;
   nom: string;
   sigle: string | null;
+  /** Université, école supérieure ou institut de formation. */
+  categorie?: CategorieEtablissement;
 }
+
+/** Titres des groupes d'établissements, dans l'ordre d'affichage. */
+export const CATEGORIES_ETABLISSEMENT: readonly { code: CategorieEtablissement; titre: string }[] =
+  [
+    { code: 'universite', titre: 'Universités' },
+    { code: 'ecole', titre: 'Écoles supérieures' },
+    { code: 'institut', titre: 'Instituts de formation' },
+  ];
 
 export interface Filiere {
   id: number;

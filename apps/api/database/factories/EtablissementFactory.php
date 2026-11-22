@@ -18,6 +18,7 @@ class EtablissementFactory extends Factory
         return [
             'nom' => 'Établissement de test '.fake()->unique()->numberBetween(1, 9999),
             'sigle' => null,
+            'categorie' => 'universite',
             'type' => fake()->randomElement(Etablissement::TYPES),
             'ville' => null,
         ];

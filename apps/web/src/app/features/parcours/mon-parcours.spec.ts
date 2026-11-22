@@ -57,10 +57,11 @@ describe('MonParcours', () => {
   async function creer(
     parcours: Parcours | null = null,
     historique: ParcoursPasse[] = [],
+    referentiel: Referentiel = REFERENTIEL,
   ): Promise<void> {
     service.historique.mockReset().mockResolvedValue(historique);
     service.retirerDeLHistorique.mockReset().mockResolvedValue();
-    service.referentiel.mockReset().mockResolvedValue(REFERENTIEL);
+    service.referentiel.mockReset().mockResolvedValue(referentiel);
     service.monParcours.mockReset().mockResolvedValue(parcours);
     service.enregistrer.mockReset().mockResolvedValue();
 
@@ -262,5 +263,68 @@ describe('MonParcours', () => {
 
     expect(service.retirerDeLHistorique).toHaveBeenCalledWith(3);
     expect(element.textContent).not.toContain('Mon historique');
+  });
+
+  it('supérieur : établissements groupés, puis diplôme, puis niveau', async () => {
+    const avecDiplomes: Referentiel = {
+      ...REFERENTIEL,
+      cycles: [
+        REFERENTIEL.cycles[0],
+        REFERENTIEL.cycles[1],
+        {
+          ...REFERENTIEL.cycles[2],
+          niveaux: [
+            {
+              id: 8,
+              cycle_id: 3,
+              code: 'l1',
+              libelle: 'Licence 1',
+              diplome: 'Licence',
+              ordre: 1,
+              semestres: [1, 2],
+            },
+            {
+              id: 12,
+              cycle_id: 3,
+              code: 'm1',
+              libelle: 'Master 1',
+              diplome: 'Master',
+              ordre: 4,
+              semestres: [7, 8],
+            },
+          ],
+        },
+      ],
+      etablissements: [
+        { id: 5, nom: 'Université A', sigle: 'UA', categorie: 'universite' },
+        { id: 6, nom: 'École B', sigle: null, categorie: 'ecole' },
+      ],
+    };
+    await creer(null, [], avecDiplomes);
+
+    await cocher('Enseignement supérieur');
+    const groupes = [...element.querySelectorAll('#etablissement optgroup')].map((g) =>
+      g.getAttribute('label'),
+    );
+    expect(groupes).toEqual(['Universités', 'Écoles supérieures']);
+    expect(element.querySelector('label[for="etablissement"]')?.textContent).toContain(
+      'Université ou établissement',
+    );
+
+    // Le niveau n'apparaît qu'après le choix du diplôme, filtré par celui-ci.
+    expect(element.querySelector('#niveau')).toBeNull();
+    await cocher('Master');
+    const niveaux = [...element.querySelectorAll<HTMLOptionElement>('#niveau option')].map((o) =>
+      o.textContent?.trim(),
+    );
+    expect(niveaux).toEqual(['— Choisir —', 'Master 1']);
+    expect(element.querySelector('label[for="niveau"]')?.textContent).toContain("Niveau d'études");
+  });
+
+  it('collège et lycée : le niveau s’appelle « Classe »', async () => {
+    await creer();
+    await cocher('Enseignement moyen');
+
+    expect(element.querySelector('label[for="niveau"]')?.textContent).toContain('Classe');
   });
 });

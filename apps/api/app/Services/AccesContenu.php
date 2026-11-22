@@ -64,7 +64,7 @@ class AccesContenu
     {
         $limite = $this->limiteLecons ??= Reglage::valeur('lecons_gratuites_par_chapitre');
 
-        return $chapitre->lecons()->where('publie', true)->get()
+        return $chapitre->lecons()->where('publie', true)->withCount('documents')->get()
             ->values()
             ->each(fn (Lecon $lecon, int $rang) => $lecon->setAttribute(
                 'ouverte',

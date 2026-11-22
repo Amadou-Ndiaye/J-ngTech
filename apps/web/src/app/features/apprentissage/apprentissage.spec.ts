@@ -238,6 +238,8 @@ describe('Matière', () => {
               premium: false,
               ouverte: true,
               etat: 'terminee',
+              video: true,
+              nombre_documents: 2,
             },
             {
               id: 2,
@@ -246,6 +248,8 @@ describe('Matière', () => {
               premium: true,
               ouverte: false,
               etat: null,
+              video: false,
+              nombre_documents: 0,
             },
           ],
           exercices: [
@@ -266,7 +270,9 @@ describe('Matière', () => {
     expect(element.querySelector('a[href="/lecons/1"]')?.textContent).toContain('Leçon ouverte');
     expect(element.querySelector('a[href="/lecons/2"]')).toBeNull();
     expect(element.textContent).toContain('🔒 Leçon fermée');
-    expect(element.textContent).toContain('À revoir');
+    expect(element.textContent).toContain('Quiz : à revoir');
     expect(element.textContent).toContain('Dernier score : 40 %');
+    expect(element.textContent).toContain('▶ Vidéo');
+    expect(element.textContent).toContain('PDF ×2');
   });
 });

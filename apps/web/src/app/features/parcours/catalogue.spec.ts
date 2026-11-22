@@ -1,8 +1,15 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { AuthService } from '../../core/auth/auth.service';
 import { Catalogue } from './catalogue';
-import { Catalogue as DonneesCatalogue, Parcours, resumerParcours } from './parcours';
+import {
+  Catalogue as DonneesCatalogue,
+  MatiereCatalogue,
+  Parcours,
+  resumerParcours,
+} from './parcours';
 import { ParcoursService } from './parcours.service';
 
 const LICENCE: Parcours = {
@@ -28,12 +35,41 @@ const LICENCE: Parcours = {
   },
 };
 
-async function afficher(donnees: DonneesCatalogue): Promise<HTMLElement> {
+function matiere(autres: Partial<MatiereCatalogue>): MatiereCatalogue {
+  return {
+    id: 1,
+    matiere_id: 1,
+    libelle: 'Algèbre',
+    credits: null,
+    serie: null,
+    specifique_filiere: false,
+    nombre_chapitres: 2,
+    nombre_lecons: 4,
+    lecons_terminees: 0,
+    lecons_premium: 0,
+    score: null,
+    maitrise: null,
+    ...autres,
+  };
+}
+
+function donnees(autres: Partial<DonneesCatalogue> = {}): DonneesCatalogue {
+  return {
+    parcours: LICENCE,
+    prochaine_lecon: null,
+    matieres: [],
+    recommandations: [],
+    ...autres,
+  };
+}
+
+async function afficher(contenu: DonneesCatalogue): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     imports: [Catalogue],
     providers: [
       provideRouter([]),
-      { provide: ParcoursService, useValue: { catalogue: () => Promise.resolve(donnees) } },
+      { provide: ParcoursService, useValue: { catalogue: () => Promise.resolve(contenu) } },
+      { provide: AuthService, useValue: { utilisateur: signal({ prenom: 'Awa' }) } },
     ],
   });
   const fixture = TestBed.createComponent(Catalogue);
@@ -42,7 +78,7 @@ async function afficher(donnees: DonneesCatalogue): Promise<HTMLElement> {
   return fixture.nativeElement;
 }
 
-describe('Catalogue', () => {
+describe('Catalogue (Mes cours)', () => {
   it('résume le parcours', () => {
     expect(resumerParcours(LICENCE)).toBe('Licence 1 · Informatique (UA) · Semestre 1');
     expect(resumerParcours({ ...LICENCE, filiere: null, filiere_id: null })).toBe(
@@ -50,45 +86,98 @@ describe('Catalogue', () => {
     );
   });
 
+  it("accueille l'apprenant par son prénom", async () => {
+    const element = await afficher(donnees());
+
+    expect(element.querySelector('h1')?.textContent).toContain('Bonjour Awa');
+  });
+
   it('affiche les matières du parcours avec leurs précisions', async () => {
-    const element = await afficher({
-      parcours: LICENCE,
-      matieres: [
-        {
-          id: 1,
-          matiere_id: 1,
-          libelle: 'Algèbre',
-          credits: 6,
-          serie: null,
-          specifique_filiere: false,
-          nombre_chapitres: 2,
-          score: null,
-          maitrise: null,
-        },
-        {
-          id: 2,
-          matiere_id: 2,
-          libelle: 'Programmation',
-          credits: null,
-          serie: null,
-          specifique_filiere: true,
-          nombre_chapitres: 0,
-          score: null,
-          maitrise: null,
-        },
-      ],
-      recommandations: [],
-    });
+    const element = await afficher(
+      donnees({
+        matieres: [
+          matiere({ credits: 6 }),
+          matiere({
+            id: 2,
+            libelle: 'Programmation',
+            specifique_filiere: true,
+            nombre_chapitres: 0,
+            nombre_lecons: 0,
+          }),
+        ],
+      }),
+    );
 
     const matieres = [...element.querySelectorAll('.matiere')].map((m) => m.textContent);
     expect(matieres[0]).toContain('Algèbre');
     expect(matieres[0]).toContain('Contenu général · 6 crédits');
     expect(matieres[1]).toContain('Propre à votre filière');
+    expect(matieres[1]).toContain('Contenus en préparation');
     expect(element.querySelector('a[href="/mon-parcours"]')).not.toBeNull();
   });
 
+  it("montre l'avancement et les leçons Premium de chaque matière", async () => {
+    const element = await afficher(
+      donnees({ matieres: [matiere({ lecons_terminees: 1, lecons_premium: 2 })] }),
+    );
+
+    const barre = element.querySelector('progress')!;
+    expect(barre.value).toBe(1);
+    expect(barre.max).toBe(4);
+    expect(barre.getAttribute('aria-label')).toBe('Avancement en Algèbre');
+    expect(element.textContent).toContain('1 / 4 leçon(s) terminée(s)');
+    expect(element.textContent).toContain('🔒 2 leçon(s) Premium');
+  });
+
+  it('propose de reprendre la dernière leçon, sans la répéter dans les recommandations', async () => {
+    const element = await afficher(
+      donnees({
+        prochaine_lecon: {
+          type: 'reprendre',
+          lecon_id: 7,
+          titre: 'Les matrices',
+          matiere: 'Algèbre',
+          chapitre: 'Matrices',
+        },
+        recommandations: [
+          {
+            type: 'reprendre_lecon',
+            titre: 'Reprendre la leçon « Les matrices »',
+            raison: 'Commencée',
+            lien: { page: 'lecon', id: 7 },
+          },
+        ],
+      }),
+    );
+
+    expect(element.textContent).toContain('Reprendre où vous en étiez');
+    expect(element.querySelector('a[href="/lecons/7"]')?.textContent).toContain(
+      'Reprendre la leçon',
+    );
+    expect(element.textContent).not.toContain('Recommandé pour vous');
+  });
+
+  it('invite un nouvel apprenant à commencer', async () => {
+    const element = await afficher(
+      donnees({
+        prochaine_lecon: {
+          type: 'commencer',
+          lecon_id: 3,
+          titre: 'Systèmes linéaires',
+          matiere: 'Algèbre',
+          chapitre: 'Systèmes',
+        },
+      }),
+    );
+
+    expect(element.textContent).toContain('Pour bien commencer');
+    expect(element.querySelector('a[href="/lecons/3"]')?.textContent).toContain(
+      'Commencer cette leçon',
+    );
+  });
+
   it('prévient quand aucune matière n’est encore disponible', async () => {
-    const element = await afficher({ parcours: LICENCE, matieres: [], recommandations: [] });
+    const element = await afficher(donnees());
 
     expect(element.textContent).toContain("Aucune matière n'est encore disponible");
   });

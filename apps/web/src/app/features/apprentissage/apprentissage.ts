@@ -10,6 +10,9 @@ export interface LeconResume {
   premium: boolean;
   ouverte: boolean;
   etat: 'commencee' | 'terminee' | null;
+  /** La leçon a une vidéo. */
+  video: boolean;
+  nombre_documents: number;
 }
 
 export interface ExerciceResume {
@@ -108,13 +111,14 @@ export interface Recommandation {
 }
 
 const LIBELLES_MAITRISE: Record<Exclude<Maitrise, null>, string> = {
-  a_revoir: 'À revoir',
-  en_cours: 'En cours',
-  maitrise: 'Maîtrisé',
+  a_revoir: 'Quiz : à revoir',
+  en_cours: 'Quiz : en cours',
+  maitrise: 'Quiz : maîtrisé',
 };
 
+/** Niveau de maîtrise, calculé d'après les scores aux quiz (pas d'après les leçons lues). */
 export function libelleMaitrise(maitrise: Maitrise): string {
-  return maitrise ? LIBELLES_MAITRISE[maitrise] : 'Pas commencé';
+  return maitrise ? LIBELLES_MAITRISE[maitrise] : 'Aucun quiz fait';
 }
 
 const LIBELLES_STATUT: Record<Statut, string> = {

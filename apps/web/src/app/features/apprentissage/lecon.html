@@ -1,6 +1,6 @@
 <article class="page">
   @if (erreur(); as e) {
-    <p><a routerLink="/catalogue">← Mes matières</a></p>
+    <p><a routerLink="/catalogue">← Mes cours</a></p>
     @if (e.premium) {
       <h1>Leçon réservée au Premium</h1>
       <p>{{ e.message }}</p>

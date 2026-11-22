@@ -43,7 +43,7 @@ import { Logo } from './logo';
           <h2>Mon espace</h2>
           @if (auth.estConnecte()) {
             <a [routerLink]="auth.pageDArrivee()">
-              {{ auth.estAdmin() ? 'Tableau de bord' : 'Mes matières' }}
+              {{ auth.estAdmin() ? 'Tableau de bord' : 'Mes cours' }}
             </a>
             <a routerLink="/mon-compte">Mon compte</a>
           } @else {

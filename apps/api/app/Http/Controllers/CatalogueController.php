@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\ParcoursResource;
+use App\Models\Chapitre;
+use App\Models\Lecon;
 use App\Models\Programme;
+use App\Services\AccesContenu;
+use App\Services\ProchaineLecon;
 use App\Services\Progression;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,16 +23,22 @@ class CatalogueController extends Controller
             return response()->json(['message' => 'Définissez d\'abord votre parcours.'], 409);
         }
 
-        $progression = new Progression($request->user());
+        $utilisateur = $request->user();
+        $progression = new Progression($utilisateur);
+        $acces = new AccesContenu($utilisateur);
+        $terminees = $utilisateur->lectures()->whereNotNull('terminee_at')->pluck('lecon_id');
 
-        $matieres = $parcours->programmes()
+        $programmes = $parcours->programmes()
             ->with(['matiere', 'serie', 'chapitres'])
             ->join('matieres', 'matieres.id', '=', 'programmes.matiere_id')
             ->orderBy('matieres.libelle')
             ->select('programmes.*')
-            ->get()
-            ->map(function (Programme $ligne) use ($progression) {
+            ->get();
+
+        $matieres = $programmes
+            ->map(function (Programme $ligne) use ($progression, $acces, $terminees) {
                 $score = $progression->scoreMatiere($ligne);
+                $lecons = $ligne->chapitres->flatMap(fn (Chapitre $chapitre) => $acces->lecons($chapitre));
 
                 return [
                     'id' => $ligne->id,
@@ -40,6 +50,10 @@ class CatalogueController extends Controller
                     'serie' => $ligne->serie?->code,
                     'specifique_filiere' => $ligne->filiere_id !== null,
                     'nombre_chapitres' => $ligne->chapitres->count(),
+                    // Avancement : leçons publiées, terminées, et réservées au Premium (fermées).
+                    'nombre_lecons' => $lecons->count(),
+                    'lecons_terminees' => $lecons->filter(fn (Lecon $l) => $terminees->contains($l->id))->count(),
+                    'lecons_premium' => $lecons->reject(fn (Lecon $l) => $l->getAttribute('ouverte'))->count(),
                     'score' => $score,
                     'maitrise' => $progression->maitrise($score),
                 ];
@@ -48,7 +62,8 @@ class CatalogueController extends Controller
         return response()->json([
             'data' => [
                 'parcours' => new ParcoursResource($parcours),
-                'matieres' => $matieres,
+                'prochaine_lecon' => (new ProchaineLecon($utilisateur, $acces))->pour($programmes),
+                'matieres' => $matieres->values(),
                 'recommandations' => $progression->recommandations(),
             ],
         ]);

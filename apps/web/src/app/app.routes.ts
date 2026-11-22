@@ -69,7 +69,7 @@ export const routes: Routes = [
   },
   {
     path: 'catalogue',
-    title: 'Mes matières – JàngTech',
+    title: 'Mes cours – JàngTech',
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/parcours/catalogue').then((m) => m.Catalogue),
   },

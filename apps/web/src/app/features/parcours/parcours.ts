@@ -75,12 +75,27 @@ export interface MatiereCatalogue {
   /** Supérieur : vrai si propre à sa filière, faux si contenu général. */
   specifique_filiere: boolean;
   nombre_chapitres: number;
+  /** Leçons publiées de la matière. */
+  nombre_lecons: number;
+  lecons_terminees: number;
+  /** Leçons fermées à cet apprenant (Premium). */
+  lecons_premium: number;
   score: number | null;
   maitrise: Maitrise;
 }
 
+/** Leçon proposée en haut de « Mes cours ». */
+export interface ProchaineLecon {
+  type: 'commencer' | 'reprendre' | 'continuer';
+  lecon_id: number;
+  titre: string;
+  matiere: string;
+  chapitre: string;
+}
+
 export interface Catalogue {
   parcours: Parcours;
+  prochaine_lecon: ProchaineLecon | null;
   matieres: MatiereCatalogue[];
   recommandations: Recommandation[];
 }

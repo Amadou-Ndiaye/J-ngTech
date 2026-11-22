@@ -55,6 +55,9 @@ class MatiereController extends Controller
                         'statut' => $lecon->statut,
                         'premium' => $lecon->premium,
                         'ouverte' => $lecon->getAttribute('ouverte'),
+                        // Repères affichés à côté du titre : vidéo, nombre de PDF.
+                        'video' => $lecon->video_url !== null,
+                        'nombre_documents' => $lecon->documents_count,
                         'etat' => match (true) {
                             ! $lectures->has($lecon->id) => null,
                             $lectures->get($lecon->id) === null => 'commencee',

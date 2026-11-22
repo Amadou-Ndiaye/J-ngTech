@@ -1,5 +1,5 @@
 <section class="page">
-  <p><a routerLink="/catalogue">← Mes matières</a></p>
+  <p><a routerLink="/catalogue">← Mes cours</a></p>
 
   @if (erreur(); as e) {
     <p class="alerte" role="alert">{{ e.message }}</p>
@@ -50,6 +50,14 @@
                 } @else {
                   <span>🔒 {{ lecon.titre }}</span>
                   <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                }
+                @if (lecon.video) {
+                  <span class="badge" title="Contient une vidéo">▶ Vidéo</span>
+                }
+                @if (lecon.nombre_documents > 0) {
+                  <span class="badge" title="Documents PDF">
+                    PDF{{ lecon.nombre_documents > 1 ? ' ×' + lecon.nombre_documents : '' }}
+                  </span>
                 }
                 @if (lecon.etat === 'terminee') {
                   <span class="badge badge--maitrise">Terminée</span>

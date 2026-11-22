@@ -1,5 +1,11 @@
 <section class="page">
-  <h1>Mes matières</h1>
+  <h1>
+    @if (prenom(); as p) {
+      Bonjour {{ p }}&nbsp;!
+    } @else {
+      Mes cours
+    }
+  </h1>
 
   @if (chargement()) {
     <p role="status">Chargement…</p>
@@ -11,11 +17,22 @@
       <a routerLink="/mon-parcours">Modifier mon parcours</a>
     </p>
 
-    @if (cat.recommandations.length > 0) {
+    @if (cat.prochaine_lecon; as prochaine) {
+      <section class="reprendre" aria-labelledby="titre-reprendre">
+        <h2 id="titre-reprendre">{{ titreProchaine(prochaine.type) }}</h2>
+        <p class="reprendre__lecon">{{ prochaine.titre }}</p>
+        <p class="precision">{{ prochaine.matiere }} · {{ prochaine.chapitre }}</p>
+        <a class="bouton" [routerLink]="['/lecons', prochaine.lecon_id]">
+          {{ boutonProchaine(prochaine.type) }}
+        </a>
+      </section>
+    }
+
+    @if (recommandations().length > 0) {
       <section aria-labelledby="titre-recos">
         <h2 id="titre-recos">Recommandé pour vous</h2>
         <ul class="recommandations">
-          @for (reco of cat.recommandations.slice(0, 5); track $index) {
+          @for (reco of recommandations(); track $index) {
             <li>
               <a [routerLink]="lienRecommandation(reco)">{{ reco.titre }}</a>
               <span class="precision">{{ reco.raison }}</span>
@@ -31,7 +48,7 @@
         progressivement : revenez bientôt.
       </p>
     } @else {
-      <h2>Matières</h2>
+      <h2>Mes matières</h2>
       <ul class="matieres">
         @for (matiere of cat.matieres; track matiere.id) {
           <li class="matiere">
@@ -41,10 +58,21 @@
             @if (precision(matiere); as texte) {
               <p class="precision">{{ texte }}</p>
             }
-            <p class="precision">
-              @if (matiere.nombre_chapitres === 0) {
-                Contenus en préparation
-              } @else {
+
+            @if (matiere.nombre_lecons === 0) {
+              <p class="precision">Contenus en préparation</p>
+            } @else {
+              <div class="avancement">
+                <progress
+                  [value]="matiere.lecons_terminees"
+                  [max]="matiere.nombre_lecons"
+                  [attr.aria-label]="'Avancement en ' + matiere.libelle"
+                ></progress>
+                <span class="precision">
+                  {{ matiere.lecons_terminees }} / {{ matiere.nombre_lecons }} leçon(s) terminée(s)
+                </span>
+              </div>
+              <p class="precision">
                 {{ matiere.nombre_chapitres }} chapitre(s) ·
                 <span class="badge" [class]="'badge--' + (matiere.maitrise ?? 'aucune')">
                   {{ libelleMaitrise(matiere.maitrise) }}
@@ -52,8 +80,14 @@
                 @if (matiere.score !== null) {
                   {{ matiere.score }} %
                 }
+              </p>
+              @if (matiere.lecons_premium > 0) {
+                <p class="precision">
+                  🔒 {{ matiere.lecons_premium }} leçon(s) Premium ·
+                  <a routerLink="/premium">Découvrir le Premium</a>
+                </p>
               }
-            </p>
+            }
           </li>
         }
       </ul>

@@ -12,7 +12,7 @@
     <div class="bandeau__actions">
       @if (auth.utilisateur()) {
         <a class="bouton bouton--grand" [routerLink]="auth.pageDArrivee()">
-          {{ auth.estAdmin() ? 'Mon tableau de bord' : 'Mes matières' }}
+          {{ auth.estAdmin() ? 'Mon tableau de bord' : 'Mes cours' }}
         </a>
       } @else {
         <a class="bouton bouton--grand" routerLink="/inscription">Commencer gratuitement</a>

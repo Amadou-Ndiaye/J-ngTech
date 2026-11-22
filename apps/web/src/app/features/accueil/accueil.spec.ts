@@ -90,9 +90,25 @@ describe('Accueil', () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    expect(page.querySelector('h1')?.textContent).toContain('Apprends simplement');
+    expect(page.querySelector('h1')?.textContent).toContain('Apprenez à votre rythme.');
+    expect(page.querySelector('h1')?.textContent).toContain('Réussissez à votre manière.');
+    expect(page.textContent).toContain("de la 6e à l'université");
     expect(lien(page, 'Commencer gratuitement')?.getAttribute('href')).toBe('/inscription');
-    expect(lien(page, "J'ai déjà un compte")?.getAttribute('href')).toBe('/connexion');
+    expect(lien(page, 'Découvrir les cours')?.getAttribute('href')).toBe('/#cours');
+  });
+
+  it('présente les trois parcours avec un lien vers les cours', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+    const titres = [...page.querySelectorAll('#niveaux h3')].map((h) => h.textContent?.trim());
+
+    expect(titres).toEqual([
+      'Enseignement moyen',
+      'Enseignement secondaire',
+      'Enseignement supérieur',
+    ]);
+    const liens = [...page.querySelectorAll('#niveaux a')].map((a) => a.getAttribute('href'));
+    expect(liens).toEqual(['/#cours', '/#cours', '/#cours']);
   });
 
   it("mène un visiteur à l'inscription depuis les niveaux et les offres", async () => {
@@ -108,7 +124,7 @@ describe('Accueil', () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    for (const id of ['niveaux', 'fonctionnement', 'offres']) {
+    for (const id of ['niveaux', 'cours', 'pourquoi', 'fonctionnement', 'offres']) {
       expect(page.querySelector(`section#${id}`)).not.toBeNull();
     }
   });

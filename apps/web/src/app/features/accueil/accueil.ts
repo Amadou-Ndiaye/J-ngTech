@@ -1,4 +1,4 @@
-import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { CONTACT } from '../../core/contact';
 import { AccueilBanniere } from './accueil-banniere';
 import { AccueilCours } from './accueil-cours';
+import { AccueilParcours } from './accueil-parcours';
 import { AccueilTemoignages } from './accueil-temoignages';
 
 type Couleur = 'vert' | 'bleu' | 'orange' | 'violet';
@@ -33,9 +34,9 @@ function libelle(nombre: number, singulier: string, pluriel: string): string {
   imports: [
     RouterLink,
     NgTemplateOutlet,
-    NgOptimizedImage,
     AccueilBanniere,
     AccueilCours,
+    AccueilParcours,
     AccueilTemoignages,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,34 +46,6 @@ function libelle(nombre: number, singulier: string, pluriel: string): string {
 export class Accueil {
   protected readonly auth = inject(AuthService);
   protected readonly contact = CONTACT;
-
-  /** Les trois cycles du cahier des charges (section 4). */
-  /** `image` : fichier de public/images, à remplacer par une photo (400 × 220). */
-  protected readonly cycles: readonly {
-    nom: string;
-    niveaux: string;
-    examen: string;
-    image: string;
-  }[] = [
-    {
-      nom: 'Collège',
-      niveaux: 'De la 6e à la 3e',
-      examen: 'Préparation au BFEM',
-      image: 'images/college.svg',
-    },
-    {
-      nom: 'Lycée',
-      niveaux: 'De la 2nde à la Terminale, selon ta série',
-      examen: 'Préparation au baccalauréat',
-      image: 'images/lycee.svg',
-    },
-    {
-      nom: 'Université',
-      niveaux: 'Licence et Master (LMD)',
-      examen: 'Selon ton établissement, ta filière et ton semestre',
-      image: 'images/universite.svg',
-    },
-  ];
 
   /** Atouts de la plateforme ; `icone` est le tracé SVG (24 × 24). */
   protected readonly atouts: readonly {
@@ -89,18 +62,18 @@ export class Accueil {
     },
     {
       titre: 'Quiz corrigés',
-      texte: 'Ta note tout de suite, avec une explication pour chaque réponse.',
+      texte: 'Votre note tout de suite, avec une explication pour chaque réponse.',
       couleur: 'bleu',
       icone: 'M9 11l2 2 4-4M5 4h14v16H5z',
     },
     {
       titre: 'Conseils de révision',
-      texte: 'JàngTech te dit quels chapitres revoir, et pourquoi.',
+      texte: 'JàngTech vous dit quels chapitres revoir, et pourquoi.',
       couleur: 'orange',
       icone: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
     },
     {
-      titre: 'Sur ton téléphone',
+      titre: 'Sur votre téléphone',
       texte: 'Des pages légères, pensées pour les petits forfaits internet.',
       couleur: 'violet',
       icone: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
@@ -109,13 +82,15 @@ export class Accueil {
 
   protected readonly etapes: readonly { titre: string; texte: string }[] = [
     {
-      titre: 'Crée ton compte',
-      texte:
-        "Avec ton numéro de téléphone. Si tu as moins de 18 ans, l'accord d'un parent est demandé.",
+      titre: 'Créez votre compte',
+      texte: "Avec votre numéro de téléphone. Avant 18 ans, l'accord d'un parent est demandé.",
     },
-    { titre: 'Choisis ton parcours', texte: 'Ta classe, ta série ou ta filière.' },
-    { titre: 'Apprends et entraîne-toi', texte: 'Lis les leçons, fais les quiz, vois ta note.' },
-    { titre: 'Suis tes progrès', texte: 'Chaque chapitre affiche ton niveau de maîtrise.' },
+    { titre: 'Choisissez votre parcours', texte: 'Votre classe, votre série ou votre filière.' },
+    {
+      titre: 'Apprenez et entraînez-vous',
+      texte: 'Lisez les leçons, faites les quiz, voyez votre note.',
+    },
+    { titre: 'Suivez vos progrès', texte: 'Chaque chapitre affiche votre niveau de maîtrise.' },
   ];
 
   /** Vrais chiffres de la plateforme ; le bloc reste caché si l'API ne répond pas. */

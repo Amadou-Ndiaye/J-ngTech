@@ -15,14 +15,14 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 
 ## Étapes
 
-| #   | Contenu                                                                                                                                          | État     |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | en cours |
-| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | à faire  |
-| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | à faire  |
-| 4   | Pages Collège / Lycée / Université                                                                                                               | à faire  |
-| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | à faire  |
-| 6   | À propos + contact                                                                                                                               | à faire  |
+| #   | Contenu                                                                                                                                          | État                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | fait (commit 892d0a3) |
+| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | en cours              |
+| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | à faire               |
+| 4   | Pages Collège / Lycée / Université                                                                                                               | à faire               |
+| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | à faire               |
+| 6   | À propos + contact                                                                                                                               | à faire               |
 
 En attendant les étapes 3 à 6, les liens du menu mènent aux sections de l'accueil
 (`apps/web/src/app/core/navigation.ts`).

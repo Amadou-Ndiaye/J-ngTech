@@ -3,7 +3,7 @@
     <div class="hero__texte">
       <p class="pastille">
         <span class="pastille__point" aria-hidden="true"></span>
-        Programme sénégalais · du collège à l'université
+        Apprendre, progresser et réussir.
       </p>
 
       @if (auth.utilisateur(); as utilisateur) {
@@ -11,16 +11,16 @@
           Bon retour, <span class="surligne">{{ utilisateur.prenom }}</span>&nbsp;!
         </h1>
         <p class="accroche">
-          Tes leçons et tes quiz t'attendent. Reprends là où tu t'es arrêté et suis tes progrès
-          chapitre par chapitre.
+          Vos leçons et vos exercices vous attendent. Reprenez là où vous vous êtes arrêté et
+          suivez vos progrès chapitre par chapitre.
         </p>
       } @else {
         <h1 id="titre-accueil">
-          Apprends simplement, <span class="surligne">réussis sereinement</span>
+          Apprenez à votre rythme. <span class="surligne">Réussissez à votre manière.</span>
         </h1>
         <p class="accroche">
-          Des leçons claires, des quiz corrigés tout de suite et des conseils pour savoir quoi
-          réviser. Sur ton téléphone, selon ta classe, ta série ou ta filière.
+          Des ressources, des cours et des exercices adaptés à votre niveau, de la 6e à
+          l'université.
         </p>
       }
 
@@ -31,17 +31,15 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        @if (!auth.utilisateur()) {
-          <a class="bouton bouton--secondaire bouton--grand" routerLink="/connexion">
-            J'ai déjà un compte
-          </a>
-        }
+        <a class="bouton bouton--secondaire bouton--grand" routerLink="/" fragment="cours">
+          Découvrir les cours
+        </a>
       </div>
 
       <ul class="hero__atouts" aria-label="Points forts">
+        <li>Collège, lycée et université</li>
         <li>Gratuit pour commencer</li>
         <li>Pensé pour le téléphone</li>
-        <li>Formules mathématiques lisibles</li>
       </ul>
     </div>
 

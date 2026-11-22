@@ -43,8 +43,8 @@ function pluriel(n: number, mot: string): string {
       <section id="cours" class="section conteneur" aria-labelledby="titre-cours">
         <header class="tete">
           <p class="surtitre">Nos cours</p>
-          <h2 id="titre-cours">Des cours pour ta classe</h2>
-          <p>Leçons claires, exercices corrigés : commence gratuitement.</p>
+          <h2 id="titre-cours">Des cours pour votre classe</h2>
+          <p>Leçons claires, exercices corrigés : commencez gratuitement.</p>
         </header>
         <ul class="cours">
           @for (c of cartes(); track c.id) {

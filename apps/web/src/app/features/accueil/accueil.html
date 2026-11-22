@@ -22,32 +22,11 @@
   </section>
 }
 
-<!-- 3. Cours : vrais cours de la base, en cartes avec image -->
-<app-accueil-cours [lien]="lienDepart()" />
+<!-- 3. Les trois parcours -->
+<app-accueil-parcours />
 
-<!-- 4. Niveaux : cartes avec image -->
-<section id="niveaux" class="section conteneur" aria-labelledby="titre-niveaux">
-  <header class="section__tete">
-    <p class="surtitre">Nos parcours</p>
-    <h2 id="titre-niveaux">Du collège à l'université</h2>
-    <p>Choisis ton niveau : tu retrouves les matières et les chapitres de ta classe.</p>
-  </header>
-  <ul class="grille grille--3">
-    @for (cycle of cycles; track cycle.nom) {
-      <li class="carte-niveau">
-        <img [ngSrc]="cycle.image" width="400" height="220" alt="" />
-        <div class="carte-niveau__corps">
-          <h3>{{ cycle.nom }}</h3>
-          <p>{{ cycle.niveaux }}</p>
-          <p class="carte-niveau__examen">{{ cycle.examen }}</p>
-          <a [routerLink]="lienDepart()" [attr.aria-label]="'Voir le programme : ' + cycle.nom">
-            Voir le programme <ng-container [ngTemplateOutlet]="fleche" />
-          </a>
-        </div>
-      </li>
-    }
-  </ul>
-</section>
+<!-- 4. Cours : vrais cours de la base, en cartes avec image -->
+<app-accueil-cours [lien]="lienDepart()" />
 
 <!-- 4. Pourquoi JàngTech -->
 <section id="pourquoi" class="section section--teintee" aria-labelledby="titre-atouts">
@@ -94,18 +73,18 @@
   <div class="conteneur">
     <header class="section__tete">
       <p class="surtitre">Nos offres</p>
-      <h2 id="titre-offres">Commence gratuitement</h2>
-      <p>Passe au Premium quand tu veux aller plus loin.</p>
+      <h2 id="titre-offres">Commencez gratuitement</h2>
+      <p>Passez au Premium quand vous voulez aller plus loin.</p>
     </header>
     <div class="grille grille--2 offres">
       <article class="offre">
         <h3>Gratuit</h3>
         <p class="offre__sous-titre">Pour bien démarrer</p>
         <ul class="coches">
-          <li>Toutes tes matières et le plan des chapitres</li>
+          <li>Toutes vos matières et le plan des chapitres</li>
           <li>Les premières leçons de chaque chapitre</li>
-          <li>Des exercices pour t'entraîner</li>
-          <li>Ta progression et des conseils de révision</li>
+          <li>Des exercices pour vous entraîner</li>
+          <li>Votre progression et des conseils de révision</li>
         </ul>
         <a class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
       </article>
@@ -116,7 +95,7 @@
         <ul class="coches">
           <li>Toutes les leçons</li>
           <li>Tous les exercices</li>
-          <li>Un suivi plus détaillé de ta progression</li>
+          <li>Un suivi plus détaillé de votre progression</li>
           <li>Paiement par mobile money (Wave, Orange Money…)</li>
         </ul>
         <a
@@ -135,7 +114,7 @@
   <div class="appel__boite">
     <h2 id="titre-appel">Une question&nbsp;? Parlons-en sur WhatsApp</h2>
     <p>
-      Élève ou parent, écris-nous au {{ contact.whatsappAffiche }} : nous t'aidons à choisir ton
+      Élève ou parent, écrivez-nous au {{ contact.whatsappAffiche }} : nous vous aidons à choisir votre
       parcours ou à activer le Premium.
     </p>
     <div class="appel__actions">

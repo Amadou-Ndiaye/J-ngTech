@@ -523,3 +523,59 @@ main::before {
   color: #6b21a8;
   background: #f3e8ff;
 }
+
+/* ---------- Sections communes (accueil et pages vitrines) ---------- */
+
+.section {
+  padding-block: 3.5rem;
+  scroll-margin-top: 4rem;
+}
+
+.section--teintee {
+  background: var(--jt-vert-brume);
+}
+
+.section__tete {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--couleur-texte-doux);
+  }
+}
+
+.surtitre {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jt-vert);
+}
+
+.grille {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h3 {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 40rem) {
+  .grille--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -9,6 +9,18 @@ export const connecteGuard: CanActivateFn = () => {
   return auth.estConnecte() ? true : inject(Router).createUrlTree(['/connexion']);
 };
 
+/**
+ * Espace réservé à l'administrateur. Un apprenant est renvoyé à l'accueil.
+ * (Ce n'est qu'un confort d'affichage : la vraie protection est faite par l'API.)
+ */
+export const adminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  if (!auth.estConnecte()) {
+    return inject(Router).createUrlTree(['/connexion']);
+  }
+  return auth.estAdmin() ? true : inject(Router).createUrlTree(['/']);
+};
+
 /** Page réservée aux visiteurs (connexion, inscription) ; un apprenant connecté va sur son compte. */
 export const visiteurGuard: CanActivateFn = () => {
   const auth = inject(AuthService);

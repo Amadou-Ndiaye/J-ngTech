@@ -1,0 +1,125 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Models\Cycle;
+use App\Models\Etablissement;
+use App\Models\Filiere;
+use App\Models\Matiere;
+use App\Models\Serie;
+
+/** Matières, séries, établissements, filières et niveaux. */
+class ReferentielsAdminTest extends AdminTestCase
+{
+    public function test_cycle_complet_d_une_matiere(): void
+    {
+        $id = $this->postJson('/api/admin/matieres', ['libelle' => 'Mathématiques'])
+            ->assertCreated()
+            ->json('data.id');
+
+        $this->getJson('/api/admin/matieres')->assertJsonPath('data.0.libelle', 'Mathématiques');
+
+        $this->putJson("/api/admin/matieres/{$id}", ['libelle' => 'Maths'])
+            ->assertOk()
+            ->assertJsonPath('data.libelle', 'Maths');
+
+        $this->deleteJson("/api/admin/matieres/{$id}")->assertNoContent();
+        $this->assertDatabaseCount('matieres', 0);
+    }
+
+    public function test_deux_matieres_ne_peuvent_pas_avoir_le_meme_intitule(): void
+    {
+        Matiere::factory()->create(['libelle' => 'SVT']);
+
+        $this->postJson('/api/admin/matieres', ['libelle' => 'SVT'])
+            ->assertJsonValidationErrors(['libelle' => 'Cette valeur de intitulé est déjà utilisée.']);
+    }
+
+    public function test_une_matiere_peut_garder_son_intitule_lors_d_une_modification(): void
+    {
+        $matiere = Matiere::factory()->create(['libelle' => 'SVT']);
+
+        $this->putJson("/api/admin/matieres/{$matiere->id}", ['libelle' => 'SVT'])->assertOk();
+    }
+
+    public function test_les_messages_de_validation_sont_en_francais(): void
+    {
+        $this->postJson('/api/admin/matieres', [])
+            ->assertJsonValidationErrors(['libelle' => 'Le champ intitulé est obligatoire.']);
+    }
+
+    public function test_creation_d_une_serie(): void
+    {
+        $this->postJson('/api/admin/series', ['code' => 'X1', 'libelle' => 'Série X1'])
+            ->assertCreated()
+            ->assertJsonPath('data.code', 'X1');
+
+        $this->postJson('/api/admin/series', ['code' => 'X1', 'libelle' => 'Doublon'])
+            ->assertJsonValidationErrors('code');
+    }
+
+    public function test_un_etablissement_est_public_ou_prive(): void
+    {
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Université A', 'type' => 'public'])
+            ->assertCreated();
+
+        $this->postJson('/api/admin/etablissements', ['nom' => 'Université B', 'type' => 'autre'])
+            ->assertJsonValidationErrors('type');
+    }
+
+    public function test_une_filiere_appartient_a_un_etablissement(): void
+    {
+        $a = Etablissement::factory()->create();
+        $b = Etablissement::factory()->create();
+
+        $this->postJson('/api/admin/filieres', ['etablissement_id' => $a->id, 'libelle' => 'Informatique'])
+            ->assertCreated()
+            ->assertJsonPath('data.etablissement.nom', $a->nom);
+
+        // Même intitulé refusé dans le même établissement…
+        $this->postJson('/api/admin/filieres', ['etablissement_id' => $a->id, 'libelle' => 'Informatique'])
+            ->assertJsonValidationErrors(['libelle' => 'Cet établissement a déjà une filière avec cet intitulé.']);
+
+        // … mais accepté dans un autre.
+        $this->postJson('/api/admin/filieres', ['etablissement_id' => $b->id, 'libelle' => 'Informatique'])
+            ->assertCreated();
+    }
+
+    public function test_un_etablissement_avec_des_filieres_ne_peut_pas_etre_supprime(): void
+    {
+        $filiere = Filiere::factory()->create();
+
+        $this->deleteJson("/api/admin/etablissements/{$filiere->etablissement_id}")
+            ->assertStatus(409)
+            ->assertJsonPath('message', 'Suppression impossible : cet élément est encore utilisé ailleurs.');
+
+        $this->assertModelExists($filiere->etablissement);
+    }
+
+    public function test_ajout_d_un_niveau(): void
+    {
+        $cycle = Cycle::where('code', Cycle::SUPERIEUR)->first();
+
+        $this->postJson('/api/admin/niveaux', [
+            'cycle_id' => $cycle->id,
+            'code' => 'bts1',
+            'libelle' => 'BTS 1re année',
+            'ordre' => 10,
+        ])->assertCreated()->assertJsonPath('data.cycle.code', 'superieur');
+
+        $this->postJson('/api/admin/niveaux', [
+            'cycle_id' => $cycle->id,
+            'code' => 'BTS 2',
+            'libelle' => 'BTS 2e année',
+            'ordre' => 11,
+        ])->assertJsonValidationErrors('code');
+    }
+
+    public function test_une_serie_supprimee_disparait(): void
+    {
+        $serie = Serie::factory()->create();
+
+        $this->deleteJson("/api/admin/series/{$serie->id}")->assertNoContent();
+        $this->assertModelMissing($serie);
+    }
+}

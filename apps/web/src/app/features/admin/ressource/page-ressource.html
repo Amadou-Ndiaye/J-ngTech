@@ -1,0 +1,140 @@
+<section class="page page--large">
+  <h1>{{ config().titre }}</h1>
+  @if (config().description) {
+    <p class="aide">{{ config().description }}</p>
+  }
+
+  <p class="succes" role="status">{{ messageSucces() }}</p>
+  @if (erreurListe(); as message) {
+    <p class="alerte" role="alert">{{ message }}</p>
+  }
+
+  <section class="bloc" aria-labelledby="titre-formulaire">
+    <h2 id="titre-formulaire" tabindex="-1" #titreFormulaire>
+      @if (enEdition(); as element) {
+        Modifier « {{ config().nomElement(element) }} »
+      } @else {
+        Ajouter : {{ config().singulier }}
+      }
+    </h2>
+
+    @if (erreurs().general; as message) {
+      <p class="alerte" role="alert">{{ message }}</p>
+    }
+
+    <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+      @for (champ of champsVisibles(); track champ.cle) {
+        <div class="champ">
+          <label [for]="'champ-' + champ.cle">
+            {{ champ.libelle }}
+            @if (!champ.obligatoire) {
+              <span class="facultatif">(facultatif)</span>
+            }
+          </label>
+
+          @switch (champ.type) {
+            @case ('choix') {
+              <select
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [attr.aria-invalid]="!!messageErreur(champ)"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              >
+                <option [ngValue]="null">— Choisir —</option>
+                @for (option of optionsDe(champ); track option.valeur) {
+                  <option [ngValue]="option.valeur">{{ option.libelle }}</option>
+                }
+              </select>
+            }
+            @case ('nombre') {
+              <input
+                type="number"
+                inputmode="numeric"
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [attr.min]="champ.min ?? null"
+                [attr.max]="champ.max ?? null"
+                [attr.aria-invalid]="!!messageErreur(champ)"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              />
+            }
+            @default {
+              <input
+                type="text"
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [attr.aria-invalid]="!!messageErreur(champ)"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              />
+            }
+          }
+
+          <p class="aide" [id]="'aide-' + champ.cle">{{ champ.aide }}</p>
+          <p class="erreur" [id]="'erreur-' + champ.cle">{{ messageErreur(champ) }}</p>
+        </div>
+      }
+
+      <div class="actions">
+        <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+          {{ enEdition() ? 'Enregistrer les modifications' : 'Ajouter' }}
+        </button>
+        @if (enEdition()) {
+          <button class="bouton bouton--secondaire" type="button" (click)="annuler()">
+            Annuler
+          </button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="bloc" aria-labelledby="titre-liste">
+    <h2 id="titre-liste">Liste ({{ elements().length }})</h2>
+
+    @if (chargement()) {
+      <p role="status">Chargement…</p>
+    } @else if (elements().length === 0) {
+      <p>Aucun élément pour l'instant.</p>
+    } @else {
+      <div class="defilement">
+        <table>
+          <caption class="visuellement-cache">{{ config().titre }}</caption>
+          <thead>
+            <tr>
+              @for (colonne of config().colonnes; track colonne.libelle) {
+                <th scope="col">{{ colonne.libelle }}</th>
+              }
+              <th scope="col"><span class="visuellement-cache">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (element of elements(); track element.id) {
+              <tr [class.en-edition]="enEdition()?.id === element.id">
+                @for (colonne of config().colonnes; track colonne.libelle) {
+                  <td>{{ colonne.valeur(element) }}</td>
+                }
+                <td class="boutons-ligne">
+                  <button
+                    class="bouton-lien"
+                    type="button"
+                    (click)="modifier(element)"
+                    [attr.aria-label]="'Modifier ' + config().nomElement(element)"
+                  >
+                    Modifier
+                  </button>
+                  <button
+                    class="bouton-lien bouton-lien--danger"
+                    type="button"
+                    (click)="supprimer(element)"
+                    [attr.aria-label]="'Supprimer ' + config().nomElement(element)"
+                  >
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>

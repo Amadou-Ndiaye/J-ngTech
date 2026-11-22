@@ -3,6 +3,11 @@
 
   <nav aria-label="Navigation principale">
     @if (auth.estConnecte()) {
+      @if (auth.estAdmin()) {
+        <a routerLink="/admin" routerLinkActive="actif" ariaCurrentWhenActive="page">
+          Administration
+        </a>
+      }
       <a routerLink="/mon-compte" routerLinkActive="actif" ariaCurrentWhenActive="page">
         Mon compte
       </a>

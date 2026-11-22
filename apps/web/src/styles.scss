@@ -41,6 +41,20 @@ body {
   padding: 1rem;
 }
 
+.page--large {
+  max-width: 64rem;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran. */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Formulaires ---------- */
 
 .formulaire {
@@ -62,7 +76,9 @@ body {
 
 .champ input[type='text'],
 .champ input[type='tel'],
-.champ input[type='password'] {
+.champ input[type='password'],
+.champ input[type='number'],
+.champ select {
   width: 100%;
   min-height: 2.75rem; /* Zone tactile confortable. */
   padding: 0.5rem 0.75rem;
@@ -71,7 +87,8 @@ body {
   border-radius: var(--rayon);
 }
 
-.champ input[aria-invalid='true'] {
+.champ input[aria-invalid='true'],
+.champ select[aria-invalid='true'] {
   border-color: var(--couleur-erreur);
 }
 

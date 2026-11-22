@@ -8,7 +8,7 @@ import {
   provideRouter,
 } from '@angular/router';
 
-import { connecteGuard, visiteurGuard } from './auth.guards';
+import { adminGuard, connecteGuard, visiteurGuard } from './auth.guards';
 import { AuthService } from './auth.service';
 
 function executer(garde: typeof connecteGuard) {
@@ -23,10 +23,16 @@ function url(resultat: unknown): string {
 
 describe('Gardes de navigation', () => {
   const connecte = signal(false);
+  const admin = signal(false);
 
   beforeEach(() => {
+    connecte.set(false);
+    admin.set(false);
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), { provide: AuthService, useValue: { estConnecte: connecte } }],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { estConnecte: connecte, estAdmin: admin } },
+      ],
     });
   });
 
@@ -36,17 +42,30 @@ describe('Gardes de navigation', () => {
   });
 
   it('connecteGuard renvoie un visiteur vers /connexion', () => {
-    connecte.set(false);
     expect(url(executer(connecteGuard))).toBe('/connexion');
   });
 
   it('visiteurGuard laisse passer un visiteur', () => {
-    connecte.set(false);
     expect(executer(visiteurGuard)).toBe(true);
   });
 
   it('visiteurGuard renvoie un apprenant connecté vers /mon-compte', () => {
     connecte.set(true);
     expect(url(executer(visiteurGuard))).toBe('/mon-compte');
+  });
+
+  it("adminGuard laisse passer l'administrateur", () => {
+    connecte.set(true);
+    admin.set(true);
+    expect(executer(adminGuard)).toBe(true);
+  });
+
+  it("adminGuard renvoie un apprenant vers l'accueil", () => {
+    connecte.set(true);
+    expect(url(executer(adminGuard))).toBe('/');
+  });
+
+  it('adminGuard renvoie un visiteur vers /connexion', () => {
+    expect(url(executer(adminGuard))).toBe('/connexion');
   });
 });

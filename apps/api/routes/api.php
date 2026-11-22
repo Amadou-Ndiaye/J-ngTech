@@ -1,9 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\CycleController;
+use App\Http\Controllers\Admin\EtablissementController;
+use App\Http\Controllers\Admin\FiliereController;
+use App\Http\Controllers\Admin\MatiereController;
+use App\Http\Controllers\Admin\NiveauController;
+use App\Http\Controllers\Admin\ProgrammeController;
+use App\Http\Controllers\Admin\SerieController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\HealthController;
+use App\Http\Middleware\EstAdmin;
 use App\Http\Middleware\SeulementVisiteur;
 use Illuminate\Support\Facades\Route;
 
@@ -29,3 +37,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/moi', [CompteController::class, 'show'])->name('moi');
     Route::delete('/moi', [CompteController::class, 'destroy'])->name('moi.supprimer');
 });
+
+// Administration : réservée à l'administrateur de la plateforme.
+Route::middleware(['auth:sanctum', EstAdmin::class])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/cycles', [CycleController::class, 'index'])->name('cycles.index');
+
+        Route::apiResource('niveaux', NiveauController::class)
+            ->parameters(['niveaux' => 'niveau'])->except('show');
+        Route::apiResource('series', SerieController::class)
+            ->parameters(['series' => 'serie'])->except('show');
+        Route::apiResource('etablissements', EtablissementController::class)->except('show');
+        Route::apiResource('filieres', FiliereController::class)->except('show');
+        Route::apiResource('matieres', MatiereController::class)->except('show');
+        Route::apiResource('programmes', ProgrammeController::class)->except('show');
+    });

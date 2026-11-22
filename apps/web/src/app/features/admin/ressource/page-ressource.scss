@@ -1,0 +1,66 @@
+.bloc {
+  margin-top: 1.5rem;
+}
+
+.facultatif {
+  font-weight: 400;
+  color: var(--couleur-texte-doux);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.succes:empty {
+  display: none;
+}
+
+.succes {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon);
+  color: #1b5e20;
+  background: #e8f5e9;
+}
+
+/* Sur petit écran, le tableau défile horizontalement au lieu de déborder. */
+.defilement {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #d0d0d0;
+  vertical-align: top;
+}
+
+tr.en-edition {
+  background: #fff8e1;
+}
+
+.boutons-ligne {
+  white-space: nowrap;
+}
+
+.bouton-lien {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font: inherit;
+  color: var(--couleur-principale);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bouton-lien--danger {
+  color: var(--couleur-danger);
+}

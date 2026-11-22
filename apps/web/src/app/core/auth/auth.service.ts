@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { CsrfService } from '../api/csrf.service';
 import { DonneesInscription, Utilisateur } from './utilisateur';
 
 interface ReponseUtilisateur {
@@ -19,12 +20,14 @@ interface ReponseUtilisateur {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly csrf = inject(CsrfService);
 
   private readonly utilisateurCourant = signal<Utilisateur | null>(null);
 
   /** L'utilisateur connecté, ou null pour un visiteur. */
   readonly utilisateur = this.utilisateurCourant.asReadonly();
   readonly estConnecte = computed(() => this.utilisateurCourant() !== null);
+  readonly estAdmin = computed(() => this.utilisateurCourant()?.role === 'admin');
 
   /** Au démarrage de l'application : l'apprenant a-t-il déjà une session ouverte ? */
   async chargerUtilisateur(): Promise<void> {
@@ -65,7 +68,7 @@ export class AuthService {
     this.utilisateurCourant.set(null);
   }
 
-  private async preparerProtectionCsrf(): Promise<void> {
-    await firstValueFrom(this.http.get('/sanctum/csrf-cookie'));
+  private preparerProtectionCsrf(): Promise<void> {
+    return this.csrf.preparer();
   }
 }

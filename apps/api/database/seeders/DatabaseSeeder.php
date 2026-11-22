@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(StructureSeeder::class);
+
         User::factory()->create([
             'prenom' => 'Awa',
             'nom' => 'Démo',

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -25,6 +26,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (AuthenticationException $exception, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json(['message' => 'Vous devez être connecté.'], 401);
+            }
+        });
+
+        // Suppression d'un élément encore utilisé ailleurs (clé étrangère en « restrict »).
+        $exceptions->render(function (QueryException $exception, Request $request) {
+            $codeMysql = $exception->errorInfo[1] ?? null;
+
+            if ($request->is('api/*') && $codeMysql === 1451) {
+                return response()->json([
+                    'message' => 'Suppression impossible : cet élément est encore utilisé ailleurs.',
+                ], 409);
             }
         });
     })->create();

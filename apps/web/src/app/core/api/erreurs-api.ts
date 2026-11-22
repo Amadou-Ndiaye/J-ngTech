@@ -35,6 +35,14 @@ export function lireErreursApi(erreur: unknown): ErreursFormulaire {
         general: 'Connexion impossible. Vérifiez votre connexion internet puis réessayez.',
       };
     }
+
+    // 403 (accès refusé) et 409 (conflit, ex. élément encore utilisé) : l'API explique pourquoi.
+    if (
+      (erreur.status === 403 || erreur.status === 409) &&
+      typeof erreur.error?.message === 'string'
+    ) {
+      return { champs: {}, general: erreur.error.message };
+    }
   }
 
   return { champs: {}, general: 'Une erreur est survenue. Réessayez dans un instant.' };

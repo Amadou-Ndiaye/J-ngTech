@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { connecteGuard, visiteurGuard } from './core/auth/auth.guards';
+import { adminGuard, connecteGuard, visiteurGuard } from './core/auth/auth.guards';
 
 // Chargement « paresseux » : le code d'une page n'est téléchargé que lorsqu'on la visite.
 export const routes: Routes = [
@@ -33,6 +33,11 @@ export const routes: Routes = [
     title: "Conditions d'utilisation – JàngTech",
     loadComponent: () =>
       import('./features/legal/conditions-utilisation').then((m) => m.ConditionsUtilisation),
+  },
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   { path: '**', redirectTo: '' },
 ];

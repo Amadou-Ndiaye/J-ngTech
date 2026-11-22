@@ -3,5 +3,5 @@
   "printWidth": 100,
   "semi": true,
   "singleQuote": true,
-  "ignorePatterns": ["pnpm-lock.yaml", "dist", "coverage", "apps/api"]
+  "ignorePatterns": ["pnpm-lock.yaml", "dist", "coverage", "apps/api", "**/*.html"]
 }

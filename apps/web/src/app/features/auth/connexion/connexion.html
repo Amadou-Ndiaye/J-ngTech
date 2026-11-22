@@ -2,7 +2,7 @@
   <h1>Se connecter</h1>
 
   @if (erreurs().general; as message) {
-  <p class="alerte" role="alert">{{ message }}</p>
+    <p class="alerte" role="alert">{{ message }}</p>
   }
 
   <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="seConnecter()" novalidate>
@@ -19,8 +19,11 @@
         aria-describedby="telephone-erreur"
       />
       <p id="telephone-erreur" class="erreur">
-        @if (afficherErreurLocale('telephone')) { Saisissez votre numéro de téléphone. } @else { {{
-        erreurs().champs['telephone'] }} }
+        @if (afficherErreurLocale('telephone')) {
+          Saisissez votre numéro de téléphone.
+        } @else {
+          {{ erreurs().champs['telephone'] }}
+        }
       </p>
     </div>
 
@@ -35,7 +38,9 @@
         aria-describedby="password-erreur"
       />
       <p id="password-erreur" class="erreur">
-        @if (afficherErreurLocale('password')) { Saisissez votre mot de passe. }
+        @if (afficherErreurLocale('password')) {
+          Saisissez votre mot de passe.
+        }
       </p>
     </div>
 

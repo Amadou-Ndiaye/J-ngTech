@@ -3,16 +3,16 @@
 
   <nav aria-label="Navigation principale">
     @if (auth.estConnecte()) {
-    <a routerLink="/mon-compte" routerLinkActive="actif" ariaCurrentWhenActive="page">
-      Mon compte
-    </a>
+      <a routerLink="/mon-compte" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        Mon compte
+      </a>
     } @else {
-    <a routerLink="/connexion" routerLinkActive="actif" ariaCurrentWhenActive="page">
-      Se connecter
-    </a>
-    <a routerLink="/inscription" routerLinkActive="actif" ariaCurrentWhenActive="page">
-      S'inscrire
-    </a>
+      <a routerLink="/connexion" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        Se connecter
+      </a>
+      <a routerLink="/inscription" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        S'inscrire
+      </a>
     }
   </nav>
 </header>

@@ -2,7 +2,7 @@
   <h1>Créer un compte</h1>
 
   @if (erreurs().general; as message) {
-  <p class="alerte" role="alert">{{ message }}</p>
+    <p class="alerte" role="alert">{{ message }}</p>
   }
 
   <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="creerCompte()" novalidate>
@@ -95,32 +95,32 @@
     </div>
 
     @if (estMineur()) {
-    <div class="champ">
-      <label for="telephone_parent">Téléphone d'un parent ou tuteur</label>
-      <input
-        id="telephone_parent"
-        type="tel"
-        inputmode="tel"
-        formControlName="telephone_parent"
-        placeholder="77 123 45 67"
-        [attr.aria-invalid]="!!messageErreur('telephone_parent')"
-        aria-describedby="telephone_parent-erreur"
-      />
-      <p id="telephone_parent-erreur" class="erreur">{{ messageErreur('telephone_parent') }}</p>
-    </div>
-
-    <div class="champ">
-      <label class="choix">
+      <div class="champ">
+        <label for="telephone_parent">Téléphone d'un parent ou tuteur</label>
         <input
-          type="checkbox"
-          formControlName="accord_parental"
-          [attr.aria-invalid]="!!messageErreur('accord_parental')"
-          aria-describedby="accord_parental-erreur"
+          id="telephone_parent"
+          type="tel"
+          inputmode="tel"
+          formControlName="telephone_parent"
+          placeholder="77 123 45 67"
+          [attr.aria-invalid]="!!messageErreur('telephone_parent')"
+          aria-describedby="telephone_parent-erreur"
         />
-        Je confirme qu'un parent ou tuteur est d'accord pour que j'utilise JàngTech.
-      </label>
-      <p id="accord_parental-erreur" class="erreur">{{ messageErreur('accord_parental') }}</p>
-    </div>
+        <p id="telephone_parent-erreur" class="erreur">{{ messageErreur('telephone_parent') }}</p>
+      </div>
+
+      <div class="champ">
+        <label class="choix">
+          <input
+            type="checkbox"
+            formControlName="accord_parental"
+            [attr.aria-invalid]="!!messageErreur('accord_parental')"
+            aria-describedby="accord_parental-erreur"
+          />
+          Je confirme qu'un parent ou tuteur est d'accord pour que j'utilise JàngTech.
+        </label>
+        <p id="accord_parental-erreur" class="erreur">{{ messageErreur('accord_parental') }}</p>
+      </div>
     }
 
     <div class="champ">

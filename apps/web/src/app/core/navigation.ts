@@ -2,10 +2,6 @@ import { IsActiveMatchOptions, Params } from '@angular/router';
 
 /**
  * Liens du menu principal (et de la colonne « Apprendre » du pied de page).
- *
- * La page « À propos » viendra à l'étape 6 de la refonte : en attendant, le lien
- * mène à la section « Pourquoi JàngTech » de l'accueil. Il suffira alors de changer
- * `chemin` ici.
  */
 export interface LienMenu {
   libelle: string;
@@ -37,5 +33,5 @@ export const LIENS_MENU: readonly LienMenu[] = [
   { libelle: 'Lycée', chemin: '/lycee', actif: EXACT },
   { libelle: 'Université', chemin: '/universite', actif: EXACT },
   { libelle: 'Catalogue', chemin: '/cours', actif: AVEC_PARAMETRES },
-  { libelle: 'À propos', chemin: '/', fragment: 'pourquoi', actif: EXACT },
+  { libelle: 'À propos', chemin: '/a-propos', actif: AVEC_PARAMETRES },
 ];

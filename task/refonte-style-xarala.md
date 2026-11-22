@@ -15,16 +15,17 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 
 ## Étapes
 
-| #   | Contenu                                                                                                                                          | État                  |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | fait (commit 892d0a3) |
-| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | en cours              |
-| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | à faire               |
-| 4   | Pages Collège / Lycée / Université                                                                                                               | à faire               |
-| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | à faire               |
-| 6   | À propos + contact                                                                                                                               | à faire               |
+| #   | Contenu                                                                                                                                          | État           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | fait (892d0a3) |
+| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | fait (80bd1ea) |
+| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | fait (e3f9001) |
+| 4   | Pages Collège / Lycée / Université                                                                                                               | fait (8996fdc) |
+| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | fait (54a433d) |
+| 6   | À propos + contact                                                                                                                               | fait           |
 
-Pages : /cours (catalogue, filtres dans l'adresse), /college, /lycee, /universite. En attendant l'étape 6, À propos mène à une section de l'accueil
+Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /universite, /a-propos
+(contact par WhatsApp, rien n'est enregistré sur le site).
 (`apps/web/src/app/core/navigation.ts`).
 
 ## En attente du porteur de projet

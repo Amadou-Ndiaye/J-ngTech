@@ -38,6 +38,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
   },
   {
+    path: 'a-propos',
+    title: 'À propos – JàngTech',
+    loadComponent: () => import('./features/a-propos/a-propos').then((m) => m.APropos),
+  },
+  {
     path: 'inscription',
     title: 'Créer un compte – JàngTech',
     canActivate: [visiteurGuard],

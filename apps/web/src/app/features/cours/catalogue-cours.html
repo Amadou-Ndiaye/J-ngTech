@@ -133,7 +133,7 @@
     @if (cartes().length) {
       <ul class="grille-cours">
         @for (c of cartes(); track c.id) {
-          <li><app-carte-cours [cours]="c" [lien]="lienCours()" /></li>
+          <li><app-carte-cours [cours]="c" /></li>
         }
       </ul>
       <app-pagination [page]="pageActive()" [pages]="pages()" ancre="resultats" />

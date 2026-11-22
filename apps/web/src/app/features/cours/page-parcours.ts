@@ -64,9 +64,4 @@ export class PageParcours {
   protected readonly nombreCours = computed(() =>
     this.classesAvecCours().reduce((total, c) => total + c.cartes.length, 0),
   );
-
-  /** Destination de « Voir le programme » (la fiche détaillée viendra à l'étape 5). */
-  protected readonly lienCours = computed(() =>
-    this.auth.utilisateur() ? this.auth.pageDArrivee() : '/inscription',
-  );
 }

@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CarteCours } from '../cours/carte-cours';
@@ -20,7 +20,7 @@ import { CoursPublic, versCarte } from '../cours/cours';
         </header>
         <ul class="cours">
           @for (c of cartes(); track c.id) {
-            <li><app-carte-cours [cours]="c" [lien]="lien()" /></li>
+            <li><app-carte-cours [cours]="c" /></li>
           }
         </ul>
         <p class="tout-voir">
@@ -61,9 +61,6 @@ import { CoursPublic, versCarte } from '../cours/cours';
   `,
 })
 export class AccueilCours {
-  /** Destination du lien « Voir le programme » (inscription, matières…). */
-  readonly lien = input.required<string>();
-
   private readonly cours = httpResource<{ data: CoursPublic[] }>(() => '/api/cours');
 
   /** Cartes prêtes à afficher ; la section reste cachée s'il n'y a aucun cours. */

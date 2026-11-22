@@ -136,11 +136,6 @@ export class CatalogueCours {
     () => !!(this.cycleActif() || this.matiereActive() || this.q() || this.premiumSeulement()),
   );
 
-  /** Destination de « Voir le programme » (la fiche détaillée viendra à l'étape 5). */
-  protected readonly lienCours = computed(() =>
-    this.auth.utilisateur() ? this.auth.pageDArrivee() : '/inscription',
-  );
-
   constructor() {
     // L'adresse est la référence : le champ de recherche la suit (retour arrière, lien partagé).
     effect(() => {

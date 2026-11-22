@@ -67,7 +67,7 @@
         <h3 [id]="'classe-' + $index">{{ groupe.classe }}</h3>
         <ul class="grille-cours">
           @for (c of groupe.cartes; track c.id) {
-            <li><app-carte-cours [cours]="c" [lien]="lienCours()" /></li>
+            <li><app-carte-cours [cours]="c" /></li>
           }
         </ul>
       </section>

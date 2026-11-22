@@ -115,7 +115,7 @@ describe('Accueil', () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    for (const texte of ['Voir le programme', 'Commencer', 'Découvrir Premium']) {
+    for (const texte of ['Commencer', 'Découvrir Premium']) {
       expect(lien(page, texte)?.getAttribute('href')).toBe('/inscription');
     }
   });
@@ -164,7 +164,7 @@ describe('Accueil', () => {
     expect(carte?.textContent).toContain('2 chapitres');
     expect(carte?.textContent).toContain('5 leçons');
     expect(carte?.textContent).toContain('1 exercice');
-    expect(carte?.querySelector('a')?.getAttribute('href')).toBe('/inscription');
+    expect(carte?.querySelector('a')?.getAttribute('href')).toBe('/cours/4');
   });
 
   it('propose de nous écrire sur WhatsApp', async () => {

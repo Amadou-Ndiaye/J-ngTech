@@ -142,10 +142,10 @@ describe('CatalogueCours', () => {
     ).toBeDefined();
   });
 
-  it("mène un visiteur à l'inscription depuis une carte", async () => {
+  it('mène à la fiche du cours depuis une carte', async () => {
     const page = await afficher('/cours');
 
-    expect(page.querySelector('app-carte-cours a')?.getAttribute('href')).toBe('/inscription');
+    expect(page.querySelector('app-carte-cours a')?.getAttribute('href')).toBe('/cours/1');
   });
 
   it("affiche un message si le catalogue n'a pas pu être chargé", async () => {

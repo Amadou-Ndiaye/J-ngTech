@@ -15,6 +15,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/cours/catalogue-cours').then((m) => m.CatalogueCours),
   },
   {
+    path: 'cours/:id',
+    title: 'Cours – JàngTech',
+    loadComponent: () => import('./features/cours/fiche-cours').then((m) => m.FicheCours),
+  },
+  {
     path: 'college',
     title: 'Collège – JàngTech',
     data: { slug: 'college' },

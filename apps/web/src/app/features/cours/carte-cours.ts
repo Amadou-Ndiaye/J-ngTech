@@ -33,7 +33,7 @@ import { CarteCoursVue } from './cours';
           <p class="detail-acces">{{ c.detailAcces }}</p>
         }
         <a
-          [routerLink]="lien()"
+          [routerLink]="['/cours', c.id]"
           [attr.aria-label]="'Voir le programme : ' + c.matiere + ', ' + c.niveau"
         >
           Voir le programme
@@ -188,6 +188,4 @@ import { CarteCoursVue } from './cours';
 })
 export class CarteCours {
   readonly cours = input.required<CarteCoursVue>();
-  /** Destination du lien « Voir le programme ». */
-  readonly lien = input.required<string>();
 }

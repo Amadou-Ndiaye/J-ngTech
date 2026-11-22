@@ -1,0 +1,153 @@
+@if (vue(); as v) {
+  <!-- 1. Bandeau : présentation et accès -->
+  <section class="bandeau" aria-labelledby="titre-cours">
+    <div class="conteneur bandeau__grille">
+      <div>
+        <nav class="ariane" aria-label="Fil d'Ariane">
+          <a routerLink="/cours">Catalogue</a>
+          <span aria-hidden="true">›</span>
+          <a [routerLink]="v.lienParcours">{{ v.cycle }}</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{{ v.titre }} {{ v.niveau }}</span>
+        </nav>
+        <p class="bandeau__surtitre">
+          {{ v.cycle }} · {{ v.niveau }}
+          @if (v.semestre) {
+            · {{ v.semestre }}
+          }
+        </p>
+        <h1 id="titre-cours">{{ v.titre }}</h1>
+        <p class="bandeau__texte">{{ v.resume }}</p>
+        <a class="lien-programme" [routerLink]="[]" fragment="programme">
+          Voir le programme <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <aside class="acces" aria-label="Accès au cours">
+        <p class="acces__titre">{{ v.toutGratuit ? 'Entièrement gratuit' : 'Gratuit pour commencer' }}</p>
+        <p class="acces__detail">
+          @if (v.toutGratuit) {
+            Les {{ v.lecons }} leçons sont ouvertes avec un compte gratuit.
+          } @else {
+            {{ v.gratuites }} leçon{{ v.gratuites > 1 ? 's' : '' }} gratuite{{
+              v.gratuites > 1 ? 's' : ''
+            }}
+            sur {{ v.lecons }}. Le reste avec Premium.
+          }
+        </p>
+        <a class="bouton bouton--grand" [routerLink]="action().lien">{{ action().texte }}</a>
+        <ul class="acces__rassurance">
+          <li>Inscription avec votre numéro de téléphone</li>
+          <li>Exercices corrigés tout de suite</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Onglets ancrés -->
+  <nav class="onglets" aria-label="Sections du cours">
+    <div class="conteneur">
+      <a [routerLink]="[]" fragment="programme">Programme</a>
+      <a [routerLink]="[]" fragment="questions">
+        Questions fréquentes
+      </a>
+    </div>
+  </nav>
+
+  <!-- 3. Programme : chapitres numérotés en accordéon -->
+  <section id="programme" class="conteneur bloc" aria-labelledby="titre-programme">
+    <h2 id="titre-programme">Programme du cours</h2>
+    <p class="bloc__intro">
+      Cliquez sur un chapitre pour voir ses leçons et ses exercices.
+      <span class="badge badge--gratuit">Gratuit</span> = ouvert avec un compte gratuit.
+    </p>
+    <div class="chapitres">
+      @for (chapitre of v.chapitres; track chapitre.numero; let premier = $first) {
+        <details class="chapitre" [open]="premier">
+          <summary>
+            <span class="chapitre__numero" aria-hidden="true">{{ chapitre.numero }}</span>
+            <span class="chapitre__titre">
+              <span class="visuellement-cache">Chapitre {{ chapitre.numero }} :</span>
+              {{ chapitre.titre }}
+              <small>{{ chapitre.resume }}</small>
+            </span>
+          </summary>
+          <ul class="elements">
+            @for (el of chapitre.elements; track $index) {
+              <li>
+                <span class="elements__type">{{ el.type }}</span>
+                <span class="elements__titre">{{ el.titre }}</span>
+                <span class="badge" [class.badge--gratuit]="el.gratuit">
+                  {{ el.gratuit ? 'Gratuit' : 'Premium' }}
+                </span>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+    </div>
+  </section>
+
+  <!-- 4. Questions fréquentes -->
+  <section id="questions" class="conteneur bloc" aria-labelledby="titre-questions">
+    <h2 id="titre-questions">Questions fréquentes</h2>
+    <div class="faq">
+      <details>
+        <summary>Faut-il payer pour commencer&nbsp;?</summary>
+        <p>
+          Non. Avec un compte gratuit, les {{ v.limite }} premières leçons de chaque chapitre et une
+          partie des exercices sont ouvertes, avec votre note tout de suite.
+        </p>
+      </details>
+      <details>
+        <summary>Que débloque Premium&nbsp;?</summary>
+        <p>Toutes les leçons et tous les exercices, avec les corrigés détaillés de chaque question.</p>
+      </details>
+      <details>
+        <summary>Comment passer au Premium&nbsp;?</summary>
+        <p>
+          Le paiement se fait par mobile money (Wave, Orange Money…). Une fois le paiement reçu,
+          l'équipe JàngTech active votre Premium. Les tarifs seront bientôt affichés.
+        </p>
+      </details>
+      <details>
+        <summary>Puis-je suivre ce cours sur mon téléphone&nbsp;?</summary>
+        <p>Oui. JàngTech est pensé d'abord pour le téléphone, et fonctionne aussi sur ordinateur.</p>
+      </details>
+      <details>
+        <summary>J'ai une autre question</summary>
+        <p>
+          Écrivez-nous sur WhatsApp au
+          <a [href]="contact.whatsappLien" target="_blank" rel="noopener">
+            {{ contact.whatsappAffiche }}<span class="visuellement-cache"> (nouvel onglet)</span>
+          </a>
+          : nous vous répondons rapidement.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 5. Rappel final -->
+  <section class="conteneur appel-final" aria-labelledby="titre-rappel">
+    <h2 id="titre-rappel">Prêt à commencer {{ v.titre }} {{ v.niveau }}&nbsp;?</h2>
+    <p>{{ v.resume }}. Commencez gratuitement, à votre rythme.</p>
+    <a class="bouton bouton--grand" [routerLink]="action().lien">{{ action().texte }}</a>
+  </section>
+} @else if (introuvable()) {
+  <section class="page">
+    <h1>Ce cours est introuvable</h1>
+    <p>Il n'existe pas, ou il n'a pas encore de leçon publiée.</p>
+    <a class="bouton" routerLink="/cours">Voir le catalogue</a>
+  </section>
+} @else if (fiche.error()) {
+  <section class="page">
+    <h1>Fiche du cours</h1>
+    <p class="alerte" role="alert">
+      Le cours n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.
+    </p>
+  </section>
+} @else {
+  <section class="page">
+    <p role="status">Chargement du cours…</p>
+  </section>
+}

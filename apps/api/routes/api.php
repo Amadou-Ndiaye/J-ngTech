@@ -23,6 +23,7 @@ use App\Http\Controllers\ChiffresController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\ExerciceController;
+use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
@@ -37,6 +38,9 @@ Route::get('/health', HealthController::class)->name('health');
 Route::get('/chiffres', ChiffresController::class)->name('chiffres');
 Route::get('/cours', CoursController::class)->name('cours');
 Route::get('/cours/catalogue', CatalogueCoursController::class)->name('cours.catalogue');
+Route::get('/cours/{programme}', FicheCoursController::class)
+    ->whereNumber('programme')
+    ->name('cours.fiche');
 
 // Réservées aux visiteurs non connectés.
 Route::middleware(SeulementVisiteur::class)->group(function () {

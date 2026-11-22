@@ -1,0 +1,116 @@
+<section class="page page--large">
+  <p class="surtitre">Nos offres</p>
+  <h1>Gratuit et Premium</h1>
+  <p class="intro">
+    La version gratuite suffit pour bien travailler. Le Premium ouvre tous les contenus et les
+    corrigés détaillés.
+  </p>
+
+  @if (auth.premiumJusquAu(); as fin) {
+    <p class="succes" role="status">
+      Votre Premium est actif jusqu'au <strong>{{ formaterDate(fin) }}</strong> inclus.
+    </p>
+  }
+
+  <h2>Ce que contient chaque offre</h2>
+  <div class="defilement">
+    <table class="comparaison">
+      <caption class="visuellement-cache">
+        Comparaison des offres Gratuit et Premium
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="visuellement-cache">Contenu</span></th>
+          <th scope="col">Gratuit</th>
+          <th scope="col" class="colonne-premium">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ligne of comparaison; track ligne.element) {
+          <tr>
+            <th scope="row">{{ ligne.element }}</th>
+            @for (valeur of [ligne.gratuit, ligne.premium]; track $index) {
+              <td [class.colonne-premium]="$index === 1">
+                @if (estTexte(valeur)) {
+                  {{ valeur }}
+                } @else if (valeur) {
+                  <span aria-hidden="true" class="oui">✓</span>
+                  <span class="visuellement-cache">Inclus</span>
+                } @else {
+                  <span aria-hidden="true" class="non">—</span>
+                  <span class="visuellement-cache">Non inclus</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Les formules Premium</h2>
+  <ul class="formules">
+    @for (formule of formules; track formule.cle) {
+      <li class="formule">
+        <h3>{{ formule.nom }}</h3>
+        <p class="formule__prix">{{ libellePrix(formule.cle) }}</p>
+        <p class="aide">{{ formule.precision }}</p>
+      </li>
+    }
+  </ul>
+  <p class="aide">
+    Paiement par mobile money (Wave, Orange Money…). Pas de renouvellement automatique.
+  </p>
+
+  <h2>Comment passer au Premium&nbsp;?</h2>
+  <ol class="etapes">
+    @if (!auth.utilisateur()) {
+      <li>
+        <strong>Créez votre compte gratuit</strong> et choisissez votre parcours.
+      </li>
+    }
+    <li>
+      <strong>Écrivez-nous sur WhatsApp</strong> : nous vous indiquons le prix et le numéro de
+      paiement.
+    </li>
+    <li><strong>Payez par mobile money</strong> (Wave, Orange Money…).</li>
+    <li>
+      <strong>Nous activons votre Premium</strong> : tous les contenus s'ouvrent sur votre compte.
+    </li>
+  </ol>
+
+  <div class="actions-premium">
+    @if (auth.utilisateur()) {
+      <a class="bouton bouton--grand" [href]="lienPremium()" target="_blank" rel="noopener">
+        {{ auth.premiumJusquAu() ? 'Prolonger mon Premium' : 'Passer au Premium' }} sur WhatsApp
+      </a>
+    } @else {
+      <a class="bouton bouton--grand" routerLink="/inscription">Créer mon compte gratuit</a>
+      <a class="bouton bouton--secondaire" [href]="lienQuestion" target="_blank" rel="noopener">
+        Poser une question sur WhatsApp
+      </a>
+    }
+  </div>
+
+  <h2>Questions fréquentes</h2>
+  <div class="faq">
+    <details>
+      <summary>Puis-je rester en version gratuite&nbsp;?</summary>
+      <p>Oui, aussi longtemps que vous le souhaitez. Elle ne s'arrête jamais.</p>
+    </details>
+    <details>
+      <summary>Que se passe-t-il à la fin de mon Premium&nbsp;?</summary>
+      <p>
+        Il s'arrête automatiquement à la date de fin, sans aucun prélèvement. Votre compte repasse
+        en version gratuite et vous gardez votre progression.
+      </p>
+    </details>
+    <details>
+      <summary>Le Premium change-t-il mon parcours&nbsp;?</summary>
+      <p>
+        Non. Vous voyez toujours les matières de votre parcours, mais toutes leurs leçons et tous
+        leurs exercices sont ouverts.
+      </p>
+    </details>
+  </div>
+</section>

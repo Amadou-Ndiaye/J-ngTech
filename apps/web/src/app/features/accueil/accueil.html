@@ -93,14 +93,14 @@
         <h3>Premium</h3>
         <p class="offre__sous-titre">Formule mensuelle ou annuelle</p>
         <ul class="coches">
-          <li>Toutes les leçons</li>
+          <li>Toutes les leçons, avec leurs vidéos et PDF</li>
           <li>Tous les exercices</li>
-          <li>Un suivi plus détaillé de votre progression</li>
+          <li>Le corrigé détaillé de chaque question</li>
           <li>Paiement par mobile money (Wave, Orange Money…)</li>
         </ul>
         <a
           class="bouton bouton--clair"
-          [routerLink]="auth.utilisateur() ? '/premium' : '/inscription'"
+          routerLink="/premium"
         >
           Découvrir Premium
         </a>

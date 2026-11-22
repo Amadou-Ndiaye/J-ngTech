@@ -111,13 +111,12 @@ describe('Accueil', () => {
     expect(liens).toEqual(['/college', '/lycee', '/universite']);
   });
 
-  it("mène un visiteur à l'inscription depuis les niveaux et les offres", async () => {
+  it("mène un visiteur à l'inscription, et aux offres pour le Premium", async () => {
     utilisateur.set(null);
     const page = await afficher();
 
-    for (const texte of ['Commencer', 'Découvrir Premium']) {
-      expect(lien(page, texte)?.getAttribute('href')).toBe('/inscription');
-    }
+    expect(lien(page, 'Commencer')?.getAttribute('href')).toBe('/inscription');
+    expect(lien(page, 'Découvrir Premium')?.getAttribute('href')).toBe('/premium');
   });
 
   it('propose des ancres pour les sections du menu', async () => {

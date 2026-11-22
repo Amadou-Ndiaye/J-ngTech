@@ -36,7 +36,7 @@ import { Logo } from './logo';
               </a>
             }
           }
-          <a routerLink="/" fragment="offres">Gratuit et Premium</a>
+          <a routerLink="/premium">Gratuit et Premium</a>
         </nav>
 
         <nav aria-label="Mon espace">

@@ -1,0 +1,124 @@
+.surtitre {
+  margin: 0;
+  font-weight: 700;
+  color: var(--jt-vert);
+}
+
+.intro {
+  font-size: 1.125rem;
+}
+
+h2 {
+  margin-top: 2rem;
+}
+
+.defilement {
+  overflow-x: auto;
+}
+
+.comparaison {
+  inline-size: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--jt-bordure);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 1rem;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  td {
+    inline-size: 30%;
+  }
+
+  .colonne-premium {
+    background: var(--jt-vert-pale);
+  }
+
+  .oui {
+    font-weight: 800;
+    color: var(--jt-vert);
+  }
+
+  .non {
+    color: var(--jt-texte-doux);
+  }
+}
+
+.formules {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.formule {
+  padding: 1.25rem;
+  border: 1px solid var(--jt-bordure);
+  border-top: 4px solid var(--jt-vert);
+  border-radius: 1rem;
+
+  h3 {
+    margin: 0;
+  }
+
+  .aide {
+    margin: 0;
+  }
+}
+
+.formule__prix {
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--jt-vert-fonce);
+}
+
+.etapes {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.actions-premium {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.faq {
+  display: grid;
+  gap: 0.5rem;
+
+  details {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--jt-bordure);
+    border-radius: 0.75rem;
+  }
+
+  summary {
+    min-block-size: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}

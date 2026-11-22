@@ -93,9 +93,9 @@ export const routes: Routes = [
   },
   {
     path: 'premium',
-    title: 'Premium – JàngTech',
-    canActivate: [connecteGuard],
-    loadComponent: () => import('./features/apprentissage/premium').then((m) => m.Premium),
+    title: 'Gratuit et Premium – JàngTech',
+    // Page publique : un visiteur peut comparer les offres avant de créer son compte.
+    loadComponent: () => import('./features/premium/premium').then((m) => m.Premium),
   },
   {
     path: 'conditions-utilisation',

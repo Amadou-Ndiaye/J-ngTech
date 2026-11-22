@@ -129,6 +129,60 @@ export const LECONS: ConfigRessource = {
   ],
 };
 
+export const TEMOIGNAGES: ConfigRessource = {
+  titre: 'Témoignages',
+  singulier: 'témoignage',
+  endpoint: 'temoignages',
+  description:
+    'Vrais témoignages d’élèves, affichés sur l’accueil. Publication impossible sans l’accord écrit de la personne (et d’un parent ou tuteur pour un mineur). Gardez une trace de ces accords.',
+  nomElement: (t) => `${texte(t, 'prenom')} (${texte(t, 'classe')})`,
+  colonnes: [
+    { libelle: 'Ordre', valeur: (t) => texte(t, 'ordre') },
+    { libelle: 'Prénom', valeur: (t) => texte(t, 'prenom') },
+    { libelle: 'Classe', valeur: (t) => texte(t, 'classe') },
+    { libelle: 'Mineur', valeur: (t) => ouiNon(t['est_mineur']) },
+    { libelle: 'Publié', valeur: (t) => ouiNon(t['publie']) },
+  ],
+  champs: [
+    {
+      cle: 'prenom',
+      libelle: 'Prénom',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Le prénom seulement, jamais le nom de famille.',
+    },
+    {
+      cle: 'classe',
+      libelle: 'Classe',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Ex. « 3e », « Terminale S2 », « Licence 1 ».',
+    },
+    {
+      cle: 'texte',
+      libelle: 'Témoignage',
+      type: 'texte-long',
+      obligatoire: true,
+      lignes: 4,
+      aide: 'Les mots de la personne, sans les modifier (500 caractères au maximum).',
+    },
+    ORDRE,
+    { cle: 'est_mineur', libelle: 'La personne est mineure', type: 'case' },
+    {
+      cle: 'accord_personne',
+      libelle: 'La personne a donné son accord écrit',
+      type: 'case',
+    },
+    {
+      cle: 'accord_parental',
+      libelle: 'Un parent ou tuteur a donné son accord écrit',
+      type: 'case',
+      visibleSi: (valeurs) => valeurs['est_mineur'] === true,
+    },
+    { cle: 'publie', libelle: 'Publié (visible sur l’accueil)', type: 'case' },
+  ],
+};
+
 export const QUESTIONS_FREQUENTES: ConfigRessource = {
   titre: 'Questions fréquentes',
   singulier: 'question fréquente',

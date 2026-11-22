@@ -11,7 +11,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 
 - Chaque étape : explication → code → tests → vérification avec le porteur de projet → commit.
 - Ne rien inventer : ni prix (le prix du Premium n'est pas fixé), ni témoignages, ni chiffres.
-- Les témoignages provisoires restent marqués « Exemple à remplacer ».
+- Aucun témoignage inventé : la section de l’accueil n’apparaît qu’avec de vrais témoignages publiés depuis l’administration (accords obligatoires).
 
 ## Étapes
 
@@ -27,6 +27,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 | 8   | « Mes cours » : leçon à commencer/reprendre/continuer, avancement par matière, repères vidéo/PDF (voir `specs/proposition-suite-refonte.md`)     | fait           |
 | 9   | Page publique « Gratuit et Premium » : comparatif, formules (prix dans `core/offres.ts`, « bientôt disponible » tant que non fixé), WhatsApp     | fait           |
 | 10  | Page publique « Questions fréquentes » (/questions-frequentes), 10 questions de départ, administrable                                            | fait           |
+| 11  | Témoignages gérés dans l’administration (accord écrit, accord parental si mineur) ; faux exemples retirés de l’accueil                           | fait           |
 
 Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /universite, /a-propos
 (contact par WhatsApp, rien n'est enregistré sur le site).
@@ -37,4 +38,4 @@ Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /uni
 - La suite du cahier des charges n'a jamais été reçue : remplacée par `specs/proposition-suite-refonte.md` (validée le 22/11).
 - Les photos : à copier dans `apps/web/public/images/` (non trouvées le 22/11).
 - Le prix du Premium en FCFA.
-- Les vrais témoignages (avec accord, et accord parental pour un mineur).
+- Les vrais témoignages (avec accord, et accord parental pour un mineur) : à saisir dans Administration → Témoignages.

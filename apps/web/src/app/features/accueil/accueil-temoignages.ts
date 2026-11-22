@@ -1,37 +1,48 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 
-import { TEMOIGNAGES } from './temoignages';
+/** Témoignage publié (prénom et classe seulement). */
+export interface Temoignage {
+  id: number;
+  prenom: string;
+  classe: string;
+  texte: string;
+}
 
-/** Section « Ils révisent avec JàngTech » : témoignages d'élèves (voir temoignages.ts). */
+/**
+ * Section « Ils révisent avec JàngTech ».
+ * Les témoignages sont saisis dans l'administration, avec l'accord des personnes.
+ * Tant qu'aucun n'est publié, la section n'apparaît pas (aucun témoignage inventé).
+ */
 @Component({
   selector: 'app-accueil-temoignages',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section conteneur" aria-labelledby="titre-temoignages">
-      <header class="section__tete">
-        <p class="surtitre">Témoignages</p>
-        <h2 id="titre-temoignages">Ils révisent avec JàngTech</h2>
-      </header>
-      <ul class="temoignages">
-        @for (t of temoignages; track $index) {
-          <li>
-            <figure>
-              @if (t.exemple) {
-                <p class="exemple">Exemple à remplacer</p>
-              }
-              <blockquote>« {{ t.texte }} »</blockquote>
-              <figcaption>
-                <span class="avatar" aria-hidden="true">{{ t.prenom.charAt(0) }}</span>
-                <span>
-                  <strong>{{ t.prenom }}</strong>
-                  <small>{{ t.classe }}</small>
-                </span>
-              </figcaption>
-            </figure>
-          </li>
-        }
-      </ul>
-    </section>
+    @if (temoignages().length > 0) {
+      <section class="section conteneur" aria-labelledby="titre-temoignages">
+        <header class="section__tete">
+          <p class="surtitre">Témoignages</p>
+          <h2 id="titre-temoignages">Ils révisent avec JàngTech</h2>
+        </header>
+        <ul class="temoignages">
+          @for (t of temoignages(); track t.id) {
+            <li>
+              <figure>
+                <blockquote>« {{ t.texte }} »</blockquote>
+                <figcaption>
+                  <span class="avatar" aria-hidden="true">{{ t.prenom.charAt(0) }}</span>
+                  <span>
+                    <strong>{{ t.prenom }}</strong>
+                    <small>{{ t.classe }}</small>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   `,
   styles: `
     .section {
@@ -78,18 +89,6 @@ import { TEMOIGNAGES } from './temoignages';
       box-shadow: 0 8px 24px -16px rgb(7 63 40 / 25%);
     }
 
-    .exemple {
-      align-self: flex-start;
-      margin: 0;
-      padding: 0.15rem 0.6rem;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: #7c2d12;
-      background: #ffedd5;
-      border: 1px dashed #c2410c;
-      border-radius: 999px;
-    }
-
     blockquote {
       flex: 1;
       margin: 0;
@@ -126,6 +125,19 @@ import { TEMOIGNAGES } from './temoignages';
     }
   `,
 })
-export class AccueilTemoignages {
-  protected readonly temoignages = TEMOIGNAGES;
+export class AccueilTemoignages implements OnInit {
+  private readonly http = inject(HttpClient);
+
+  protected readonly temoignages = signal<Temoignage[]>([]);
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const reponse = await firstValueFrom(
+        this.http.get<{ data: Temoignage[] }>('/api/temoignages'),
+      );
+      this.temoignages.set(reponse.data);
+    } catch {
+      // Section facultative : en cas d'erreur, elle ne s'affiche simplement pas.
+    }
+  }
 }

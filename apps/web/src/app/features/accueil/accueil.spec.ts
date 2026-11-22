@@ -53,7 +53,10 @@ describe('Accueil', () => {
   const utilisateur = signal<Utilisateur | null>(null);
 
   /** Affiche la page ; l'API des chiffres répond `chiffres`, ou échoue avec 'erreur'. */
-  async function afficher(chiffres: object | 'erreur' = CHIFFRES): Promise<HTMLElement> {
+  async function afficher(
+    chiffres: object | 'erreur' = CHIFFRES,
+    temoignages: object[] = [],
+  ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       imports: [Accueil],
       providers: [
@@ -82,9 +85,28 @@ describe('Accueil', () => {
     // La section des cours (composant enfant) lance sa propre requête.
     TestBed.tick();
     http.expectOne('/api/cours').flush({ data: COURS });
+    http.expectOne('/api/temoignages').flush({ data: temoignages });
     await fixture.whenStable();
     return fixture.nativeElement;
   }
+
+  it("n'affiche aucun témoignage tant qu'aucun vrai n'est publié", async () => {
+    const page = await afficher();
+
+    expect(page.querySelector('#titre-temoignages')).toBeNull();
+    expect(page.textContent).not.toContain('Exemple à remplacer');
+  });
+
+  it('affiche les témoignages publiés', async () => {
+    const page = await afficher(CHIFFRES, [
+      { id: 1, prenom: 'Awa', classe: 'Licence 1', texte: 'Je révise à mon rythme.' },
+    ]);
+
+    const section = page.querySelector('#titre-temoignages')!.closest('section')!;
+    expect(section.textContent).toContain('« Je révise à mon rythme. »');
+    expect(section.textContent).toContain('Awa');
+    expect(section.textContent).toContain('Licence 1');
+  });
 
   it("invite un visiteur à s'inscrire ou à se connecter", async () => {
     utilisateur.set(null);
@@ -174,14 +196,6 @@ describe('Accueil', () => {
       'https://wa.me/221775887104',
     );
     expect(page.textContent).not.toContain('77 588 71 04');
-  });
-
-  it('signale clairement les témoignages provisoires', async () => {
-    utilisateur.set(null);
-    const page = await afficher();
-
-    expect(page.querySelectorAll('blockquote').length).toBe(3);
-    expect(page.querySelectorAll('.exemple').length).toBe(3);
   });
 
   it('envoie un apprenant connecté vers ses matières', async () => {

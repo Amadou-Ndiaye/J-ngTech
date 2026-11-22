@@ -6,6 +6,7 @@ import {
   LECONS,
   QUESTIONS,
   QUESTIONS_FREQUENTES,
+  TEMOIGNAGES,
   REGLAGES,
   UTILISATEURS,
 } from './configs-contenus';
@@ -283,5 +284,6 @@ export const PAGES_ADMIN = [
   { chemin: 'utilisateurs', config: UTILISATEURS },
   { chemin: 'premium', config: ABONNEMENTS },
   { chemin: 'questions-frequentes', config: QUESTIONS_FREQUENTES },
+  { chemin: 'temoignages', config: TEMOIGNAGES },
   { chemin: 'reglages', config: REGLAGES },
 ] as const;

@@ -36,7 +36,7 @@ Objectif : dès la première connexion, l'élève voit **ses** cours sans cherch
 
 - Section sur l'accueil, affichée **seulement** s'il existe au moins un vrai témoignage validé.
 - Témoignages gérés depuis l'administration : prénom, classe, texte, accord écrit (case obligatoire), accord parental pour un mineur.
-- Les exemples provisoires restent marqués « Exemple à remplacer » tant qu'il n'y en a pas de vrai.
+- Les exemples provisoires ont été retirés : tant qu'aucun vrai témoignage n'est publié, la section n'apparaît pas.
 
 ## H. Questions fréquentes générales
 

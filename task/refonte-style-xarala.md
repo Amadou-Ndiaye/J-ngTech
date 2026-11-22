@@ -15,19 +15,20 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 
 ## Étapes
 
-| #   | Contenu                                                                                                                                          | État           |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
-| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | fait (892d0a3) |
-| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | fait (80bd1ea) |
-| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | fait (e3f9001) |
-| 4   | Pages Collège / Lycée / Université                                                                                                               | fait (8996fdc) |
-| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | fait (54a433d) |
-| 6   | À propos + contact                                                                                                                               | fait           |
-| 7   | Vidéos YouTube et PDF dans les leçons (admin : champ « Vidéo YouTube » + page « Documents PDF »)                                                 | fait           |
-| 8   | « Mes cours » : leçon à commencer/reprendre/continuer, avancement par matière, repères vidéo/PDF (voir `specs/proposition-suite-refonte.md`)     | fait           |
-| 9   | Page publique « Gratuit et Premium » : comparatif, formules (prix dans `core/offres.ts`, « bientôt disponible » tant que non fixé), WhatsApp     | fait           |
-| 10  | Page publique « Questions fréquentes » (/questions-frequentes), 10 questions de départ, administrable                                            | fait           |
-| 11  | Témoignages gérés dans l’administration (accord écrit, accord parental si mineur) ; faux exemples retirés de l’accueil                           | fait           |
+| #   | Contenu                                                                                                                                          | État               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| 1   | Identité visuelle (variables de couleur, logo, slogan) + menu : Accueil, Collège, Lycée, Université, Catalogue, À propos, Connexion, Inscription | fait (892d0a3)     |
+| 2   | Accueil selon le cahier des charges (hero « Apprenez à votre rythme… », parcours, cours…)                                                        | fait (80bd1ea)     |
+| 3   | Catalogue public : onglets Gratuit/Premium, filtres, recherche, pagination (nouvelle route API)                                                  | fait (e3f9001)     |
+| 4   | Pages Collège / Lycée / Université                                                                                                               | fait (8996fdc)     |
+| 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | fait (54a433d)     |
+| 6   | À propos + contact                                                                                                                               | fait               |
+| 7   | Vidéos YouTube et PDF dans les leçons (admin : champ « Vidéo YouTube » + page « Documents PDF »)                                                 | fait               |
+| 8   | « Mes cours » : leçon à commencer/reprendre/continuer, avancement par matière, repères vidéo/PDF (voir `specs/proposition-suite-refonte.md`)     | fait               |
+| 9   | Page publique « Gratuit et Premium » : comparatif, formules (prix dans `core/offres.ts`, « bientôt disponible » tant que non fixé), WhatsApp     | fait               |
+| 10  | Page publique « Questions fréquentes » (/questions-frequentes), 10 questions de départ, administrable                                            | fait               |
+| 11  | Témoignages gérés dans l’administration (accord écrit, accord parental si mineur) ; faux exemples retirés de l’accueil                           | fait               |
+| 12  | Finitions : contrôle axe-core WCAG 2.1 AA de 38 pages (téléphone et ordinateur), clavier, poids des pages ; photos en attente                    | fait (sauf photos) |
 
 Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /universite, /a-propos
 (contact par WhatsApp, rien n'est enregistré sur le site).

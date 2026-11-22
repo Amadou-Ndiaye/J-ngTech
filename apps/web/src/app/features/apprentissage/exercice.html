@@ -58,6 +58,8 @@
                 [disabled]="!!resultat()"
                 (change)="choisir(question, n + 1)"
               />
+              <!-- Nom lisible même quand le choix n'est qu'une formule (KaTeX). -->
+              <span class="visuellement-cache">Réponse {{ n + 1 }} :</span>
               <app-contenu-riche [texte]="choix" />
             </label>
           }

@@ -13,6 +13,8 @@ h2 {
 }
 
 .defilement {
+  /* « relative » : le titre caché du tableau reste dans la zone qui défile. */
+  position: relative;
   overflow-x: auto;
 }
 

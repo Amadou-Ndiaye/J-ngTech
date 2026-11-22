@@ -156,6 +156,8 @@ main::before {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  /* Sans cela, une longue option de liste déroulante élargit toute la page sur téléphone. */
+  min-width: 0;
 }
 
 .champ label,
@@ -171,6 +173,7 @@ main::before {
 .champ textarea,
 .champ select {
   width: 100%;
+  max-width: 100%;
   min-height: 2.75rem; /* Zone tactile confortable. */
   padding: 0.5rem 0.75rem;
   font: inherit;

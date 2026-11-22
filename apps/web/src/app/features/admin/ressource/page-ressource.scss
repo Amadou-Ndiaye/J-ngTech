@@ -26,6 +26,8 @@
 
 /* Sur petit écran, le tableau défile horizontalement au lieu de déborder. */
 .defilement {
+  /* « relative » : le titre caché du tableau reste dans la zone qui défile. */
+  position: relative;
   overflow-x: auto;
 }
 

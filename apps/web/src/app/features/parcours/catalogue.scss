@@ -1,0 +1,139 @@
+.tableau > section {
+  margin-top: 2rem;
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--jt-blanc);
+  border: 1px solid var(--jt-bordure);
+  border-radius: 1rem;
+  box-shadow: var(--jt-ombre-carte);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--jt-vert-nuit);
+  background: var(--jt-jaune);
+  border-radius: 50%;
+}
+
+.entete__texte {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.entete__parcours {
+  margin: 0.25rem 0 0;
+  color: var(--jt-texte-doux);
+}
+
+.statut {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--jt-vert-fonce);
+  background: var(--jt-vert-pale);
+  border-radius: 999px;
+}
+
+.statut--premium {
+  color: var(--jt-blanc);
+  background: var(--jt-vert-nuit);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grille--compacte {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.reprendre {
+  padding: 1.25rem;
+  background: var(--jt-vert-pale);
+  border: 1px solid var(--jt-bordure);
+  border-radius: 1rem;
+}
+
+.reprendre h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--jt-vert-fonce);
+}
+
+.reprendre__lecon {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.reprendre .bouton {
+  margin-top: 1rem;
+}
+
+.recommandations,
+.nouveautes {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.recommandations .precision,
+.nouveautes .precision {
+  display: block;
+}
+
+.precision,
+.vide {
+  margin: 0.25rem 0 0;
+  color: var(--jt-texte-doux);
+}
+
+/* État de chargement : trois cartes grises qui pulsent doucement. */
+.squelettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.squelette {
+  block-size: 20rem;
+  background: var(--jt-vert-pale);
+  border-radius: var(--jt-rayon-carte);
+  animation: pulsation 1.4s ease-in-out infinite;
+}
+
+@keyframes pulsation {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squelette {
+    animation: none;
+  }
+}

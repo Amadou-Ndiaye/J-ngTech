@@ -27,6 +27,9 @@ class CatalogueController extends Controller
         $progression = new Progression($utilisateur);
         $acces = new AccesContenu($utilisateur);
         $terminees = $utilisateur->lectures()->whereNotNull('terminee_at')->pluck('lecon_id');
+        // Dernière consultation de chaque leçon ouverte par l'élève.
+        $consultations = $utilisateur->lectures()->pluck('updated_at', 'lecon_id');
+        $prochaine = new ProchaineLecon($utilisateur, $acces);
 
         $programmes = $parcours->programmes()
             ->with(['matiere', 'serie', 'chapitres'])
@@ -36,9 +39,15 @@ class CatalogueController extends Controller
             ->get();
 
         $matieres = $programmes
-            ->map(function (Programme $ligne) use ($progression, $acces, $terminees) {
+            ->map(function (Programme $ligne) use ($progression, $acces, $terminees, $consultations, $prochaine) {
                 $score = $progression->scoreMatiere($ligne);
                 $lecons = $ligne->chapitres->flatMap(fn (Chapitre $chapitre) => $acces->lecons($chapitre));
+                $derniereConsultation = $lecons
+                    ->map(fn (Lecon $l) => $consultations->get($l->id))
+                    ->filter()
+                    ->max();
+                $suite = $prochaine->pour(collect([$ligne]));
+                $plusRecente = $lecons->max('created_at');
 
                 return [
                     'id' => $ligne->id,
@@ -54,8 +63,16 @@ class CatalogueController extends Controller
                     'nombre_lecons' => $lecons->count(),
                     'lecons_terminees' => $lecons->filter(fn (Lecon $l) => $terminees->contains($l->id))->count(),
                     'lecons_premium' => $lecons->reject(fn (Lecon $l) => $l->getAttribute('ouverte'))->count(),
+                    // Ressources de la matière (leçons publiées).
+                    'nombre_videos' => $lecons->whereNotNull('video_url')->count(),
+                    'nombre_documents' => $lecons->sum('documents_count'),
                     'score' => $score,
                     'maitrise' => $progression->maitrise($score),
+                    // Bouton de la carte : « Commencer » (rien ouvert) ou « Continuer le cours ».
+                    'suite' => $suite ? ['type' => $suite['type'], 'lecon_id' => $suite['lecon_id'], 'titre' => $suite['titre']] : null,
+                    'derniere_consultation' => $derniereConsultation?->toIso8601String(),
+                    // « Nouveau » : une leçon publiée ces 30 derniers jours.
+                    'nouveau' => $plusRecente !== null && $plusRecente->greaterThan(now()->subDays(30)),
                 ];
             });
 

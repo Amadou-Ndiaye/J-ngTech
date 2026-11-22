@@ -47,8 +47,13 @@ function matiere(autres: Partial<MatiereCatalogue>): MatiereCatalogue {
     nombre_lecons: 4,
     lecons_terminees: 0,
     lecons_premium: 0,
+    nombre_videos: 0,
+    nombre_documents: 0,
     score: null,
     maitrise: null,
+    suite: null,
+    derniere_consultation: null,
+    nouveau: false,
     ...autres,
   };
 }
@@ -63,13 +68,22 @@ function donnees(autres: Partial<DonneesCatalogue> = {}): DonneesCatalogue {
   };
 }
 
-async function afficher(contenu: DonneesCatalogue): Promise<HTMLElement> {
+async function afficher(
+  contenu: DonneesCatalogue,
+  premiumJusquAu: string | null = null,
+): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     imports: [Catalogue],
     providers: [
       provideRouter([]),
       { provide: ParcoursService, useValue: { catalogue: () => Promise.resolve(contenu) } },
-      { provide: AuthService, useValue: { utilisateur: signal({ prenom: 'Awa' }) } },
+      {
+        provide: AuthService,
+        useValue: {
+          utilisateur: signal({ prenom: 'Awa' }),
+          premiumJusquAu: signal(premiumJusquAu),
+        },
+      },
     ],
   });
   const fixture = TestBed.createComponent(Catalogue);
@@ -108,7 +122,7 @@ describe('Catalogue (Mes cours)', () => {
       }),
     );
 
-    const matieres = [...element.querySelectorAll('.matiere')].map((m) => m.textContent);
+    const matieres = [...element.querySelectorAll('app-carte-mon-cours')].map((m) => m.textContent);
     expect(matieres[0]).toContain('Algèbre');
     expect(matieres[0]).toContain('Contenu général · 6 crédits');
     expect(matieres[1]).toContain('Propre à votre filière');
@@ -125,8 +139,8 @@ describe('Catalogue (Mes cours)', () => {
     expect(barre.value).toBe(1);
     expect(barre.max).toBe(4);
     expect(barre.getAttribute('aria-label')).toBe('Avancement en Algèbre');
-    expect(element.textContent).toContain('1 / 4 leçon(s) terminée(s)');
-    expect(element.textContent).toContain('🔒 2 leçon(s) Premium');
+    expect(element.textContent).toContain('1 / 4 terminée(s)');
+    expect(element.textContent).toContain('🔒 2 leçons Premium');
   });
 
   it('propose de reprendre la dernière leçon, sans la répéter dans les recommandations', async () => {
@@ -179,6 +193,66 @@ describe('Catalogue (Mes cours)', () => {
   it('prévient quand aucune matière n’est encore disponible', async () => {
     const element = await afficher(donnees());
 
-    expect(element.textContent).toContain("Aucune matière n'est encore disponible");
+    expect(element.textContent).toContain("Aucun cours n'est encore disponible");
+  });
+
+  it("affiche l'initiale et le statut gratuit ou Premium", async () => {
+    let element = await afficher(donnees());
+    expect(element.querySelector('.avatar')?.textContent?.trim()).toBe('A');
+    expect(element.querySelector('.statut')?.textContent).toContain('Compte gratuit');
+
+    TestBed.resetTestingModule();
+    element = await afficher(donnees(), '2026-12-31');
+    expect(element.querySelector('.statut')?.textContent).toContain("Premium jusqu'au 31/12/2026");
+  });
+
+  it('chaque carte montre vidéos, PDF et le bon bouton', async () => {
+    const element = await afficher(
+      donnees({
+        matieres: [
+          matiere({
+            nombre_videos: 2,
+            nombre_documents: 3,
+            suite: { type: 'commencer', lecon_id: 4, titre: 'Intro' },
+          }),
+          matiere({
+            id: 2,
+            libelle: 'Analyse',
+            suite: { type: 'reprendre', lecon_id: 9, titre: 'Limites' },
+          }),
+        ],
+      }),
+    );
+
+    const cartes = element.querySelectorAll('app-carte-mon-cours');
+    expect(cartes[0].textContent).toContain('2 vidéos');
+    expect(cartes[0].textContent).toContain('3 PDF');
+    expect(cartes[0].querySelector('a[href="/lecons/4"]')?.textContent).toContain('Commencer');
+    expect(cartes[1].querySelector('a[href="/lecons/9"]')?.textContent).toContain(
+      'Continuer le cours',
+    );
+  });
+
+  it('liste les cours récents puis les nouveaux cours', async () => {
+    const element = await afficher(
+      donnees({
+        matieres: [
+          matiere({ libelle: 'Algèbre', derniere_consultation: '2026-11-20T10:00:00+00:00' }),
+          matiere({
+            id: 2,
+            libelle: 'Analyse',
+            derniere_consultation: '2026-11-21T10:00:00+00:00',
+          }),
+          matiere({ id: 3, libelle: 'Physique', nouveau: true }),
+        ],
+      }),
+    );
+
+    const recents = [...element.querySelectorAll('app-carte-progression h3')].map((h) =>
+      h.textContent?.trim(),
+    );
+    expect(recents).toEqual(['Analyse', 'Algèbre']);
+    expect(element.querySelector('#titre-nouveaux')).not.toBeNull();
+    expect(element.querySelector('.nouveautes')?.textContent).toContain('Physique');
   });
 });

@@ -103,6 +103,44 @@ class MesCoursTest extends TestCase
         $this->getJson('/api/catalogue')->assertJsonPath('data.matieres.0.lecons_premium', 0);
     }
 
+    public function test_chaque_cours_donne_ses_ressources_et_sa_suite(): void
+    {
+        $chapitre = $this->chapitre();
+        $premiere = $this->lecon($chapitre, 1, ['video_url' => 'https://youtu.be/dQw4w9WgXcQ']);
+        $deuxieme = $this->lecon($chapitre, 2, ['video_url' => 'https://youtu.be/dQw4w9WgXcQ']);
+        Document::create([
+            'lecon_id' => $premiere->id, 'titre' => 'Fiche', 'ordre' => 1,
+            'chemin' => 'documents/a.pdf', 'taille' => 10,
+        ]);
+        Document::create([
+            'lecon_id' => $deuxieme->id, 'titre' => 'Corrigé', 'ordre' => 1,
+            'chemin' => 'documents/b.pdf', 'taille' => 10,
+        ]);
+
+        $this->getJson('/api/catalogue')
+            ->assertJsonPath('data.matieres.0.nombre_videos', 2)
+            ->assertJsonPath('data.matieres.0.nombre_documents', 2)
+            ->assertJsonPath('data.matieres.0.suite.type', 'commencer')
+            ->assertJsonPath('data.matieres.0.suite.lecon_id', $premiere->id)
+            ->assertJsonPath('data.matieres.0.derniere_consultation', null)
+            ->assertJsonPath('data.matieres.0.nouveau', true);
+
+        $this->getJson("/api/lecons/{$premiere->id}");
+
+        $reponse = $this->getJson('/api/catalogue')
+            ->assertJsonPath('data.matieres.0.suite.type', 'reprendre')
+            ->assertJsonPath('data.matieres.0.suite.lecon_id', $premiere->id);
+        $this->assertNotNull($reponse->json('data.matieres.0.derniere_consultation'));
+    }
+
+    public function test_un_cours_ancien_n_est_pas_nouveau(): void
+    {
+        $lecon = $this->lecon($this->chapitre());
+        $lecon->forceFill(['created_at' => now()->subDays(45)])->save();
+
+        $this->getJson('/api/catalogue')->assertJsonPath('data.matieres.0.nouveau', false);
+    }
+
     public function test_la_matiere_signale_video_et_pdf_de_chaque_lecon(): void
     {
         $chapitre = $this->chapitre();

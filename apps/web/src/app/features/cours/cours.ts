@@ -31,7 +31,7 @@ const NOMS_CYCLES = Object.fromEntries(CYCLES.map((c) => [c.code, c.nom])) as Re
 >;
 
 /** Image de chaque cycle (public/images) : à remplacer par une photo (400 × 220). */
-const IMAGES: Record<CodeCycle, string> = {
+export const IMAGES: Record<CodeCycle, string> = {
   moyen: 'images/college.svg',
   secondaire: 'images/lycee.svg',
   superieur: 'images/universite.svg',

@@ -80,8 +80,16 @@ export interface MatiereCatalogue {
   lecons_terminees: number;
   /** Leçons fermées à cet apprenant (Premium). */
   lecons_premium: number;
+  nombre_videos: number;
+  nombre_documents: number;
   score: number | null;
   maitrise: Maitrise;
+  /** Leçon à ouvrir depuis la carte, ou null si tout ce qui est ouvert est terminé. */
+  suite: { type: ProchaineLecon['type']; lecon_id: number; titre: string } | null;
+  /** Date ISO de la dernière leçon ouverte dans ce cours, ou null. */
+  derniere_consultation: string | null;
+  /** Une leçon publiée ces 30 derniers jours. */
+  nouveau: boolean;
 }
 
 /** Leçon proposée en haut de « Mes cours ». */

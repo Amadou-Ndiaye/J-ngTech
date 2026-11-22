@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { IMAGES } from '../cours/cours';
+
 import { lireErreursApi } from '../../core/api/erreurs-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { libelleMaitrise, lienRecommandation } from '../apprentissage/apprentissage';
@@ -18,89 +20,25 @@ import {
   resumerParcours,
 } from './parcours';
 import { ParcoursService } from './parcours.service';
+import { CarteMonCours } from './carte-mon-cours';
+import { CarteProgression } from './carte-progression';
+
+/** Du cours ouvert le plus récemment au plus ancien. */
+function parDateDeConsultation(a: MatiereCatalogue, b: MatiereCatalogue): number {
+  return (b.derniere_consultation ?? '').localeCompare(a.derniere_consultation ?? '');
+}
 
 /**
- * « Mes cours » : l'espace de l'apprenant après la connexion.
- * Leçon à reprendre, recommandations, puis ses matières avec leur avancement.
+ * « Mes cours » : le tableau de bord de l'apprenant après la connexion.
+ * En-tête (initiale, parcours, statut), leçon à reprendre, cours récents,
+ * recommandations, tous ses cours en cartes, puis les nouveaux cours.
  */
 @Component({
   selector: 'app-catalogue',
-  imports: [RouterLink],
+  imports: [RouterLink, CarteMonCours, CarteProgression],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalogue.html',
-  styles: `
-    .matieres {
-      display: grid;
-      gap: 0.75rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    .matiere {
-      padding: 1.25rem;
-      background: #fff;
-      border: 1px solid var(--jt-bordure);
-      border-top: 4px solid var(--couleur-principale);
-      border-radius: 1rem;
-      box-shadow: var(--ombre-carte);
-    }
-
-    .matiere h3 {
-      margin: 0;
-      font-size: 1.125rem;
-    }
-
-    .reprendre {
-      margin-block: 1.5rem;
-      padding: 1.25rem;
-      background: var(--jt-vert-pale);
-      border: 1px solid var(--jt-bordure);
-      border-radius: 1rem;
-    }
-
-    .reprendre h2 {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--jt-vert-fonce);
-    }
-
-    .reprendre__lecon {
-      margin: 0.5rem 0 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .reprendre .bouton {
-      margin-top: 1rem;
-    }
-
-    .avancement {
-      display: grid;
-      gap: 0.25rem;
-      margin-top: 0.75rem;
-    }
-
-    .avancement progress {
-      inline-size: 100%;
-      block-size: 0.6rem;
-      accent-color: var(--jt-vert);
-    }
-
-    .recommandations {
-      display: grid;
-      gap: 0.5rem;
-      padding-left: 1.25rem;
-    }
-
-    .recommandations .precision {
-      display: block;
-    }
-
-    .precision {
-      margin: 0.25rem 0 0;
-      color: var(--couleur-texte-doux);
-    }
-  `,
+  styleUrl: './catalogue.scss',
 })
 export class Catalogue implements OnInit {
   private readonly service = inject(ParcoursService);
@@ -114,6 +52,41 @@ export class Catalogue implements OnInit {
   protected readonly lienRecommandation = lienRecommandation;
 
   protected readonly prenom = computed(() => this.auth.utilisateur()?.prenom ?? null);
+  /** Pastille de profil : l'initiale du prénom (aucune photo n'est stockée). */
+  protected readonly initiale = computed(() => (this.prenom() ?? '?').charAt(0).toUpperCase());
+  protected readonly premiumJusquAu = this.auth.premiumJusquAu;
+  protected readonly image = computed(() => {
+    const cycle = this.catalogue()?.parcours.niveau.cycle.code;
+    return cycle ? IMAGES[cycle] : IMAGES.moyen;
+  });
+
+  /**
+   * « Continuer mon apprentissage » : les 3 cours ouverts le plus récemment,
+   * sans répéter celui de la leçon déjà proposée en haut de la page.
+   */
+  protected readonly recents = computed(() => {
+    const proposee = this.catalogue()?.prochaine_lecon?.lecon_id;
+    const ouverts = (this.catalogue()?.matieres ?? []).filter(
+      (m) =>
+        m.derniere_consultation !== null &&
+        (proposee === undefined || m.suite?.lecon_id !== proposee),
+    );
+    // Tri d'une copie neuve (toSorted n'existe pas en ES2022, la cible du projet).
+    // oxlint-disable-next-line unicorn/no-array-sort
+    const tries = ouverts.sort(parDateDeConsultation);
+    return tries.slice(0, 3);
+  });
+
+  /** Cours qui ont reçu une leçon ces 30 derniers jours. */
+  protected readonly nouveaux = computed(() =>
+    (this.catalogue()?.matieres ?? []).filter((m) => m.nouveau && m.nombre_lecons > 0),
+  );
+
+  /** Date AAAA-MM-JJ → « 31/12/2026 ». */
+  protected dateCourte(iso: string): string {
+    const [annee, mois, jour] = iso.split('-');
+    return `${jour}/${mois}/${annee}`;
+  }
 
   /** Recommandations, sans répéter la leçon déjà proposée en haut de la page. */
   protected readonly recommandations = computed(() => {

@@ -1,0 +1,233 @@
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { pluriel } from '../cours/cours';
+import { MatiereCatalogue } from './parcours';
+
+/**
+ * Carte d'un cours dans l'espace de l'élève : image, accès, ressources,
+ * progression et bouton « Commencer » / « Continuer le cours ».
+ */
+@Component({
+  selector: 'app-carte-mon-cours',
+  imports: [RouterLink, NgOptimizedImage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @let c = cours();
+    <article class="boite">
+      <div class="vignette">
+        <img [ngSrc]="image()" width="400" height="220" alt="" />
+        <span class="acces" [class.acces--premium]="acces() !== 'Gratuit'">{{ acces() }}</span>
+        @if (c.nouveau) {
+          <span class="nouveau">Nouveau</span>
+        }
+      </div>
+      <div class="corps">
+        @if (precision()) {
+          <p class="precision">{{ precision() }}</p>
+        }
+        <h3>{{ c.libelle }}</h3>
+
+        @if (c.nombre_lecons === 0) {
+          <p class="vide">Contenus en préparation</p>
+        } @else {
+          <ul class="infos" aria-label="Ressources du cours">
+            <li>{{ pluriel(c.nombre_lecons, 'leçon') }}</li>
+            @if (c.nombre_videos > 0) {
+              <li>{{ pluriel(c.nombre_videos, 'vidéo') }}</li>
+            }
+            @if (c.nombre_documents > 0) {
+              <li>{{ c.nombre_documents }} PDF</li>
+            }
+          </ul>
+
+          <div class="avancement">
+            <progress
+              [value]="c.lecons_terminees"
+              [max]="c.nombre_lecons"
+              [attr.aria-label]="'Avancement en ' + c.libelle"
+            ></progress>
+            <span>{{ c.lecons_terminees }} / {{ c.nombre_lecons }} terminée(s)</span>
+          </div>
+
+          @if (c.lecons_premium > 0) {
+            <p class="premium">
+              🔒 {{ pluriel(c.lecons_premium, 'leçon') }} Premium ·
+              <a routerLink="/premium">Découvrir</a>
+            </p>
+          }
+        }
+
+        <div class="action">
+          @if (c.suite; as suite) {
+            <a class="bouton" [routerLink]="['/lecons', suite.lecon_id]">
+              {{ suite.type === 'commencer' ? 'Commencer' : 'Continuer le cours' }}
+            </a>
+          } @else {
+            <a class="bouton bouton--secondaire" [routerLink]="['/matieres', c.id]">
+              Voir le cours
+            </a>
+          }
+          <a class="plan" [routerLink]="['/matieres', c.id]">Plan et exercices</a>
+        </div>
+      </div>
+    </article>
+  `,
+  styles: `
+    :host {
+      display: block;
+      height: 100%;
+    }
+
+    .boite {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      background: var(--jt-blanc);
+      border: 1px solid var(--jt-bordure);
+      border-radius: var(--jt-rayon-carte);
+      box-shadow: var(--jt-ombre-carte);
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+    }
+
+    .boite:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px -20px rgb(7 63 40 / 45%);
+    }
+
+    .vignette {
+      position: relative;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 400 / 220;
+      object-fit: cover;
+    }
+
+    .acces,
+    .nouveau {
+      position: absolute;
+      top: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .acces {
+      right: 0.75rem;
+      color: var(--jt-vert-fonce);
+      background: var(--jt-blanc);
+    }
+
+    .acces--premium {
+      color: var(--jt-blanc);
+      background: var(--jt-vert-nuit);
+    }
+
+    .nouveau {
+      left: 0.75rem;
+      color: var(--jt-vert-nuit);
+      background: var(--jt-jaune);
+    }
+
+    .corps {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .precision {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--jt-vert);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .infos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.875rem;
+    }
+
+    .infos li {
+      padding: 0.15rem 0.6rem;
+      background: var(--jt-vert-pale);
+      border-radius: 999px;
+    }
+
+    .avancement {
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--jt-texte-doux);
+    }
+
+    progress {
+      inline-size: 100%;
+      block-size: 0.5rem;
+      accent-color: var(--jt-vert);
+    }
+
+    .premium,
+    .vide {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--jt-texte-doux);
+    }
+
+    .action {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .plan {
+      min-block-size: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9375rem;
+    }
+  `,
+})
+export class CarteMonCours {
+  readonly cours = input.required<MatiereCatalogue>();
+  readonly image = input.required<string>();
+  /** Précision sous l'image : série, filière, crédits. */
+  readonly precision = input<string>('');
+  /** L'élève a le Premium (tout est ouvert). */
+  readonly premiumActif = input(false);
+
+  protected readonly pluriel = pluriel;
+
+  /** Badge : « Premium » si l'élève l'a, sinon « Gratuit » ou « Gratuit + Premium ». */
+  protected readonly acces = computed(() => {
+    if (this.premiumActif()) {
+      return 'Premium';
+    }
+    return this.cours().lecons_premium > 0 ? 'Gratuit + Premium' : 'Gratuit';
+  });
+}

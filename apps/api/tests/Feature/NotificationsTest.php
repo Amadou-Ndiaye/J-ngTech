@@ -92,6 +92,30 @@ class NotificationsTest extends TestCase
         $this->getJson('/api/moi/notifications')->assertJsonPath('non_lues', 1);
     }
 
+    public function test_effacer_les_notifications_ne_fait_pas_revenir_les_anciennes_lecons(): void
+    {
+        $this->lecon($this->chapitre());
+        $this->getJson('/api/moi/notifications')->assertJsonPath('non_lues', 1);
+
+        // Ex. nettoyage automatique des notifications lues après 90 jours.
+        $this->eleve->notifications()->delete();
+
+        $this->getJson('/api/moi/notifications')->assertJsonPath('non_lues', 0);
+    }
+
+    public function test_une_lecon_ajoutee_apres_la_verification_est_signalee(): void
+    {
+        $chapitre = $this->chapitre();
+        $this->getJson('/api/moi/notifications')->assertJsonPath('non_lues', 0);
+
+        $this->travel(1)->minutes();
+        $this->lecon($chapitre, 1, ['titre' => 'Thalès']);
+
+        $this->getJson('/api/moi/notifications')
+            ->assertJsonPath('non_lues', 1)
+            ->assertJsonPath('data.0.titre', 'Nouvelle leçon en Mathématiques');
+    }
+
     public function test_les_lecons_d_avant_l_inscription_ne_sont_pas_nouvelles(): void
     {
         $this->lecon($this->chapitre());

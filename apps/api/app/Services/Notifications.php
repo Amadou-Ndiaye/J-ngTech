@@ -84,12 +84,14 @@ class Notifications
             return;
         }
 
-        // Point de départ : la dernière vérification qui a trouvé des leçons, sinon l'inscription.
-        $depuis = $this->duGenre(AvisInterne::NOUVELLES_LECONS)->max('created_at') ?? $this->user->created_at;
+        // Point de départ enregistré sur le compte (voir la migration « verification_des_nouveautes »).
+        $depuis = $this->user->nouveautes_verifiees_at ?? $this->user->created_at;
+        $maintenant = now();
 
         $lecons = Lecon::query()
             ->where('publie', true)
             ->where('created_at', '>', $depuis)
+            ->where('created_at', '<=', $maintenant)
             ->whereHas('chapitre', fn ($q) => $q->whereIn(
                 'programme_id',
                 $parcours->programmes()->select('programmes.id'),
@@ -110,6 +112,8 @@ class Notifications
                 "/matieres/{$programmeId}",
             ));
         }
+
+        $this->user->forceFill(['nouveautes_verifiees_at' => $maintenant])->save();
     }
 
     /** @return Collection<int, DatabaseNotification> */

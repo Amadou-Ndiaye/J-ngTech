@@ -55,6 +55,7 @@ class User extends Authenticatable
             'est_mineur' => 'boolean',
             'accord_parental_at' => 'datetime',
             'cgu_acceptees_at' => 'datetime',
+            'nouveautes_verifiees_at' => 'datetime',
         ];
     }
 

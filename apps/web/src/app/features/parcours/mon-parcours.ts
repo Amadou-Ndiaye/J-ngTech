@@ -11,7 +11,14 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { ErreursFormulaire, lireErreursApi } from '../../core/api/erreurs-api';
-import { CodeCycle, ChoixParcours, Parcours, Referentiel, nomCourt } from './parcours';
+import {
+  CodeCycle,
+  ChoixParcours,
+  Parcours,
+  ParcoursPasse,
+  Referentiel,
+  nomCourt,
+} from './parcours';
 import { ParcoursService } from './parcours.service';
 
 /** Valeur choisie quand l'établissement ou la filière n'est pas dans la liste. */
@@ -29,6 +36,53 @@ const AUCUNE_ERREUR: ErreursFormulaire = { champs: {}, general: null };
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mon-parcours.html',
+  styles: `
+    .historique {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--jt-bordure);
+    }
+
+    .historique ul {
+      display: grid;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .historique li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--jt-vert-pale);
+      border-radius: 0.75rem;
+    }
+
+    .historique li > span {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .historique .aide {
+      margin: 0;
+    }
+
+    .retirer {
+      min-height: 2.75rem;
+      padding: 0 0.25rem;
+      font: inherit;
+      font-size: 0.875rem;
+      color: var(--jt-vert-fonce);
+      text-decoration: underline;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+  `,
 })
 export class MonParcours implements OnInit {
   private readonly service = inject(ParcoursService);
@@ -44,6 +98,7 @@ export class MonParcours implements OnInit {
     etablissement: new FormControl<ChoixListe>(null),
     filiere: new FormControl<ChoixListe>(null),
     semestre: new FormControl<number | null>(null),
+    annee_scolaire: new FormControl<string | null>(null),
   });
 
   private readonly valeurs = toSignal(this.formulaire.valueChanges, {
@@ -52,6 +107,7 @@ export class MonParcours implements OnInit {
 
   protected readonly referentiel = signal<Referentiel | null>(null);
   protected readonly premiereFois = signal(true);
+  protected readonly historique = signal<ParcoursPasse[]>([]);
   protected readonly chargement = signal(true);
   protected readonly envoiEnCours = signal(false);
   protected readonly erreurs = signal<ErreursFormulaire>(AUCUNE_ERREUR);
@@ -77,11 +133,14 @@ export class MonParcours implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      const [referentiel, parcours] = await Promise.all([
+      const [referentiel, parcours, historique] = await Promise.all([
         this.service.referentiel(),
         this.service.monParcours(),
+        this.service.historique(),
       ]);
       this.referentiel.set(referentiel);
+      this.historique.set(historique);
+      this.formulaire.controls.annee_scolaire.setValue(referentiel.annee_courante);
       if (parcours) {
         this.premiereFois.set(false);
         this.preRemplir(parcours);
@@ -133,6 +192,21 @@ export class MonParcours implements OnInit {
     }
   }
 
+  /** Retire un parcours passé (ex. choisi par erreur). */
+  protected async retirer(passe: ParcoursPasse): Promise<void> {
+    try {
+      await this.service.retirerDeLHistorique(passe.id);
+      this.historique.update((liste) => liste.filter((p) => p.id !== passe.id));
+    } catch (erreur) {
+      this.erreurs.set(lireErreursApi(erreur));
+    }
+  }
+
+  /** Date AAAA-MM-JJ → « 23/11/2026 ». */
+  protected dateCourte(date: string): string {
+    return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1');
+  }
+
   protected messageErreur(champ: string): string | null {
     const erreurs = this.erreurs().champs;
     // L'API parle de « filiere_id », le formulaire de « filiere ».
@@ -176,6 +250,7 @@ export class MonParcours implements OnInit {
       serie_id: v.cycle === 'secondaire' ? v.serie_id : null,
       filiere_id: superieur && typeof v.filiere === 'number' ? v.filiere : null,
       semestre: superieur ? v.semestre : null,
+      annee_scolaire: v.annee_scolaire ?? this.referentiel()?.annee_courante ?? '',
     };
   }
 
@@ -189,6 +264,7 @@ export class MonParcours implements OnInit {
       etablissement: superieur ? (parcours.filiere?.etablissement_id ?? HORS_LISTE) : null,
       filiere: superieur ? (parcours.filiere_id ?? HORS_LISTE) : null,
       semestre: parcours.semestre,
+      annee_scolaire: parcours.annee_scolaire ?? this.referentiel()?.annee_courante ?? null,
     });
   }
 }

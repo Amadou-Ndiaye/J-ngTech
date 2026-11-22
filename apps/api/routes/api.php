@@ -79,6 +79,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/moi/parcours', [ParcoursController::class, 'show'])->name('parcours');
     Route::put('/moi/parcours', [ParcoursController::class, 'update'])->name('parcours.modifier');
+    Route::get('/moi/parcours/historique', [ParcoursController::class, 'historique'])->name('parcours.historique');
+    Route::delete('/moi/parcours/historique/{id}', [ParcoursController::class, 'retirerDeLHistorique'])
+        ->whereNumber('id')
+        ->name('parcours.historique.retirer');
     Route::get('/catalogue', CatalogueController::class)->name('catalogue');
 
     Route::get('/matieres/{programme}', [MatiereApprenantController::class, 'show'])->name('matiere');

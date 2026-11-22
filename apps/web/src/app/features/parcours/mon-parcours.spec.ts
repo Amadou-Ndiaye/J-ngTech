@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 
 import { MonParcours } from './mon-parcours';
-import { ChoixParcours, Parcours, Referentiel } from './parcours';
+import { ChoixParcours, Parcours, ParcoursPasse, Referentiel } from './parcours';
 import { ParcoursService } from './parcours.service';
 
 const REFERENTIEL: Referentiel = {
@@ -34,6 +34,8 @@ const REFERENTIEL: Referentiel = {
   series: [{ id: 1, code: 'X', libelle: 'Série X' }],
   etablissements: [{ id: 5, nom: 'Université A', sigle: 'UA' }],
   filieres: [{ id: 8, etablissement_id: 5, libelle: 'Informatique' }],
+  annees_scolaires: ['2025-2026', '2026-2027', '2027-2028'],
+  annee_courante: '2026-2027',
 };
 
 async function stabiliser(fixture: ComponentFixture<MonParcours>): Promise<void> {
@@ -48,9 +50,16 @@ describe('MonParcours', () => {
     referentiel: vi.fn<() => Promise<Referentiel>>(),
     monParcours: vi.fn<() => Promise<Parcours | null>>(),
     enregistrer: vi.fn<(choix: ChoixParcours) => Promise<void>>(),
+    historique: vi.fn<() => Promise<ParcoursPasse[]>>(),
+    retirerDeLHistorique: vi.fn<(id: number) => Promise<void>>(),
   };
 
-  async function creer(parcours: Parcours | null = null): Promise<void> {
+  async function creer(
+    parcours: Parcours | null = null,
+    historique: ParcoursPasse[] = [],
+  ): Promise<void> {
+    service.historique.mockReset().mockResolvedValue(historique);
+    service.retirerDeLHistorique.mockReset().mockResolvedValue();
     service.referentiel.mockReset().mockResolvedValue(REFERENTIEL);
     service.monParcours.mockReset().mockResolvedValue(parcours);
     service.enregistrer.mockReset().mockResolvedValue();
@@ -101,6 +110,7 @@ describe('MonParcours', () => {
       serie_id: null,
       filiere_id: null,
       semestre: null,
+      annee_scolaire: '2026-2027',
     });
     expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/catalogue']);
   });
@@ -121,6 +131,7 @@ describe('MonParcours', () => {
       serie_id: 1,
       filiere_id: null,
       semestre: null,
+      annee_scolaire: '2026-2027',
     });
   });
 
@@ -142,6 +153,7 @@ describe('MonParcours', () => {
       serie_id: null,
       filiere_id: 8,
       semestre: 4,
+      annee_scolaire: '2026-2027',
     });
   });
 
@@ -161,6 +173,7 @@ describe('MonParcours', () => {
       serie_id: null,
       filiere_id: null,
       semestre: 3,
+      annee_scolaire: '2026-2027',
     });
   });
 
@@ -170,6 +183,7 @@ describe('MonParcours', () => {
       serie_id: 1,
       filiere_id: null,
       semestre: null,
+      annee_scolaire: '2025-2026',
       niveau: {
         ...REFERENTIEL.cycles[1].niveaux[0],
         cycle: { id: 2, code: 'secondaire', libelle: '' },
@@ -197,5 +211,56 @@ describe('MonParcours', () => {
     await envoyer();
 
     expect(element.textContent).toContain('Le niveau sélectionné est invalide.');
+  });
+
+  it("propose l'année scolaire en cours, et l'année académique dans le supérieur", async () => {
+    await creer();
+    await cocher('Enseignement moyen');
+
+    expect(element.querySelector('label[for="annee"]')?.textContent).toContain('Année scolaire');
+    expect(
+      element.querySelector<HTMLSelectElement>('#annee')!.selectedOptions[0].textContent,
+    ).toContain('2026-2027');
+
+    await cocher('Enseignement supérieur');
+    expect(element.querySelector('label[for="annee"]')?.textContent).toContain('Année académique');
+  });
+
+  it("garde l'année d'un parcours existant", async () => {
+    await creer({
+      niveau_id: 4,
+      serie_id: null,
+      filiere_id: null,
+      semestre: null,
+      annee_scolaire: '2025-2026',
+      niveau: { ...REFERENTIEL.cycles[0].niveaux[0], cycle: { id: 1, code: 'moyen', libelle: '' } },
+      serie: null,
+      filiere: null,
+    });
+
+    expect(
+      element.querySelector<HTMLSelectElement>('#annee')!.selectedOptions[0].textContent,
+    ).toContain('2025-2026');
+  });
+
+  it("affiche l'historique et permet d'en retirer une ligne", async () => {
+    await creer(null, [
+      {
+        id: 3,
+        resume: '3e · 2025-2026',
+        annee_scolaire: '2025-2026',
+        du: '2025-10-01',
+        au: '2026-11-23',
+      },
+    ]);
+
+    expect(element.textContent).toContain('Mon historique');
+    expect(element.textContent).toContain('Du 01/10/2025 au 23/11/2026');
+
+    element.querySelector<HTMLButtonElement>('.retirer')!.click();
+    await stabiliser(fixture);
+
+    expect(service.retirerDeLHistorique).toHaveBeenCalledWith(3);
+    expect(element.textContent).not.toContain('Mon historique');
   });
 });

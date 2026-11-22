@@ -127,9 +127,57 @@
         }
       }
 
+      @if (cycle()) {
+        <div class="champ">
+          <label for="annee">
+            {{ cycle() === 'superieur' ? 'Année académique' : 'Année scolaire' }}
+          </label>
+          <select
+            id="annee"
+            formControlName="annee_scolaire"
+            [attr.aria-invalid]="!!messageErreur('annee_scolaire')"
+            aria-describedby="annee-erreur"
+          >
+            @for (a of ref.annees_scolaires; track a) {
+              <option [ngValue]="a">{{ a }}</option>
+            }
+          </select>
+          <p id="annee-erreur" class="erreur">{{ messageErreur('annee_scolaire') }}</p>
+        </div>
+      }
+
       <button class="bouton" type="submit" [disabled]="envoiEnCours()">
         Enregistrer mon parcours
       </button>
     </form>
+
+    @if (historique().length > 0) {
+      <section class="historique" aria-labelledby="titre-historique">
+        <h2 id="titre-historique">Mon historique</h2>
+        <p class="aide">
+          Vos parcours précédents, gardés quand vous changez de classe ou d'année.
+        </p>
+        <ul>
+          @for (passe of historique(); track passe.id) {
+            <li>
+              <span>
+                <strong>{{ passe.resume }}</strong>
+                <span class="aide">
+                  Du {{ dateCourte(passe.du) }} au {{ dateCourte(passe.au) }}
+                </span>
+              </span>
+              <button
+                type="button"
+                class="retirer"
+                [attr.aria-label]="'Retirer de mon historique : ' + passe.resume"
+                (click)="retirer(passe)"
+              >
+                Retirer
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   }
 </section>

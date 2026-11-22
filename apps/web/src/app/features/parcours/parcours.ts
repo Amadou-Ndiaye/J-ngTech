@@ -47,6 +47,9 @@ export interface Referentiel {
   series: Serie[];
   etablissements: Etablissement[];
   filieres: Filiere[];
+  /** Années proposées (précédente, courante, suivante), ex. « 2026-2027 ». */
+  annees_scolaires: string[];
+  annee_courante: string;
 }
 
 /** Valeurs envoyées à `PUT /api/moi/parcours`. */
@@ -55,10 +58,13 @@ export interface ChoixParcours {
   serie_id: number | null;
   filiere_id: number | null;
   semestre: number | null;
+  annee_scolaire: string;
 }
 
 /** Parcours enregistré (`GET /api/moi/parcours`). */
-export interface Parcours extends ChoixParcours {
+export interface Parcours extends Omit<ChoixParcours, 'annee_scolaire'> {
+  /** Null seulement pour un parcours enregistré avant l'ajout de l'année. */
+  annee_scolaire: string | null;
   niveau: Niveau & { cycle: { id: number; code: CodeCycle; libelle: string } };
   serie: Serie | null;
   filiere: (Filiere & { etablissement: Etablissement }) | null;
@@ -90,6 +96,16 @@ export interface MatiereCatalogue {
   derniere_consultation: string | null;
   /** Une leçon publiée ces 30 derniers jours. */
   nouveau: boolean;
+}
+
+/** Un parcours passé (`GET /api/moi/parcours/historique`). */
+export interface ParcoursPasse {
+  id: number;
+  resume: string;
+  annee_scolaire: string | null;
+  /** Dates AAAA-MM-JJ. */
+  du: string;
+  au: string;
 }
 
 /** Leçon proposée en haut de « Mes cours ». */
@@ -129,6 +145,9 @@ export function resumerParcours(parcours: Parcours): string {
   }
   if (parcours.semestre) {
     morceaux.push(`Semestre ${parcours.semestre}`);
+  }
+  if (parcours.annee_scolaire) {
+    morceaux.push(parcours.annee_scolaire);
   }
   return morceaux.join(' · ');
 }

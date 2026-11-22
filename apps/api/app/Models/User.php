@@ -70,6 +70,16 @@ class User extends Authenticatable
         return $this->hasMany(Abonnement::class);
     }
 
+    /**
+     * Parcours passés, du plus récent au plus ancien.
+     *
+     * @return HasMany<ParcoursHistorique, $this>
+     */
+    public function historique(): HasMany
+    {
+        return $this->hasMany(ParcoursHistorique::class)->latest('au')->latest('id');
+    }
+
     /** @return HasMany<Tentative, $this> */
     public function tentatives(): HasMany
     {

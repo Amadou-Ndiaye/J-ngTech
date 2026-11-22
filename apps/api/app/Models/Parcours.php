@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * Parcours actuel d'un apprenant : son niveau, et selon le cycle
  * sa série (lycée) ou sa filière et son semestre (supérieur).
  */
-#[Fillable(['niveau_id', 'serie_id', 'filiere_id', 'semestre'])]
+#[Fillable(['niveau_id', 'serie_id', 'filiere_id', 'semestre', 'annee_scolaire'])]
 class Parcours extends Model
 {
     protected $table = 'parcours';
@@ -38,6 +38,33 @@ class Parcours extends Model
     public function filiere(): BelongsTo
     {
         return $this->belongsTo(Filiere::class);
+    }
+
+    /** Champs qui décrivent le parcours : en changer un archive l'ancien parcours. */
+    public const CHAMPS_ACADEMIQUES = ['niveau_id', 'serie_id', 'filiere_id', 'semestre', 'annee_scolaire'];
+
+    /**
+     * Résumé lisible, ex. « Licence 1 · Informatique (UCAD) · Semestre 1 · 2026-2027 ».
+     */
+    public function resume(): string
+    {
+        $morceaux = [$this->niveau->libelle];
+
+        if ($this->serie) {
+            $morceaux[] = "Série {$this->serie->code}";
+        }
+        if ($this->filiere) {
+            $etablissement = $this->filiere->etablissement;
+            $morceaux[] = "{$this->filiere->libelle} (".($etablissement->sigle ?: $etablissement->nom).')';
+        }
+        if ($this->semestre) {
+            $morceaux[] = "Semestre {$this->semestre}";
+        }
+        if ($this->annee_scolaire) {
+            $morceaux[] = $this->annee_scolaire;
+        }
+
+        return implode(' · ', $morceaux);
     }
 
     /**

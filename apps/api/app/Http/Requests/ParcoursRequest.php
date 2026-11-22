@@ -4,7 +4,9 @@ namespace App\Http\Requests;
 
 use App\Models\Cycle;
 use App\Models\Niveau;
+use App\Support\AnneeScolaire;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
@@ -24,7 +26,15 @@ class ParcoursRequest extends FormRequest
             'serie_id' => ['nullable', 'integer', 'exists:series,id'],
             'filiere_id' => ['nullable', 'integer', 'exists:filieres,id'],
             'semestre' => ['nullable', 'integer'],
+            // Facultative : l'année en cours par défaut.
+            'annee_scolaire' => ['nullable', 'string', Rule::in(AnneeScolaire::choixPossibles())],
         ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return ['annee_scolaire.in' => 'Choisissez l’une des années proposées.'];
     }
 
     /** @return array<int, callable> */
@@ -74,6 +84,9 @@ class ParcoursRequest extends FormRequest
             'serie_id' => $this->filled('serie_id') ? $this->integer('serie_id') : null,
             'filiere_id' => $this->filled('filiere_id') ? $this->integer('filiere_id') : null,
             'semestre' => $this->filled('semestre') ? $this->integer('semestre') : null,
+            'annee_scolaire' => $this->filled('annee_scolaire')
+                ? $this->string('annee_scolaire')->toString()
+                : AnneeScolaire::courante(),
         ];
     }
 }

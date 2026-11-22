@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { CsrfService } from '../../core/api/csrf.service';
 import { AuthService } from '../../core/auth/auth.service';
-import { Catalogue, ChoixParcours, Parcours, Referentiel } from './parcours';
+import { Catalogue, ChoixParcours, Parcours, ParcoursPasse, Referentiel } from './parcours';
 
 interface Reponse<T> {
   data: T;
@@ -31,6 +31,17 @@ export class ParcoursService {
     await this.csrf.preparer();
     await firstValueFrom(this.http.put('/api/moi/parcours', choix));
     this.auth.marquerParcoursDefini();
+  }
+
+  async historique(): Promise<ParcoursPasse[]> {
+    return (
+      await firstValueFrom(this.http.get<Reponse<ParcoursPasse[]>>('/api/moi/parcours/historique'))
+    ).data;
+  }
+
+  async retirerDeLHistorique(id: number): Promise<void> {
+    await this.csrf.preparer();
+    await firstValueFrom(this.http.delete(`/api/moi/parcours/historique/${id}`));
   }
 
   async catalogue(): Promise<Catalogue> {

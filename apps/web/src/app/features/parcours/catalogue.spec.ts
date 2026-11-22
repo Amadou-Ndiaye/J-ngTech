@@ -17,6 +17,7 @@ const LICENCE: Parcours = {
   serie_id: null,
   filiere_id: 8,
   semestre: 1,
+  annee_scolaire: null,
   niveau: {
     id: 9,
     cycle_id: 3,

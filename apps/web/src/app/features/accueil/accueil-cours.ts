@@ -120,7 +120,7 @@ function pluriel(n: number, mot: string): string {
       flex-direction: column;
       overflow: hidden;
       background: #fff;
-      border: 1px solid #e3ebe6;
+      border: 1px solid var(--jt-bordure);
       border-radius: 1.25rem;
       box-shadow: var(--ombre-carte);
       transition:
@@ -152,8 +152,8 @@ function pluriel(n: number, mot: string): string {
       padding: 0.2rem 0.7rem;
       font-size: 0.8125rem;
       font-weight: 700;
-      color: #062e1e;
-      background: #fcd34d;
+      color: var(--jt-vert-nuit);
+      background: var(--jt-jaune);
       border-radius: 999px;
     }
 
@@ -186,8 +186,8 @@ function pluriel(n: number, mot: string): string {
 
     .infos li {
       padding: 0.2rem 0.6rem;
-      color: #0b5d3b;
-      background: #eef7f1;
+      color: var(--jt-vert);
+      background: var(--jt-vert-pale);
       border-radius: 999px;
     }
 

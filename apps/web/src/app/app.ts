@@ -5,12 +5,14 @@ import { filter } from 'rxjs';
 
 import { AuthService } from './core/auth/auth.service';
 import { CONTACT } from './core/contact';
+import { Logo } from './core/layout/logo';
 import { PiedDePage } from './core/layout/pied-de-page';
+import { LIENS_MENU } from './core/navigation';
 
 /** Coquille de l'application : menu commun, page affichée et pied de page. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, PiedDePage],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo, PiedDePage],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +21,7 @@ import { PiedDePage } from './core/layout/pied-de-page';
 export class App {
   protected readonly auth = inject(AuthService);
   protected readonly contact = CONTACT;
+  protected readonly liens = LIENS_MENU;
 
   /** Menu déroulant sur téléphone (sur grand écran, il est toujours affiché). */
   protected readonly menuOuvert = signal(false);
@@ -38,6 +41,13 @@ export class App {
 
   protected basculerMenu(): void {
     this.menuOuvert.update((ouvert) => !ouvert);
+  }
+
+  /** Un clic sur un lien du menu le referme (même si l'on reste sur la même page). */
+  protected fermerSiLien(evenement: Event): void {
+    if ((evenement.target as HTMLElement).closest('a')) {
+      this.menuOuvert.set(false);
+    }
   }
 
   /** Ferme la session puis revient à l'accueil. */

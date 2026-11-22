@@ -1,10 +1,20 @@
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
+<!-- Petite barre du haut : slogan et contact (grand écran seulement). -->
+<div class="barre-haut">
+  <div class="barre-haut__contenu">
+    <p>Apprendre, progresser et réussir. · Du collège à l'université</p>
+    <a [href]="contact.whatsappLien" target="_blank" rel="noopener">
+      Une question&nbsp;? WhatsApp {{ contact.whatsappAffiche }}
+      <span class="visuellement-cache">(nouvel onglet)</span>
+    </a>
+  </div>
+</div>
+
 <header class="entete">
   <div class="entete__barre">
     <a class="logo" routerLink="/" aria-label="JàngTech, accueil">
-      <span class="logo__marque" aria-hidden="true">J</span>
-      <span>Jàng<span class="logo__accent">Tech</span></span>
+      <app-logo />
     </a>
 
     <button
@@ -31,43 +41,39 @@
       class="menu"
       aria-label="Navigation principale"
       [class.menu--ouvert]="menuOuvert()"
+      (click)="fermerSiLien($event)"
     >
-      <div class="menu__liens">
-        <a
-          routerLink="/"
-          routerLinkActive="actif"
-          ariaCurrentWhenActive="page"
-          [routerLinkActiveOptions]="{ exact: true }"
-        >
-          Accueil
-        </a>
-        <a routerLink="/" fragment="niveaux">Niveaux</a>
-        <a routerLink="/" fragment="fonctionnement">Comment ça marche</a>
-        <a routerLink="/" fragment="offres">Gratuit et Premium</a>
-        @if (auth.estAdmin()) {
-          <a routerLink="/admin" routerLinkActive="actif" ariaCurrentWhenActive="page">
-            Tableau de bord
-          </a>
-        } @else if (auth.estConnecte()) {
-          <a routerLink="/catalogue" routerLinkActive="actif" ariaCurrentWhenActive="page">
-            Mes matières
-          </a>
+      <ul class="menu__liens">
+        @for (lien of liens; track lien.libelle) {
+          <li>
+            @if (lien.exact) {
+              <a
+                [routerLink]="lien.chemin"
+                routerLinkActive="actif"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: true }"
+              >
+                {{ lien.libelle }}
+              </a>
+            } @else {
+              <a [routerLink]="lien.chemin" [fragment]="lien.fragment">{{ lien.libelle }}</a>
+            }
+          </li>
         }
-      </div>
+      </ul>
 
       <div class="menu__actions">
-        <a class="lien-whatsapp" [href]="contact.whatsappLien" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3 5c.3 0 .6 0 .8.6l.8 1.9c0 .3 0 .5-.2.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.5.2.6.5.6.8 0 1.2-1 2.2-2.3 2.2C9.6 17.6 6.4 14.4 6.4 10.8 6.4 9.4 7.6 8 9 8z"
-            />
-          </svg>
-          WhatsApp
-          <span class="visuellement-cache">: {{ contact.whatsappAffiche }} (nouvel onglet)</span>
-        </a>
         @if (auth.estConnecte()) {
           <a
-            class="bouton bouton--secondaire"
+            class="lien-connexion"
+            [routerLink]="auth.pageDArrivee()"
+            routerLinkActive="actif"
+            ariaCurrentWhenActive="page"
+          >
+            {{ auth.estAdmin() ? 'Tableau de bord' : 'Mes matières' }}
+          </a>
+          <a
+            class="lien-connexion"
             routerLink="/mon-compte"
             routerLinkActive="actif"
             ariaCurrentWhenActive="page"
@@ -89,9 +95,9 @@
             routerLinkActive="actif"
             ariaCurrentWhenActive="page"
           >
-            Se connecter
+            Connexion
           </a>
-          <a class="bouton" routerLink="/inscription">S'inscrire</a>
+          <a class="bouton bouton--inscription" routerLink="/inscription">Inscription</a>
         }
       </div>
     </nav>

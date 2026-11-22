@@ -24,9 +24,27 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const nav = (fixture.nativeElement as HTMLElement).querySelector('nav')?.textContent ?? '';
-    expect(nav).toContain('Se connecter');
-    expect(nav).toContain("S'inscrire");
+    expect(nav).toContain('Connexion');
+    expect(nav).toContain('Inscription');
     expect(nav).not.toContain('Mon compte');
+  });
+
+  it('affiche les six liens du menu principal', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const liens = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('.menu__liens a'),
+    ].map((a) => a.textContent?.trim());
+
+    expect(liens).toEqual(['Accueil', 'Collège', 'Lycée', 'Université', 'Catalogue', 'À propos']);
+  });
+
+  it('affiche le slogan de JàngTech', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Apprendre, progresser et réussir.',
+    );
   });
 
   it('affiche le pied de page avec les documents légaux et WhatsApp', async () => {

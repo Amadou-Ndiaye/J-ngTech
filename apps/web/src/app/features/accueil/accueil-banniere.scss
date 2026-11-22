@@ -1,7 +1,7 @@
 /* Bannière du haut de la page d'accueil. */
 
-$vert: #0b5d3b;
-$vert-fonce: #073f28;
+$vert: var(--jt-vert);
+$vert-fonce: var(--jt-vert-fonce);
 
 :host {
   display: block;
@@ -18,15 +18,15 @@ $vert-fonce: #073f28;
 
   .bouton {
     color: $vert-fonce;
-    background: #fcd34d;
+    background: var(--jt-jaune);
 
     &:hover {
-      background: #fde68a;
+      background: var(--jt-jaune-clair);
     }
   }
 
   :focus-visible {
-    outline-color: #fcd34d;
+    outline-color: var(--jt-jaune);
   }
 
   .bouton--secondaire {
@@ -63,7 +63,7 @@ $vert-fonce: #073f28;
 .pastille__point {
   width: 0.5rem;
   height: 0.5rem;
-  background: #fcd34d;
+  background: var(--jt-jaune);
   border-radius: 50%;
 }
 
@@ -77,7 +77,7 @@ h1 {
 }
 
 .surligne {
-  color: #fcd34d;
+  color: var(--jt-jaune);
 }
 
 .accroche {
@@ -105,7 +105,7 @@ h1 {
   li::before {
     content: '✓ ';
     font-weight: 700;
-    color: #fcd34d;
+    color: var(--jt-jaune);
   }
 }
 

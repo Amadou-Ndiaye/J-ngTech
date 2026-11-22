@@ -73,7 +73,7 @@ import { TEMOIGNAGES } from './temoignages';
       margin: 0;
       padding: 1.5rem;
       background: #fff;
-      border: 1px solid #e3ebe6;
+      border: 1px solid var(--jt-bordure);
       border-radius: 1.25rem;
       box-shadow: 0 8px 24px -16px rgb(7 63 40 / 25%);
     }

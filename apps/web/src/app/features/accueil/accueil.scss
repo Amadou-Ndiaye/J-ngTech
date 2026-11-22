@@ -1,7 +1,7 @@
 /* Page d'accueil — mobile d'abord, puis mise en colonnes sur grand écran. */
 
-$vert: #0b5d3b;
-$vert-fonce: #073f28;
+$vert: var(--jt-vert);
+$vert-fonce: var(--jt-vert-fonce);
 
 /* ---------- Chiffres ---------- */
 
@@ -15,7 +15,7 @@ $vert-fonce: #073f28;
   grid-template-columns: 1fr 1fr;
   margin: 0;
   background: #fff;
-  border: 1px solid #e3ebe6;
+  border: 1px solid var(--jt-bordure);
   border-radius: 1.25rem;
   box-shadow: 0 12px 30px -12px rgb(7 63 40 / 18%);
 
@@ -93,7 +93,7 @@ h3 {
 .offre {
   padding: 1.5rem;
   background: #fff;
-  border: 1px solid #e3ebe6;
+  border: 1px solid var(--jt-bordure);
   border-radius: 1.25rem;
 
   p {
@@ -170,7 +170,7 @@ h3 {
     position: relative;
     padding: 1.25rem 1.25rem 1.25rem 4.5rem;
     counter-increment: etape;
-    border: 1px solid #e3ebe6;
+    border: 1px solid var(--jt-bordure);
     border-radius: 1.25rem;
   }
 
@@ -244,7 +244,7 @@ h3 {
   font-size: 0.8125rem;
   font-weight: 700;
   color: $vert-fonce;
-  background: #fde68a;
+  background: var(--jt-jaune-clair);
   border-radius: 999px;
 }
 
@@ -291,7 +291,7 @@ h3 {
 }
 
 .appel :focus-visible {
-  outline-color: #fcd34d;
+  outline-color: var(--jt-jaune);
 }
 
 /* ---------- Grand écran ---------- */

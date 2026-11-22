@@ -31,7 +31,7 @@ import { PAGES_ADMIN } from './configs';
     /* Barre vert foncé, posée sur la bande verte des pages. */
     .menu-admin {
       padding: 0.5rem 1rem;
-      background: #062e1e;
+      background: var(--jt-vert-nuit);
     }
 
     ul {
@@ -60,13 +60,13 @@ import { PAGES_ADMIN } from './configs';
     }
 
     a:focus-visible {
-      outline-color: #fcd34d;
+      outline-color: var(--jt-jaune);
     }
 
     a.actif {
       font-weight: 700;
-      color: #062e1e;
-      background: #fcd34d;
+      color: var(--jt-vert-nuit);
+      background: var(--jt-jaune);
     }
   `,
 })

@@ -3,17 +3,19 @@ import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../auth/auth.service';
 import { CONTACT } from '../contact';
+import { LIENS_MENU } from '../navigation';
+import { Logo } from './logo';
 
 /** Pied de page commun à toutes les pages : présentation, liens et contact. */
 @Component({
   selector: 'app-pied-de-page',
-  imports: [RouterLink],
+  imports: [RouterLink, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="pied">
       <div class="conteneur pied__grille">
         <div class="pied__marque">
-          <p class="pied__logo">Jàng<span>Tech</span></p>
+          <app-logo class="pied__logo" [slogan]="true" [clair]="true" />
           <p>La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal.</p>
           <a class="pied__whatsapp" [href]="contact.whatsappLien" target="_blank" rel="noopener">
             WhatsApp : {{ contact.whatsappAffiche }}
@@ -23,8 +25,11 @@ import { CONTACT } from '../contact';
 
         <nav aria-label="Apprendre">
           <h2>Apprendre</h2>
-          <a routerLink="/" fragment="niveaux">Niveaux</a>
-          <a routerLink="/" fragment="fonctionnement">Comment ça marche</a>
+          @for (lien of liens; track lien.libelle) {
+            @if (!lien.exact) {
+              <a [routerLink]="lien.chemin" [fragment]="lien.fragment">{{ lien.libelle }}</a>
+            }
+          }
           <a routerLink="/" fragment="offres">Gratuit et Premium</a>
         </nav>
 
@@ -58,7 +63,7 @@ import { CONTACT } from '../contact';
       margin-top: 3rem;
       padding-top: 3rem;
       color: #cfe3d8;
-      background: #062e1e;
+      background: var(--jt-vert-nuit);
     }
 
     .pied__grille {
@@ -67,14 +72,7 @@ import { CONTACT } from '../contact';
     }
 
     .pied__logo {
-      margin: 0 0 0.5rem;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .pied__logo span {
-      color: #86efac;
+      margin-bottom: 1rem;
     }
 
     .pied__marque p {
@@ -108,19 +106,19 @@ import { CONTACT } from '../contact';
     }
 
     a:focus-visible {
-      outline-color: #fcd34d;
+      outline-color: var(--jt-jaune);
     }
 
     .pied__whatsapp {
       padding: 0.25rem 1rem;
       font-weight: 700;
-      color: #062e1e;
+      color: var(--jt-vert-nuit);
       background: #86efac;
       border-radius: 999px;
     }
 
     .pied__whatsapp:hover {
-      color: #062e1e;
+      color: var(--jt-vert-nuit);
       background: #bbf7d0;
     }
 
@@ -145,4 +143,5 @@ import { CONTACT } from '../contact';
 export class PiedDePage {
   protected readonly auth = inject(AuthService);
   protected readonly contact = CONTACT;
+  protected readonly liens = LIENS_MENU;
 }

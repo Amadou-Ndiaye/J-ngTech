@@ -1,17 +1,52 @@
 /* Styles globaux de JàngTech — conçus d'abord pour le téléphone (mobile-first). */
 
+/*
+ * Identité visuelle de JàngTech — « Apprendre, progresser et réussir. »
+ * Toutes les couleurs du site viennent de ces variables : pour changer la palette,
+ * modifier uniquement ce bloc.
+ */
 :root {
-  --couleur-principale: #0b5d3b;
-  --couleur-principale-fonce: #084a2f;
-  --couleur-texte: #1a1a1a;
-  --couleur-texte-doux: #4a4a4a;
-  --couleur-bordure: #8a9a91;
-  --couleur-fond: #f3f7f5;
-  --ombre-carte: 0 10px 30px -18px rgb(7 63 40 / 30%);
-  --couleur-erreur: #b3261e;
-  --couleur-fond-erreur: #fdecea;
-  --couleur-danger: #b3261e;
-  --rayon: 0.75rem;
+  /* Vert JàngTech : couleur principale (savoir, réussite). */
+  --jt-vert-nuit: #062e1e;
+  --jt-vert-fonce: #073f28;
+  --jt-vert: #0b5d3b;
+  --jt-vert-vif: #138a57;
+  --jt-vert-pale: #eef7f1;
+  --jt-vert-brume: #f3f7f5;
+
+  /* Jaune soleil : couleur d'accent (boutons d'action, mises en avant). */
+  --jt-jaune: #fcd34d;
+  --jt-jaune-clair: #fde68a;
+
+  /* Neutres. */
+  --jt-texte: #1a1a1a;
+  --jt-texte-doux: #4a5550;
+  --jt-bordure: #e3ebe6;
+  --jt-bordure-forte: #8a9a91;
+  --jt-blanc: #fff;
+
+  /* États. */
+  --jt-erreur: #b3261e;
+  --jt-erreur-fond: #fdecea;
+  --jt-succes: #2e7d32;
+
+  /* Formes et ombres. */
+  --jt-rayon: 0.75rem;
+  --jt-rayon-carte: 1.25rem;
+  --jt-ombre-carte: 0 10px 30px -18px rgb(7 63 40 / 30%);
+
+  /* Anciens noms, gardés pour le code existant. */
+  --couleur-principale: var(--jt-vert);
+  --couleur-principale-fonce: var(--jt-vert-fonce);
+  --couleur-texte: var(--jt-texte);
+  --couleur-texte-doux: var(--jt-texte-doux);
+  --couleur-bordure: var(--jt-bordure-forte);
+  --couleur-fond: var(--jt-vert-brume);
+  --couleur-erreur: var(--jt-erreur);
+  --couleur-fond-erreur: var(--jt-erreur-fond);
+  --couleur-danger: var(--jt-erreur);
+  --ombre-carte: var(--jt-ombre-carte);
+  --rayon: var(--jt-rayon);
 }
 
 *,
@@ -69,7 +104,7 @@ main::before {
   height: 10rem;
   background:
     radial-gradient(circle at 85% 0%, rgb(34 197 94 / 25%) 0, transparent 45%),
-    linear-gradient(160deg, #0b5d3b, #073f28);
+    linear-gradient(160deg, var(--jt-vert), var(--jt-vert-fonce));
 }
 
 /* Contenu de chaque page : une carte blanche qui chevauche la bande verte. */
@@ -276,7 +311,7 @@ main::before {
   margin-block: 1rem;
   padding: 1.25rem;
   background: #fff;
-  border: 1px solid #e3ebe6;
+  border: 1px solid var(--jt-bordure);
   border-radius: 1rem;
   box-shadow: var(--ombre-carte);
 }
@@ -333,7 +368,7 @@ main::before {
   min-height: 3rem;
   padding: 0.6rem 1rem;
   background: #f7faf8;
-  border: 1px solid #e3ebe6;
+  border: 1px solid var(--jt-bordure);
   border-radius: var(--rayon);
 }
 
@@ -375,13 +410,13 @@ main::before {
   padding: 1rem 1.25rem;
   border-left: 4px solid var(--couleur-principale);
   border-radius: var(--rayon);
-  background: #eef7f1;
+  background: var(--jt-vert-pale);
 }
 
 .question {
   margin-block: 1.25rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #e3ebe6;
+  border: 1px solid var(--jt-bordure);
   border-radius: 1rem;
 }
 

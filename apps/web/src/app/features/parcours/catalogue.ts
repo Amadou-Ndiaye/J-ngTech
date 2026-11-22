@@ -23,7 +23,7 @@ import { ParcoursService } from './parcours.service';
     .matiere {
       padding: 1.25rem;
       background: #fff;
-      border: 1px solid #e3ebe6;
+      border: 1px solid var(--jt-bordure);
       border-top: 4px solid var(--couleur-principale);
       border-radius: 1rem;
       box-shadow: var(--ombre-carte);

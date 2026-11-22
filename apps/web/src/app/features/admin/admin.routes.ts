@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { AdminLayout } from './admin-layout';
 import { PAGES_ADMIN } from './configs';
 import { PageRessource } from './ressource/page-ressource';
+import { Statistiques } from './statistiques';
 
 /** Routes de /admin : une page générique par élément de la structure pédagogique. */
 export const ADMIN_ROUTES: Routes = [
@@ -18,6 +19,11 @@ export const ADMIN_ROUTES: Routes = [
         // Transmis à l'entrée « config » du composant (withComponentInputBinding).
         data: { config: page.config },
       })),
+      {
+        path: 'statistiques',
+        title: 'Statistiques – Administration JàngTech',
+        component: Statistiques,
+      },
     ],
   },
 ];

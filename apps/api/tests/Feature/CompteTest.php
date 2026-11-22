@@ -31,6 +31,7 @@ class CompteTest extends TestCase
                 'role' => 'apprenant',
                 'est_mineur' => true,
                 'a_un_parcours' => false,
+                'premium_jusqu_au' => null,
             ]]);
     }
 

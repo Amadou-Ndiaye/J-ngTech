@@ -1,0 +1,125 @@
+/** Données des étapes 4 à 6 telles que renvoyées par l'API. */
+
+export type Statut = 'demonstration' | 'relecture' | 'valide';
+export type Maitrise = 'a_revoir' | 'en_cours' | 'maitrise' | null;
+
+export interface LeconResume {
+  id: number;
+  titre: string;
+  statut: Statut;
+  premium: boolean;
+  ouverte: boolean;
+  etat: 'commencee' | 'terminee' | null;
+}
+
+export interface ExerciceResume {
+  id: number;
+  titre: string;
+  statut: Statut;
+  premium: boolean;
+  ouvert: boolean;
+  score: number | null;
+}
+
+export interface ChapitreMatiere {
+  id: number;
+  titre: string;
+  resume: string | null;
+  score: number | null;
+  maitrise: Maitrise;
+  lecons: LeconResume[];
+  exercices: ExerciceResume[];
+}
+
+export interface PageMatiere {
+  id: number;
+  matiere: string;
+  niveau: string;
+  semestre: number | null;
+  credits: number | null;
+  premium_actif: boolean;
+  score: number | null;
+  maitrise: Maitrise;
+  chapitres: ChapitreMatiere[];
+}
+
+export interface PageLecon {
+  id: number;
+  titre: string;
+  contenu: string;
+  statut: Statut;
+  source: string | null;
+  premium: boolean;
+  terminee: boolean;
+  chapitre: { id: number; titre: string };
+  matiere: { programme_id: number; libelle: string; niveau: string };
+  precedente_id: number | null;
+  suivante_id: number | null;
+}
+
+export interface QuestionExercice {
+  id: number;
+  enonce: string;
+  choix: string[];
+}
+
+export interface PageExercice {
+  id: number;
+  titre: string;
+  statut: Statut;
+  source: string | null;
+  chapitre: { id: number; titre: string };
+  matiere: { programme_id: number; libelle: string };
+  dernier_score: number | null;
+  questions: QuestionExercice[];
+}
+
+export interface Correction {
+  question_id: number;
+  reponse: number | null;
+  bonne_reponse: number;
+  correcte: boolean;
+  explication: string | null;
+}
+
+export interface ResultatExercice {
+  score: number;
+  bonnes: number;
+  total: number;
+  maitrise: Maitrise;
+  corriges_detailles: boolean;
+  corrections: Correction[];
+}
+
+export interface Recommandation {
+  type: 'revoir_chapitre' | 'refaire_exercice' | 'chapitre_suivant' | 'reprendre_lecon';
+  titre: string;
+  raison: string;
+  lien: { page: 'lecon' | 'exercice' | 'matiere'; id: number };
+}
+
+const LIBELLES_MAITRISE: Record<Exclude<Maitrise, null>, string> = {
+  a_revoir: 'À revoir',
+  en_cours: 'En cours',
+  maitrise: 'Maîtrisé',
+};
+
+export function libelleMaitrise(maitrise: Maitrise): string {
+  return maitrise ? LIBELLES_MAITRISE[maitrise] : 'Pas commencé';
+}
+
+const LIBELLES_STATUT: Record<Statut, string> = {
+  demonstration: 'Démonstration',
+  relecture: 'En relecture',
+  valide: 'Validé',
+};
+
+export function libelleStatut(statut: Statut): string {
+  return LIBELLES_STATUT[statut];
+}
+
+/** Adresse de la page visée par une recommandation. */
+export function lienRecommandation(reco: Recommandation): string {
+  const pages = { lecon: 'lecons', exercice: 'exercices', matiere: 'matieres' } as const;
+  return `/${pages[reco.lien.page]}/${reco.lien.id}`;
+}

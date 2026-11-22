@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { RouterLink } from '@angular/router';
 
 import { lireErreursApi } from '../../core/api/erreurs-api';
+import { libelleMaitrise, lienRecommandation } from '../apprentissage/apprentissage';
 import { Catalogue as DonneesCatalogue, MatiereCatalogue, resumerParcours } from './parcours';
 import { ParcoursService } from './parcours.service';
 
@@ -25,9 +26,19 @@ import { ParcoursService } from './parcours.service';
       border-radius: var(--rayon);
     }
 
-    .matiere h2 {
+    .matiere h3 {
       margin: 0;
       font-size: 1.125rem;
+    }
+
+    .recommandations {
+      display: grid;
+      gap: 0.5rem;
+      padding-left: 1.25rem;
+    }
+
+    .recommandations .precision {
+      display: block;
     }
 
     .precision {
@@ -43,6 +54,8 @@ export class Catalogue implements OnInit {
   protected readonly chargement = signal(true);
   protected readonly erreur = signal<string | null>(null);
   protected readonly resumerParcours = resumerParcours;
+  protected readonly libelleMaitrise = libelleMaitrise;
+  protected readonly lienRecommandation = lienRecommandation;
 
   async ngOnInit(): Promise<void> {
     try {

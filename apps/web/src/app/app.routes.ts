@@ -41,6 +41,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/parcours/catalogue').then((m) => m.Catalogue),
   },
   {
+    path: 'matieres/:id',
+    title: 'Matière – JàngTech',
+    canActivate: [parcoursGuard],
+    loadComponent: () => import('./features/apprentissage/matiere').then((m) => m.Matiere),
+  },
+  {
+    path: 'lecons/:id',
+    title: 'Leçon – JàngTech',
+    canActivate: [parcoursGuard],
+    loadComponent: () => import('./features/apprentissage/lecon').then((m) => m.Lecon),
+  },
+  {
+    path: 'exercices/:id',
+    title: 'Exercice – JàngTech',
+    canActivate: [parcoursGuard],
+    loadComponent: () => import('./features/apprentissage/exercice').then((m) => m.Exercice),
+  },
+  {
+    path: 'premium',
+    title: 'Premium – JàngTech',
+    canActivate: [connecteGuard],
+    loadComponent: () => import('./features/apprentissage/premium').then((m) => m.Premium),
+  },
+  {
     path: 'conditions-utilisation',
     title: "Conditions d'utilisation – JàngTech",
     loadComponent: () =>

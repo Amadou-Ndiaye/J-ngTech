@@ -29,7 +29,14 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles.scss",
+              {
+                "input": "node_modules/katex/dist/katex.min.css",
+                "bundleName": "katex",
+                "inject": false
+              }
+            ]
           },
           "configurations": {
             "production": {

@@ -13,6 +13,7 @@ const AWA: Utilisateur = {
   role: 'apprenant',
   est_mineur: false,
   a_un_parcours: false,
+  premium_jusqu_au: null,
 };
 
 /** Laisse les promesses en attente avancer jusqu'à la requête HTTP suivante. */

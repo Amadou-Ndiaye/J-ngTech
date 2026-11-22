@@ -1,0 +1,103 @@
+<article class="page">
+  @if (erreur(); as e) {
+    <p><a routerLink="/catalogue">← Mes matières</a></p>
+    @if (e.premium) {
+      <h1>Exercice réservé au Premium</h1>
+      <p>{{ e.message }}</p>
+      <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+    } @else {
+      <p class="alerte" role="alert">{{ e.message }}</p>
+    }
+  } @else if (exercice(); as ex) {
+    <p>
+      <a [routerLink]="['/matieres', ex.matiere.programme_id]">← {{ ex.matiere.libelle }}</a>
+    </p>
+    <p class="aide">{{ ex.chapitre.titre }}</p>
+    <h1>{{ ex.titre }}</h1>
+    <app-statut-contenu [statut]="ex.statut" [source]="ex.source" />
+
+    @if (resultat(); as r) {
+      <section class="carte resultat" aria-labelledby="titre-resultat">
+        <h2 id="titre-resultat" tabindex="-1">Votre note : {{ r.score }} %</h2>
+        <p>
+          {{ r.bonnes }} bonne(s) réponse(s) sur {{ r.total }} ·
+          <span class="badge" [class]="'badge--' + (r.maitrise ?? 'aucune')">
+            {{ libelleMaitrise(r.maitrise) }}
+          </span>
+        </p>
+        @if (!r.corriges_detailles) {
+          <p class="aide">
+            Les corrigés détaillés (explications) sont réservés au
+            <a routerLink="/premium">Premium</a>.
+          </p>
+        }
+      </section>
+    } @else if (ex.dernier_score !== null) {
+      <p class="aide">Votre dernier score : {{ ex.dernier_score }} %.</p>
+    }
+
+    <form (submit)="$event.preventDefault(); envoyer()">
+      @for (question of ex.questions; track question.id; let numero = $index) {
+        <fieldset class="champ question">
+          <legend>
+            Question {{ numero + 1 }}
+            <app-contenu-riche [texte]="question.enonce" />
+          </legend>
+
+          @for (choix of question.choix; track $index; let n = $index) {
+            @let corr = correction(question);
+            <label
+              class="choix"
+              [class.choix--bon]="corr && corr.bonne_reponse === n + 1"
+              [class.choix--faux]="corr && corr.reponse === n + 1 && !corr.correcte"
+            >
+              <input
+                type="radio"
+                [name]="'question-' + question.id"
+                [checked]="reponses()[question.id] === n + 1"
+                [disabled]="!!resultat()"
+                (change)="choisir(question, n + 1)"
+              />
+              <app-contenu-riche [texte]="choix" />
+            </label>
+          }
+
+          @if (correction(question); as c) {
+            <p [class]="c.correcte ? 'succes' : 'alerte'">
+              @if (c.correcte) {
+                ✓ Bonne réponse
+              } @else {
+                ✗ La bonne réponse était le choix {{ c.bonne_reponse }}.
+              }
+            </p>
+            @if (c.explication) {
+              <div class="encadre"><app-contenu-riche [texte]="c.explication" /></div>
+            }
+          }
+        </fieldset>
+      }
+
+      @if (erreurEnvoi(); as message) {
+        <p class="alerte" role="alert">{{ message }}</p>
+      }
+
+      @if (resultat()) {
+        <div class="actions-lecon">
+          <button class="bouton" type="button" (click)="recommencer()">Recommencer</button>
+          <a class="bouton bouton--secondaire" [routerLink]="['/matieres', ex.matiere.programme_id]">
+            Retour à la matière
+          </a>
+        </div>
+      } @else {
+        <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+          Valider mes réponses
+        </button>
+        @if (!toutRepondu()) {
+          <p class="aide">Une question sans réponse compte comme fausse.</p>
+        }
+      }
+    </form>
+  } @else {
+    <p role="status">Chargement…</p>
+  }
+</article>

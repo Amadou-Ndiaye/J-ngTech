@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { ErreursFormulaire, lireErreursApi } from '../../core/api/erreurs-api';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-mon-compte',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mon-compte.html',
 })

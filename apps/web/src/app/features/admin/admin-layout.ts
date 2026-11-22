@@ -18,6 +18,11 @@ import { PAGES_ADMIN } from './configs';
             </a>
           </li>
         }
+        <li>
+          <a routerLink="statistiques" routerLinkActive="actif" ariaCurrentWhenActive="page">
+            Statistiques
+          </a>
+        </li>
       </ul>
     </nav>
     <router-outlet />

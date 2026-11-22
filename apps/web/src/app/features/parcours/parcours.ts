@@ -1,5 +1,7 @@
 /** Données de l'étape 3 telles que renvoyées par l'API. */
 
+import { Maitrise, Recommandation } from '../apprentissage/apprentissage';
+
 export type CodeCycle = 'moyen' | 'secondaire' | 'superieur';
 
 export interface Niveau {
@@ -72,11 +74,15 @@ export interface MatiereCatalogue {
   serie: string | null;
   /** Supérieur : vrai si propre à sa filière, faux si contenu général. */
   specifique_filiere: boolean;
+  nombre_chapitres: number;
+  score: number | null;
+  maitrise: Maitrise;
 }
 
 export interface Catalogue {
   parcours: Parcours;
   matieres: MatiereCatalogue[];
+  recommandations: Recommandation[];
 }
 
 /** Nom court d'un établissement : son sigle s'il en a un. */

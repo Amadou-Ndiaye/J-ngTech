@@ -28,6 +28,8 @@ class UtilisateurResource extends JsonResource
             'est_mineur' => $this->est_mineur,
             // Le front s'en sert pour envoyer l'apprenant définir son parcours.
             'a_un_parcours' => $this->parcours()->exists(),
+            // Dernier jour de Premium (AAAA-MM-JJ), ou null.
+            'premium_jusqu_au' => $this->premiumJusquAu(),
         ];
     }
 }

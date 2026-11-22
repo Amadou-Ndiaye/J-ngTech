@@ -9,7 +9,16 @@
       <dd>{{ moi.telephone }}</dd>
       <dt>Statut</dt>
       <dd>{{ moi.est_mineur ? 'Mineur' : 'Majeur' }}</dd>
+      <dt>Abonnement</dt>
+      <dd>
+        @if (moi.premium_jusqu_au) {
+          Premium jusqu'au {{ moi.premium_jusqu_au.split('-').reverse().join('/') }}
+        } @else {
+          Gratuit · <a routerLink="/premium">Découvrir le Premium</a>
+        }
+      </dd>
     </dl>
+    <p><a routerLink="/mon-parcours">Modifier mon parcours</a></p>
   }
 
   <button class="bouton bouton--secondaire" type="button" (click)="seDeconnecter()">

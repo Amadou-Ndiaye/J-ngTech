@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Chapitre;
+use App\Models\Exercice;
+use App\Models\Lecon;
+use App\Models\Programme;
+use App\Services\AccesContenu;
+use App\Services\Progression;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Page d'une matière pour l'apprenant : plan complet des chapitres (visible par tous,
+ * gratuit compris), leçons et exercices avec leur accès et la progression.
+ */
+class MatiereController extends Controller
+{
+    public function show(Request $request, Programme $programme): JsonResponse
+    {
+        $utilisateur = $request->user();
+        $acces = new AccesContenu($utilisateur);
+
+        if (! $acces->programmeDuParcours($programme)) {
+            return response()->json(['message' => 'Cette matière ne fait pas partie de votre parcours.'], 403);
+        }
+
+        $progression = new Progression($utilisateur);
+        $lectures = $utilisateur->lectures()->pluck('terminee_at', 'lecon_id');
+        $programme->load(['matiere', 'niveau', 'chapitres']);
+        $score = $progression->scoreMatiere($programme);
+
+        return response()->json(['data' => [
+            'id' => $programme->id,
+            'matiere' => $programme->matiere->libelle,
+            'niveau' => $programme->niveau->libelle,
+            'semestre' => $programme->semestre,
+            'credits' => $programme->credits,
+            'premium_actif' => $acces->toutOuvert(),
+            'score' => $score,
+            'maitrise' => $progression->maitrise($score),
+            'chapitres' => $programme->chapitres->map(function (Chapitre $chapitre) use ($acces, $progression, $lectures) {
+                $score = $progression->scoreChapitre($chapitre);
+
+                return [
+                    'id' => $chapitre->id,
+                    'titre' => $chapitre->titre,
+                    'resume' => $chapitre->resume,
+                    'score' => $score,
+                    'maitrise' => $progression->maitrise($score),
+                    'lecons' => $acces->lecons($chapitre)->map(fn (Lecon $lecon) => [
+                        'id' => $lecon->id,
+                        'titre' => $lecon->titre,
+                        'statut' => $lecon->statut,
+                        'premium' => $lecon->premium,
+                        'ouverte' => $lecon->getAttribute('ouverte'),
+                        'etat' => match (true) {
+                            ! $lectures->has($lecon->id) => null,
+                            $lectures->get($lecon->id) === null => 'commencee',
+                            default => 'terminee',
+                        },
+                    ]),
+                    'exercices' => $acces->exercices($chapitre)->map(fn (Exercice $exercice) => [
+                        'id' => $exercice->id,
+                        'titre' => $exercice->titre,
+                        'statut' => $exercice->statut,
+                        'premium' => $exercice->premium,
+                        'ouvert' => $exercice->getAttribute('ouvert'),
+                        'score' => $progression->scoreExercice($exercice),
+                    ]),
+                ];
+            }),
+        ]]);
+    }
+}

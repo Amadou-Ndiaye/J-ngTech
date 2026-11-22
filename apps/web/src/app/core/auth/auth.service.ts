@@ -28,6 +28,7 @@ export class AuthService {
   readonly utilisateur = this.utilisateurCourant.asReadonly();
   readonly estConnecte = computed(() => this.utilisateurCourant() !== null);
   readonly estAdmin = computed(() => this.utilisateurCourant()?.role === 'admin');
+  readonly premiumJusquAu = computed(() => this.utilisateurCourant()?.premium_jusqu_au ?? null);
   readonly aUnParcours = computed(() => this.utilisateurCourant()?.a_un_parcours === true);
 
   /** Au démarrage de l'application : l'apprenant a-t-il déjà une session ouverte ? */

@@ -19,6 +19,14 @@ import { ChampAdmin, ConfigRessource, ElementAdmin, OptionChoix } from './ressou
 
 const AUCUNE_ERREUR: ErreursFormulaire = { champs: {}, general: null };
 
+function valeurParDefaut(champ: ChampAdmin): unknown {
+  return champ.type === 'case' ? false : null;
+}
+
+function valeursParDefaut(champs: ChampAdmin[]): Record<string, unknown> {
+  return Object.fromEntries(champs.map((champ) => [champ.cle, valeurParDefaut(champ)]));
+}
+
 /**
  * Page d'administration générique : un tableau des éléments existants
  * et un formulaire pour en ajouter ou en modifier un.
@@ -63,7 +71,10 @@ export class PageRessource implements OnInit {
     for (const champ of this.config().champs) {
       this.formulaire.addControl(
         champ.cle,
-        new FormControl<unknown>(null, champ.obligatoire ? Validators.required : null),
+        new FormControl<unknown>(
+          valeurParDefaut(champ),
+          champ.obligatoire && champ.type !== 'case' ? Validators.required : null,
+        ),
       );
     }
 
@@ -77,7 +88,7 @@ export class PageRessource implements OnInit {
   protected modifier(element: ElementAdmin): void {
     this.reinitialiserMessages();
     this.enEdition.set(element);
-    this.formulaire.reset();
+    this.formulaire.reset(valeursParDefaut(this.config().champs));
     for (const champ of this.config().champs) {
       this.formulaire.controls[champ.cle].setValue(element[champ.cle] ?? null);
     }
@@ -86,7 +97,7 @@ export class PageRessource implements OnInit {
 
   protected annuler(): void {
     this.enEdition.set(null);
-    this.formulaire.reset();
+    this.formulaire.reset(valeursParDefaut(this.config().champs));
     this.erreurs.set(AUCUNE_ERREUR);
   }
 

@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -60,6 +61,38 @@ class User extends Authenticatable
     public function parcours(): HasOne
     {
         return $this->hasOne(Parcours::class);
+    }
+
+    /** @return HasMany<Abonnement, $this> */
+    public function abonnements(): HasMany
+    {
+        return $this->hasMany(Abonnement::class);
+    }
+
+    /** @return HasMany<Tentative, $this> */
+    public function tentatives(): HasMany
+    {
+        return $this->hasMany(Tentative::class);
+    }
+
+    /** @return HasMany<Lecture, $this> */
+    public function lectures(): HasMany
+    {
+        return $this->hasMany(Lecture::class);
+    }
+
+    /** Premium actif aujourd'hui (il expire automatiquement à la date de fin). */
+    public function estPremium(): bool
+    {
+        return $this->abonnements()->actif()->exists();
+    }
+
+    /** Dernier jour de Premium (AAAA-MM-JJ), ou null sans abonnement actif. */
+    public function premiumJusquAu(): ?string
+    {
+        $fin = $this->abonnements()->actif()->max('fin');
+
+        return $fin ? substr((string) $fin, 0, 10) : null;
     }
 
     public function estAdmin(): bool

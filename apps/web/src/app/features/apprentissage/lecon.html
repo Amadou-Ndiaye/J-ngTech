@@ -1,0 +1,51 @@
+<article class="page">
+  @if (erreur(); as e) {
+    <p><a routerLink="/catalogue">← Mes matières</a></p>
+    @if (e.premium) {
+      <h1>Leçon réservée au Premium</h1>
+      <p>{{ e.message }}</p>
+      <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+    } @else {
+      <p class="alerte" role="alert">{{ e.message }}</p>
+    }
+  } @else if (lecon(); as l) {
+    <p>
+      <a [routerLink]="['/matieres', l.matiere.programme_id]">
+        ← {{ l.matiere.libelle }} ({{ l.matiere.niveau }})
+      </a>
+    </p>
+    <p class="aide">{{ l.chapitre.titre }}</p>
+    <h1>{{ l.titre }}</h1>
+
+    <app-statut-contenu [statut]="l.statut" [source]="l.source" />
+
+    <app-contenu-riche [texte]="l.contenu" />
+
+    @if (erreurAction(); as message) {
+      <p class="alerte" role="alert">{{ message }}</p>
+    }
+
+    <div class="actions-lecon">
+      @if (l.terminee) {
+        <p class="succes" role="status">✓ Leçon terminée</p>
+      } @else {
+        <button class="bouton" type="button" (click)="terminer()" [disabled]="envoiEnCours()">
+          J'ai terminé cette leçon
+        </button>
+      }
+    </div>
+
+    <nav class="navigation-lecons" aria-label="Leçons du chapitre">
+      @if (l.precedente_id) {
+        <a [routerLink]="['/lecons', l.precedente_id]">← Leçon précédente</a>
+      }
+      @if (l.suivante_id) {
+        <a [routerLink]="['/lecons', l.suivante_id]">Leçon suivante →</a>
+      } @else {
+        <a [routerLink]="['/matieres', l.matiere.programme_id]">Exercices du chapitre →</a>
+      }
+    </nav>
+  } @else {
+    <p role="status">Chargement…</p>
+  }
+</article>

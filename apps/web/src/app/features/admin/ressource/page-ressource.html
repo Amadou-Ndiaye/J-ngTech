@@ -9,7 +9,7 @@
     <p class="alerte" role="alert">{{ message }}</p>
   }
 
-  <section class="bloc" aria-labelledby="titre-formulaire">
+  <section class="bloc" aria-labelledby="titre-formulaire" [hidden]="config().sansAjout && !enEdition()">
     <h2 id="titre-formulaire" tabindex="-1" #titreFormulaire>
       @if (enEdition(); as element) {
         Modifier « {{ config().nomElement(element) }} »
@@ -45,6 +45,32 @@
                   <option [ngValue]="option.valeur">{{ option.libelle }}</option>
                 }
               </select>
+            }
+            @case ('texte-long') {
+              <textarea
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [rows]="champ.lignes ?? 6"
+                [attr.aria-invalid]="!!messageErreur(champ)"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              ></textarea>
+            }
+            @case ('case') {
+              <input
+                type="checkbox"
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              />
+            }
+            @case ('date') {
+              <input
+                type="date"
+                [id]="'champ-' + champ.cle"
+                [formControlName]="champ.cle"
+                [attr.aria-invalid]="!!messageErreur(champ)"
+                [attr.aria-describedby]="'aide-' + champ.cle + ' erreur-' + champ.cle"
+              />
             }
             @case ('nombre') {
               <input
@@ -121,6 +147,7 @@
                   >
                     Modifier
                   </button>
+                  @if (!config().sansSuppression) {
                   <button
                     class="bouton-lien bouton-lien--danger"
                     type="button"
@@ -129,6 +156,7 @@
                   >
                     Supprimer
                   </button>
+                  }
                 </td>
               </tr>
             }

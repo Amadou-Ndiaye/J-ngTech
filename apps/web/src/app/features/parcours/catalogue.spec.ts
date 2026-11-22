@@ -61,6 +61,9 @@ describe('Catalogue', () => {
           credits: 6,
           serie: null,
           specifique_filiere: false,
+          nombre_chapitres: 2,
+          score: null,
+          maitrise: null,
         },
         {
           id: 2,
@@ -69,8 +72,12 @@ describe('Catalogue', () => {
           credits: null,
           serie: null,
           specifique_filiere: true,
+          nombre_chapitres: 0,
+          score: null,
+          maitrise: null,
         },
       ],
+      recommandations: [],
     });
 
     const matieres = [...element.querySelectorAll('.matiere')].map((m) => m.textContent);
@@ -81,7 +88,7 @@ describe('Catalogue', () => {
   });
 
   it('prévient quand aucune matière n’est encore disponible', async () => {
-    const element = await afficher({ parcours: LICENCE, matieres: [] });
+    const element = await afficher({ parcours: LICENCE, matieres: [], recommandations: [] });
 
     expect(element.textContent).toContain("Aucune matière n'est encore disponible");
   });

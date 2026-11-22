@@ -30,7 +30,9 @@ export type ConditionAffichage = (
 export interface ChampAdmin {
   cle: string;
   libelle: string;
-  type: 'texte' | 'nombre' | 'choix';
+  type: 'texte' | 'texte-long' | 'nombre' | 'choix' | 'case' | 'date';
+  /** Hauteur d'un champ « texte-long », en lignes. */
+  lignes?: number;
   obligatoire?: boolean;
   aide?: string;
   min?: number;
@@ -56,6 +58,10 @@ export interface ConfigRessource {
   description?: string;
   colonnes: ColonneAdmin[];
   champs: ChampAdmin[];
+  /** Pas de bouton « Ajouter » (ex. les réglages, les utilisateurs). */
+  sansAjout?: boolean;
+  /** Pas de bouton « Supprimer ». */
+  sansSuppression?: boolean;
   /** Texte qui désigne un élément (confirmation de suppression, boutons). */
   nomElement: (element: ElementAdmin) => string;
 }

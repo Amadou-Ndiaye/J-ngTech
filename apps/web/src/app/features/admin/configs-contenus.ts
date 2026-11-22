@@ -1,0 +1,291 @@
+import { ChampAdmin, ConfigRessource, OptionChoix, texte } from './ressource/ressource';
+
+/*
+ * Pages d'administration des étapes 4 à 7 : contenus, exercices, utilisateurs,
+ * Premium et réglages. Elles réutilisent toutes le composant générique PageRessource.
+ */
+
+const STATUTS: OptionChoix[] = [
+  { valeur: 'demonstration', libelle: 'Démonstration (non vérifié)' },
+  { valeur: 'relecture', libelle: 'En relecture par un enseignant' },
+  { valeur: 'valide', libelle: 'Validé (source obligatoire)' },
+];
+
+const libelleStatut = (valeur: string): string =>
+  STATUTS.find((s) => s.valeur === valeur)?.libelle.split(' (')[0] ?? valeur;
+
+const ouiNon = (valeur: unknown): string => (valeur ? 'Oui' : 'Non');
+
+/** Champs communs aux leçons et aux exercices : statut honnête, source, accès, publication. */
+const CHAMPS_STATUT: ChampAdmin[] = [
+  {
+    cle: 'statut',
+    libelle: 'Statut',
+    type: 'choix',
+    obligatoire: true,
+    options: { statique: STATUTS },
+    aide: "Un contenu n'est « validé » qu'avec une source vérifiable et une relecture pédagogique.",
+  },
+  {
+    cle: 'source',
+    libelle: 'Source de référence',
+    type: 'texte',
+    aide: 'Ex. programme officiel, manuel, référentiel de l’établissement (avec la page).',
+  },
+  {
+    cle: 'premium',
+    libelle: 'Réservé au Premium',
+    type: 'case',
+    aide: 'Sinon : gratuit, dans la limite réglée pour la version gratuite.',
+  },
+  { cle: 'publie', libelle: 'Publié (visible par les apprenants)', type: 'case' },
+];
+
+const CHOIX_CHAPITRE: ChampAdmin = {
+  cle: 'chapitre_id',
+  libelle: 'Chapitre',
+  type: 'choix',
+  obligatoire: true,
+  options: {
+    endpoint: 'chapitres',
+    libelle: (c) => `${texte(c, 'programme')} · ${texte(c, 'titre')}`,
+  },
+};
+
+const ORDRE: ChampAdmin = {
+  cle: 'ordre',
+  libelle: "Ordre d'affichage",
+  type: 'nombre',
+  obligatoire: true,
+  min: 1,
+  max: 500,
+};
+
+export const CHAPITRES: ConfigRessource = {
+  titre: 'Chapitres',
+  singulier: 'chapitre',
+  endpoint: 'chapitres',
+  description: 'Un chapitre appartient à une ligne du programme (une matière à un niveau).',
+  nomElement: (c) => texte(c, 'titre'),
+  colonnes: [
+    { libelle: 'Programme', valeur: (c) => texte(c, 'programme') },
+    { libelle: 'Ordre', valeur: (c) => texte(c, 'ordre') },
+    { libelle: 'Chapitre', valeur: (c) => texte(c, 'titre') },
+  ],
+  champs: [
+    {
+      cle: 'programme_id',
+      libelle: 'Ligne du programme',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'programmes',
+        libelle: (p) =>
+          [
+            texte(p, 'niveau', 'libelle'),
+            texte(p, 'matiere', 'libelle'),
+            texte(p, 'serie', 'code') && `Série ${texte(p, 'serie', 'code')}`,
+            texte(p, 'filiere', 'libelle'),
+            texte(p, 'semestre') && `S${texte(p, 'semestre')}`,
+          ]
+            .filter(Boolean)
+            .join(' · '),
+      },
+    },
+    { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
+    ORDRE,
+    { cle: 'resume', libelle: 'Résumé', type: 'texte-long', lignes: 3 },
+  ],
+};
+
+export const LECONS: ConfigRessource = {
+  titre: 'Leçons',
+  singulier: 'leçon',
+  endpoint: 'lecons',
+  description:
+    'Texte simple : « ## Titre », « - liste », « **gras** », « > encadré », formules entre $…$ (KaTeX). Ligne vide = nouveau paragraphe.',
+  nomElement: (l) => texte(l, 'titre'),
+  colonnes: [
+    { libelle: 'Chapitre', valeur: (l) => texte(l, 'chapitre') },
+    { libelle: 'Ordre', valeur: (l) => texte(l, 'ordre') },
+    { libelle: 'Leçon', valeur: (l) => texte(l, 'titre') },
+    { libelle: 'Statut', valeur: (l) => libelleStatut(texte(l, 'statut')) },
+    { libelle: 'Premium', valeur: (l) => ouiNon(l['premium']) },
+    { libelle: 'Publiée', valeur: (l) => ouiNon(l['publie']) },
+  ],
+  champs: [
+    CHOIX_CHAPITRE,
+    { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
+    ORDRE,
+    { cle: 'contenu', libelle: 'Contenu', type: 'texte-long', obligatoire: true, lignes: 14 },
+    ...CHAMPS_STATUT,
+  ],
+};
+
+export const EXERCICES: ConfigRessource = {
+  titre: 'Exercices',
+  singulier: 'exercice',
+  endpoint: 'exercices',
+  description:
+    'Un exercice est un quiz à choix multiples. Ajoutez ses questions dans la page « Questions ».',
+  nomElement: (e) => texte(e, 'titre'),
+  colonnes: [
+    { libelle: 'Chapitre', valeur: (e) => texte(e, 'chapitre') },
+    { libelle: 'Exercice', valeur: (e) => texte(e, 'titre') },
+    { libelle: 'Questions', valeur: (e) => texte(e, 'nombre_questions') },
+    { libelle: 'Statut', valeur: (e) => libelleStatut(texte(e, 'statut')) },
+    { libelle: 'Premium', valeur: (e) => ouiNon(e['premium']) },
+    { libelle: 'Publié', valeur: (e) => ouiNon(e['publie']) },
+  ],
+  champs: [
+    CHOIX_CHAPITRE,
+    { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
+    ORDRE,
+    ...CHAMPS_STATUT,
+  ],
+};
+
+export const QUESTIONS: ConfigRessource = {
+  titre: 'Questions',
+  singulier: 'question',
+  endpoint: 'questions',
+  nomElement: (q) => texte(q, 'enonce').slice(0, 60),
+  colonnes: [
+    { libelle: 'Exercice', valeur: (q) => texte(q, 'exercice') },
+    { libelle: 'N°', valeur: (q) => texte(q, 'ordre') },
+    { libelle: 'Énoncé', valeur: (q) => texte(q, 'enonce') },
+    { libelle: 'Bonne réponse', valeur: (q) => `Choix ${texte(q, 'bonne_reponse')}` },
+  ],
+  champs: [
+    {
+      cle: 'exercice_id',
+      libelle: 'Exercice',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'exercices',
+        libelle: (e) => `${texte(e, 'chapitre')} · ${texte(e, 'titre')}`,
+      },
+    },
+    { ...ORDRE, max: 200 },
+    { cle: 'enonce', libelle: 'Énoncé', type: 'texte-long', obligatoire: true, lignes: 3 },
+    {
+      cle: 'choix',
+      libelle: 'Choix possibles',
+      type: 'texte-long',
+      obligatoire: true,
+      lignes: 4,
+      aide: 'Un choix par ligne (2 à 6 lignes).',
+    },
+    {
+      cle: 'bonne_reponse',
+      libelle: 'Numéro de la bonne réponse',
+      type: 'nombre',
+      obligatoire: true,
+      min: 1,
+      max: 6,
+      aide: '1 pour la première ligne, 2 pour la deuxième…',
+    },
+    {
+      cle: 'explication',
+      libelle: 'Corrigé détaillé (Premium)',
+      type: 'texte-long',
+      lignes: 3,
+    },
+  ],
+};
+
+export const UTILISATEURS: ConfigRessource = {
+  titre: 'Utilisateurs',
+  singulier: 'utilisateur',
+  endpoint: 'utilisateurs',
+  description:
+    'Mot de passe oublié : cliquez sur « Modifier », saisissez un nouveau mot de passe et transmettez-le à l’apprenant.',
+  sansAjout: true,
+  sansSuppression: true,
+  nomElement: (u) => texte(u, 'nom_complet'),
+  colonnes: [
+    { libelle: 'Nom', valeur: (u) => texte(u, 'nom_complet') },
+    { libelle: 'Téléphone', valeur: (u) => texte(u, 'telephone') },
+    { libelle: 'Statut', valeur: (u) => (u['est_mineur'] ? 'Mineur' : 'Majeur') },
+    { libelle: 'Parcours', valeur: (u) => texte(u, 'parcours') || '—' },
+    { libelle: 'Premium jusqu’au', valeur: (u) => texte(u, 'premium_jusqu_au') || '—' },
+    { libelle: 'Inscrit le', valeur: (u) => texte(u, 'inscrit_le') },
+  ],
+  champs: [
+    {
+      cle: 'nouveau_mot_de_passe',
+      libelle: 'Nouveau mot de passe',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Au moins 8 caractères, avec des lettres et des chiffres.',
+    },
+  ],
+};
+
+export const ABONNEMENTS: ConfigRessource = {
+  titre: 'Premium',
+  singulier: 'abonnement',
+  endpoint: 'abonnements',
+  description:
+    'Après un paiement par mobile money, activez le Premium avec une date de début et de fin. Il s’arrête tout seul à la date de fin.',
+  nomElement: (a) => texte(a, 'utilisateur'),
+  colonnes: [
+    { libelle: 'Apprenant', valeur: (a) => texte(a, 'utilisateur') },
+    { libelle: 'Formule', valeur: (a) => texte(a, 'formule') },
+    { libelle: 'Début', valeur: (a) => texte(a, 'debut') },
+    { libelle: 'Fin', valeur: (a) => texte(a, 'fin') },
+    { libelle: 'Actif', valeur: (a) => ouiNon(a['actif']) },
+    { libelle: 'Note', valeur: (a) => texte(a, 'note') },
+  ],
+  champs: [
+    {
+      cle: 'user_id',
+      libelle: 'Apprenant',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'utilisateurs',
+        libelle: (u) => `${texte(u, 'nom_complet')} (${texte(u, 'telephone')})`,
+      },
+    },
+    {
+      cle: 'formule',
+      libelle: 'Formule',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        statique: [
+          { valeur: 'mensuelle', libelle: 'Mensuelle' },
+          { valeur: 'annuelle', libelle: 'Annuelle' },
+        ],
+      },
+    },
+    { cle: 'debut', libelle: 'Date de début', type: 'date', obligatoire: true },
+    { cle: 'fin', libelle: 'Date de fin (incluse)', type: 'date', obligatoire: true },
+    {
+      cle: 'note',
+      libelle: 'Note',
+      type: 'texte',
+      aide: 'Ex. référence du paiement Wave ou Orange Money.',
+    },
+  ],
+};
+
+export const REGLAGES: ConfigRessource = {
+  titre: 'Réglages',
+  singulier: 'réglage',
+  endpoint: 'reglages',
+  description:
+    'Seuils de maîtrise et limites de la version gratuite, modifiables sans toucher au code.',
+  sansAjout: true,
+  sansSuppression: true,
+  nomElement: (r) => texte(r, 'libelle'),
+  colonnes: [
+    { libelle: 'Réglage', valeur: (r) => texte(r, 'libelle') },
+    { libelle: 'Valeur', valeur: (r) => texte(r, 'valeur') },
+  ],
+  champs: [
+    { cle: 'valeur', libelle: 'Valeur', type: 'nombre', obligatoire: true, min: 0, max: 100 },
+  ],
+};

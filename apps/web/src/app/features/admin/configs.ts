@@ -1,4 +1,13 @@
 import {
+  ABONNEMENTS,
+  CHAPITRES,
+  EXERCICES,
+  LECONS,
+  QUESTIONS,
+  REGLAGES,
+  UTILISATEURS,
+} from './configs-contenus';
+import {
   ConditionAffichage,
   ConfigRessource,
   ElementAdmin,
@@ -259,9 +268,16 @@ export const PROGRAMMES: ConfigRessource = {
 /** Ordre d'apparition dans le menu de l'administration. */
 export const PAGES_ADMIN = [
   { chemin: 'programme', config: PROGRAMMES },
+  { chemin: 'chapitres', config: CHAPITRES },
+  { chemin: 'lecons', config: LECONS },
+  { chemin: 'exercices', config: EXERCICES },
+  { chemin: 'questions', config: QUESTIONS },
   { chemin: 'matieres', config: MATIERES },
   { chemin: 'niveaux', config: NIVEAUX },
   { chemin: 'series', config: SERIES },
   { chemin: 'etablissements', config: ETABLISSEMENTS },
   { chemin: 'filieres', config: FILIERES },
+  { chemin: 'utilisateurs', config: UTILISATEURS },
+  { chemin: 'premium', config: ABONNEMENTS },
+  { chemin: 'reglages', config: REGLAGES },
 ] as const;

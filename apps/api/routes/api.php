@@ -1,17 +1,28 @@
 <?php
 
+use App\Http\Controllers\Admin\AbonnementController;
+use App\Http\Controllers\Admin\ChapitreController;
 use App\Http\Controllers\Admin\CycleController;
 use App\Http\Controllers\Admin\EtablissementController;
+use App\Http\Controllers\Admin\ExerciceAdminController;
 use App\Http\Controllers\Admin\FiliereController;
+use App\Http\Controllers\Admin\LeconAdminController;
 use App\Http\Controllers\Admin\MatiereController;
 use App\Http\Controllers\Admin\NiveauController;
 use App\Http\Controllers\Admin\ProgrammeController;
+use App\Http\Controllers\Admin\QuestionController;
+use App\Http\Controllers\Admin\ReglageController;
 use App\Http\Controllers\Admin\SerieController;
+use App\Http\Controllers\Admin\StatistiquesController;
+use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\CompteController;
+use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\LeconController;
+use App\Http\Controllers\MatiereController as MatiereApprenantController;
 use App\Http\Controllers\ParcoursController;
 use App\Http\Middleware\EstAdmin;
 use App\Http\Middleware\SeulementVisiteur;
@@ -43,6 +54,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/moi/parcours', [ParcoursController::class, 'show'])->name('parcours');
     Route::put('/moi/parcours', [ParcoursController::class, 'update'])->name('parcours.modifier');
     Route::get('/catalogue', CatalogueController::class)->name('catalogue');
+
+    Route::get('/matieres/{programme}', [MatiereApprenantController::class, 'show'])->name('matiere');
+    Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');
+    Route::post('/lecons/{lecon}/terminee', [LeconController::class, 'terminer'])->name('lecon.terminee');
+    Route::get('/exercices/{exercice}', [ExerciceController::class, 'show'])->name('exercice');
+    Route::post('/exercices/{exercice}/tentatives', [ExerciceController::class, 'repondre'])
+        ->middleware('throttle:60,1')
+        ->name('exercice.repondre');
 });
 
 // Administration : réservée à l'administrateur de la plateforme.
@@ -60,4 +79,16 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         Route::apiResource('filieres', FiliereController::class)->except('show');
         Route::apiResource('matieres', MatiereController::class)->except('show');
         Route::apiResource('programmes', ProgrammeController::class)->except('show');
+
+        // Contenus (étapes 4 et 5).
+        Route::apiResource('chapitres', ChapitreController::class)->parameters(['chapitres' => 'id'])->except('show');
+        Route::apiResource('lecons', LeconAdminController::class)->parameters(['lecons' => 'id'])->except('show');
+        Route::apiResource('exercices', ExerciceAdminController::class)->parameters(['exercices' => 'id'])->except('show');
+        Route::apiResource('questions', QuestionController::class)->parameters(['questions' => 'id'])->except('show');
+
+        // Utilisateurs, Premium, réglages et statistiques (étapes 6 et 7).
+        Route::apiResource('utilisateurs', UtilisateurController::class)->only(['index', 'update']);
+        Route::apiResource('abonnements', AbonnementController::class)->parameters(['abonnements' => 'id'])->except('show');
+        Route::apiResource('reglages', ReglageController::class)->parameters(['reglages' => 'id'])->only(['index', 'update']);
+        Route::get('/statistiques', StatistiquesController::class)->name('statistiques');
     });

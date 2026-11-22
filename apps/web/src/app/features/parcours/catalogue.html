@@ -11,19 +11,49 @@
       <a routerLink="/mon-parcours">Modifier mon parcours</a>
     </p>
 
+    @if (cat.recommandations.length > 0) {
+      <section aria-labelledby="titre-recos">
+        <h2 id="titre-recos">Recommandé pour vous</h2>
+        <ul class="recommandations">
+          @for (reco of cat.recommandations.slice(0, 5); track $index) {
+            <li>
+              <a [routerLink]="lienRecommandation(reco)">{{ reco.titre }}</a>
+              <span class="precision">{{ reco.raison }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
     @if (cat.matieres.length === 0) {
       <p>
         Aucune matière n'est encore disponible pour votre parcours. Les contenus sont ajoutés
         progressivement : revenez bientôt.
       </p>
     } @else {
+      <h2>Matières</h2>
       <ul class="matieres">
         @for (matiere of cat.matieres; track matiere.id) {
           <li class="matiere">
-            <h2>{{ matiere.libelle }}</h2>
+            <h3>
+              <a [routerLink]="['/matieres', matiere.id]">{{ matiere.libelle }}</a>
+            </h3>
             @if (precision(matiere); as texte) {
               <p class="precision">{{ texte }}</p>
             }
+            <p class="precision">
+              @if (matiere.nombre_chapitres === 0) {
+                Contenus en préparation
+              } @else {
+                {{ matiere.nombre_chapitres }} chapitre(s) ·
+                <span class="badge" [class]="'badge--' + (matiere.maitrise ?? 'aucune')">
+                  {{ libelleMaitrise(matiere.maitrise) }}
+                </span>
+                @if (matiere.score !== null) {
+                  {{ matiere.score }} %
+                }
+              }
+            </p>
           </li>
         }
       </ul>

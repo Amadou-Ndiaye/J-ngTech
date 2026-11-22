@@ -1,0 +1,232 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Type } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { PageExercice, PageLecon, PageMatiere, ResultatExercice } from './apprentissage';
+import { ApprentissageService } from './apprentissage.service';
+import { Exercice } from './exercice';
+import { Lecon } from './lecon';
+import { Matiere } from './matiere';
+
+async function stabiliser<T>(fixture: ComponentFixture<T>): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve));
+  await fixture.whenStable();
+  await new Promise((resolve) => setTimeout(resolve));
+  await fixture.whenStable();
+}
+
+const service = {
+  matiere: vi.fn<(id: number) => Promise<PageMatiere>>(),
+  lecon: vi.fn<(id: number) => Promise<PageLecon>>(),
+  terminerLecon: vi.fn<(id: number) => Promise<void>>(),
+  exercice: vi.fn<(id: number) => Promise<PageExercice>>(),
+  repondre: vi.fn<(id: number, r: Record<number, number>) => Promise<ResultatExercice>>(),
+};
+
+async function afficher<T>(composant: Type<T>): Promise<ComponentFixture<T>> {
+  TestBed.configureTestingModule({
+    imports: [composant],
+    providers: [provideRouter([]), { provide: ApprentissageService, useValue: service }],
+  });
+  const fixture = TestBed.createComponent(composant);
+  fixture.componentRef.setInput('id', '7');
+  await stabiliser(fixture);
+  return fixture;
+}
+
+const LECON: PageLecon = {
+  id: 7,
+  titre: 'Résoudre une équation',
+  contenu: '## Méthode\n\nOn isole $x$.',
+  statut: 'demonstration',
+  source: null,
+  premium: false,
+  terminee: false,
+  chapitre: { id: 1, titre: 'Équations' },
+  matiere: { programme_id: 3, libelle: 'Mathématiques', niveau: '3e' },
+  precedente_id: null,
+  suivante_id: 8,
+};
+
+const EXERCICE: PageExercice = {
+  id: 7,
+  titre: 'Quiz Équations',
+  statut: 'demonstration',
+  source: null,
+  chapitre: { id: 1, titre: 'Équations' },
+  matiere: { programme_id: 3, libelle: 'Mathématiques' },
+  dernier_score: null,
+  questions: [
+    { id: 11, enonce: 'Combien font $2+2$ ?', choix: ['3', '4'] },
+    { id: 12, enonce: 'Et $3 \\times 3$ ?', choix: ['9', '6'] },
+  ],
+};
+
+function cocher(element: HTMLElement, question: number, choix: number): void {
+  const radios = element.querySelectorAll<HTMLInputElement>(`input[name="question-${question}"]`);
+  radios[choix - 1].click();
+}
+
+async function valider(fixture: ComponentFixture<Exercice>): Promise<void> {
+  (fixture.nativeElement as HTMLElement)
+    .querySelector('form')!
+    .dispatchEvent(new Event('submit', { cancelable: true }));
+  await stabiliser(fixture);
+}
+
+describe('Leçon', () => {
+  beforeEach(() => {
+    service.lecon.mockReset().mockResolvedValue(LECON);
+    service.terminerLecon.mockReset().mockResolvedValue();
+  });
+
+  it('affiche le contenu, ses formules et le statut « démonstration »', async () => {
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.querySelector('h1')?.textContent).toContain('Résoudre une équation');
+    expect(element.querySelector('.contenu-riche h2')?.textContent).toBe('Méthode');
+    expect(element.querySelector('.katex')).not.toBeNull();
+    expect(element.textContent).toContain('Contenu de démonstration.');
+    expect(element.querySelector('a[href="/lecons/8"]')).not.toBeNull();
+  });
+
+  it("l'apprenant marque la leçon comme terminée", async () => {
+    const fixture = await afficher(Lecon);
+    const element: HTMLElement = fixture.nativeElement;
+
+    [...element.querySelectorAll('button')]
+      .find((b) => b.textContent?.includes("J'ai terminé"))!
+      .click();
+    await stabiliser(fixture);
+
+    expect(service.terminerLecon).toHaveBeenCalledWith(7);
+    expect(element.textContent).toContain('Leçon terminée');
+  });
+
+  it('explique quand une leçon est réservée au Premium', async () => {
+    service.lecon.mockRejectedValue(
+      new HttpErrorResponse({
+        status: 403,
+        error: { message: 'Ce contenu est réservé aux abonnés Premium.', premium: true },
+      }),
+    );
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.textContent).toContain('Leçon réservée au Premium');
+    expect(element.querySelector('a[href="/premium"]')).not.toBeNull();
+  });
+});
+
+describe('Exercice', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    service.exercice.mockReset().mockResolvedValue(EXERCICE);
+    service.repondre.mockReset();
+  });
+
+  it("l'apprenant fait un quiz et voit sa note et la correction", async () => {
+    service.repondre.mockResolvedValue({
+      score: 50,
+      bonnes: 1,
+      total: 2,
+      maitrise: 'en_cours',
+      corriges_detailles: false,
+      corrections: [
+        { question_id: 11, reponse: 2, bonne_reponse: 2, correcte: true, explication: null },
+        { question_id: 12, reponse: 2, bonne_reponse: 1, correcte: false, explication: null },
+      ],
+    });
+    const fixture = await afficher(Exercice);
+    const element: HTMLElement = fixture.nativeElement;
+
+    cocher(element, 11, 2);
+    cocher(element, 12, 2);
+    await valider(fixture);
+
+    expect(service.repondre).toHaveBeenCalledWith(7, { 11: 2, 12: 2 });
+    expect(element.textContent).toContain('Votre note : 50 %');
+    expect(element.textContent).toContain('La bonne réponse était le choix 1.');
+    expect(element.textContent).toContain('réservés au');
+    expect(localStorage.getItem('jangtech-exercice-7')).toBeNull();
+  });
+
+  it('garde les réponses si la connexion coupe pendant l’envoi', async () => {
+    service.repondre.mockRejectedValue(new HttpErrorResponse({ status: 0 }));
+    const fixture = await afficher(Exercice);
+    const element: HTMLElement = fixture.nativeElement;
+
+    cocher(element, 11, 2);
+    await valider(fixture);
+
+    expect(element.textContent).toContain('vos réponses sont gardées');
+    expect(JSON.parse(localStorage.getItem('jangtech-exercice-7')!)).toEqual({ 11: 2 });
+  });
+
+  it('retrouve les réponses gardées en revenant sur la page', async () => {
+    localStorage.setItem('jangtech-exercice-7', JSON.stringify({ 12: 1 }));
+    const element: HTMLElement = (await afficher(Exercice)).nativeElement;
+
+    const radios = element.querySelectorAll<HTMLInputElement>('input[name="question-12"]');
+    expect(radios[0].checked).toBe(true);
+  });
+});
+
+describe('Matière', () => {
+  it('montre le plan complet, avec les contenus Premium verrouillés', async () => {
+    service.matiere.mockReset().mockResolvedValue({
+      id: 7,
+      matiere: 'Mathématiques',
+      niveau: '3e',
+      semestre: null,
+      credits: null,
+      premium_actif: false,
+      score: 40,
+      maitrise: 'a_revoir',
+      chapitres: [
+        {
+          id: 1,
+          titre: 'Équations',
+          resume: null,
+          score: 40,
+          maitrise: 'a_revoir',
+          lecons: [
+            {
+              id: 1,
+              titre: 'Leçon ouverte',
+              statut: 'demonstration',
+              premium: false,
+              ouverte: true,
+              etat: 'terminee',
+            },
+            {
+              id: 2,
+              titre: 'Leçon fermée',
+              statut: 'demonstration',
+              premium: true,
+              ouverte: false,
+              etat: null,
+            },
+          ],
+          exercices: [
+            {
+              id: 5,
+              titre: 'Quiz',
+              statut: 'demonstration',
+              premium: false,
+              ouvert: true,
+              score: 40,
+            },
+          ],
+        },
+      ],
+    });
+    const element: HTMLElement = (await afficher(Matiere)).nativeElement;
+
+    expect(element.querySelector('a[href="/lecons/1"]')?.textContent).toContain('Leçon ouverte');
+    expect(element.querySelector('a[href="/lecons/2"]')).toBeNull();
+    expect(element.textContent).toContain('🔒 Leçon fermée');
+    expect(element.textContent).toContain('À revoir');
+    expect(element.textContent).toContain('Dernier score : 40 %');
+  });
+});

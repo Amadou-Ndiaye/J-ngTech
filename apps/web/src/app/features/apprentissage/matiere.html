@@ -1,0 +1,93 @@
+<section class="page">
+  <p><a routerLink="/catalogue">← Mes matières</a></p>
+
+  @if (erreur(); as e) {
+    <p class="alerte" role="alert">{{ e.message }}</p>
+  } @else if (page(); as m) {
+    <h1>{{ m.matiere }}</h1>
+    <p>
+      {{ m.niveau }}
+      @if (m.semestre) {
+        · Semestre {{ m.semestre }}
+      }
+      @if (m.credits) {
+        · {{ m.credits }} crédits
+      }
+      · <span class="badge" [class]="'badge--' + (m.maitrise ?? 'aucune')">{{ libelleMaitrise(m.maitrise) }}</span>
+      @if (m.score !== null) {
+        ({{ m.score }} %)
+      }
+    </p>
+
+    @if (m.chapitres.length === 0) {
+      <p>Les chapitres de cette matière sont en préparation. Revenez bientôt.</p>
+    }
+
+    @for (chapitre of m.chapitres; track chapitre.id; let numero = $index) {
+      <section class="carte" [attr.aria-labelledby]="'chapitre-' + chapitre.id">
+        <h2 [id]="'chapitre-' + chapitre.id">
+          Chapitre {{ numero + 1 }} : {{ chapitre.titre }}
+        </h2>
+        <p>
+          <span class="badge" [class]="'badge--' + (chapitre.maitrise ?? 'aucune')">
+            {{ libelleMaitrise(chapitre.maitrise) }}
+          </span>
+          @if (chapitre.score !== null) {
+            {{ chapitre.score }} %
+          }
+        </p>
+        @if (chapitre.resume) {
+          <p class="aide">{{ chapitre.resume }}</p>
+        }
+
+        @if (chapitre.lecons.length > 0) {
+          <h3>Leçons</h3>
+          <ul class="liste-contenus">
+            @for (lecon of chapitre.lecons; track lecon.id) {
+              <li>
+                @if (lecon.ouverte) {
+                  <a [routerLink]="['/lecons', lecon.id]">{{ lecon.titre }}</a>
+                } @else {
+                  <span>🔒 {{ lecon.titre }}</span>
+                  <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                }
+                @if (lecon.etat === 'terminee') {
+                  <span class="badge badge--maitrise">Terminée</span>
+                } @else if (lecon.etat === 'commencee') {
+                  <span class="badge badge--en_cours">Commencée</span>
+                }
+                @if (lecon.statut !== 'valide') {
+                  <span class="badge">{{ libelleStatut(lecon.statut) }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+
+        @if (chapitre.exercices.length > 0) {
+          <h3>Exercices</h3>
+          <ul class="liste-contenus">
+            @for (exercice of chapitre.exercices; track exercice.id) {
+              <li>
+                @if (exercice.ouvert) {
+                  <a [routerLink]="['/exercices', exercice.id]">{{ exercice.titre }}</a>
+                } @else {
+                  <span>🔒 {{ exercice.titre }}</span>
+                  <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                }
+                @if (exercice.score !== null) {
+                  <span class="badge">Dernier score : {{ exercice.score }} %</span>
+                }
+                @if (exercice.statut !== 'valide') {
+                  <span class="badge">{{ libelleStatut(exercice.statut) }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  } @else {
+    <p role="status">Chargement…</p>
+  }
+</section>

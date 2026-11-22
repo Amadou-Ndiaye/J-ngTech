@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Ligne de programme : une matière enseignée à un niveau,
@@ -37,5 +38,28 @@ class Programme extends Model
     public function filiere(): BelongsTo
     {
         return $this->belongsTo(Filiere::class);
+    }
+
+    /** Ex. « Licence 1 · Algèbre · Contenu général · S1 » (pour l'administration). */
+    public function libelleComplet(): string
+    {
+        $this->loadMissing(['niveau', 'matiere', 'serie', 'filiere']);
+        $morceaux = [$this->niveau->libelle, $this->matiere->libelle];
+
+        if ($this->serie) {
+            $morceaux[] = 'Série '.$this->serie->code;
+        }
+        if ($this->semestre !== null) {
+            $morceaux[] = $this->filiere?->libelle ?? 'Contenu général';
+            $morceaux[] = 'S'.$this->semestre;
+        }
+
+        return implode(' · ', $morceaux);
+    }
+
+    /** @return HasMany<Chapitre, $this> */
+    public function chapitres(): HasMany
+    {
+        return $this->hasMany(Chapitre::class)->orderBy('ordre')->orderBy('id');
     }
 }

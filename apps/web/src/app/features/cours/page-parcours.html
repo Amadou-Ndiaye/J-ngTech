@@ -1,0 +1,105 @@
+@let p = parcours();
+
+<!-- 1. Bandeau vert -->
+<section class="bandeau" aria-labelledby="titre-parcours">
+  <div class="conteneur bandeau__grille">
+    <div>
+      <p class="bandeau__surtitre">{{ p.numero }} · {{ p.nom }}</p>
+      <h1 id="titre-parcours">{{ p.cycle }}</h1>
+      <p class="bandeau__texte">{{ p.presentation }}</p>
+
+      <ul class="classes" [attr.aria-label]="'Classes du parcours ' + p.cycle">
+        @for (classe of p.classes; track classe) {
+          <li>{{ classe }}</li>
+        }
+      </ul>
+
+      <div class="bandeau__actions">
+        @if (auth.utilisateur()) {
+          <a class="bouton bouton--grand" [routerLink]="auth.pageDArrivee()">
+            {{ auth.estAdmin() ? 'Mon tableau de bord' : 'Mes matières' }}
+          </a>
+        } @else {
+          <a class="bouton bouton--grand" routerLink="/inscription">Commencer gratuitement</a>
+        }
+        <a
+          class="bouton bouton--grand bouton--contour-clair"
+          routerLink="/cours"
+          [queryParams]="{ cycle: p.code }"
+        >
+          Voir le catalogue
+        </a>
+      </div>
+    </div>
+
+    <p class="examen">
+      <span class="examen__libelle">Objectif</span>
+      {{ p.examen }}
+    </p>
+  </div>
+</section>
+
+<!-- 2. Points forts du parcours -->
+<ul class="conteneur points-forts" aria-label="Points forts">
+  @for (point of p.points; track point.titre) {
+    <li>
+      <strong>{{ point.titre }}</strong> {{ point.texte }}
+    </li>
+  }
+</ul>
+
+<!-- 3. Cours par classe -->
+<section class="conteneur cours" aria-labelledby="titre-cours">
+  <header class="section__tete">
+    <p class="surtitre">Cours disponibles</p>
+    <h2 id="titre-cours">{{ p.titreCours }}</h2>
+  </header>
+
+  @if (catalogue.isLoading() && !catalogue.hasValue()) {
+    <p class="etat" role="status">Chargement des cours…</p>
+  } @else if (catalogue.error()) {
+    <p class="alerte" role="alert">
+      Les cours n'ont pas pu être chargés. Vérifiez votre connexion puis rechargez la page.
+    </p>
+  } @else {
+    @for (groupe of classesAvecCours(); track groupe.classe) {
+      <section class="classe" [attr.aria-labelledby]="'classe-' + $index">
+        <h3 [id]="'classe-' + $index">{{ groupe.classe }}</h3>
+        <ul class="grille-cours">
+          @for (c of groupe.cartes; track c.id) {
+            <li><app-carte-cours [cours]="c" [lien]="lienCours()" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (bientot()) {
+      <p class="bientot">
+        @if (nombreCours() === 0) {
+          Les cours de ce parcours sont en préparation.
+        }
+        Bientôt disponibles&nbsp;: {{ bientot() }}.
+      </p>
+    }
+  }
+</section>
+
+<!-- 4. Appel final + autres parcours -->
+<section class="conteneur appel-final" aria-labelledby="titre-aide">
+  <h2 id="titre-aide">Une question sur le parcours {{ p.cycle }}&nbsp;?</h2>
+  <p>
+    Écrivez-nous sur WhatsApp au {{ contact.whatsappAffiche }} : nous vous aidons à choisir les
+    cours adaptés à votre classe.
+  </p>
+  <a class="bouton bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+    Écrire sur WhatsApp
+    <span class="visuellement-cache">(nouvel onglet)</span>
+  </a>
+</section>
+
+<nav class="conteneur autres" aria-label="Autres parcours">
+  <p>Découvrir aussi :</p>
+  @for (autre of autres(); track autre.slug) {
+    <a [routerLink]="'/' + autre.slug">{{ autre.cycle }} <span aria-hidden="true">→</span></a>
+  }
+</nav>

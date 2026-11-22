@@ -2,55 +2,9 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { CodeCycle } from '../cours/cours';
+import { PARCOURS } from '../cours/parcours';
 
-interface Parcours {
-  numero: string;
-  /** Code du cycle, pour filtrer le catalogue. */
-  code: CodeCycle;
-  nom: string;
-  cycle: string;
-  description: string;
-  classes: readonly string[];
-  examen: string;
-  /** Fichier de public/images, à remplacer par une photo (400 × 220). */
-  image: string;
-}
-
-/** Les trois parcours (cahier des charges, section C) : moyen, secondaire, supérieur. */
-const PARCOURS: readonly Parcours[] = [
-  {
-    numero: '01',
-    code: 'moyen',
-    nom: 'Enseignement moyen',
-    cycle: 'Collège',
-    description: 'Les bases solides de la 6e à la 3e, chapitre par chapitre.',
-    classes: ['6e', '5e', '4e', '3e'],
-    examen: 'Préparation au BFEM',
-    image: 'images/college.svg',
-  },
-  {
-    numero: '02',
-    code: 'secondaire',
-    nom: 'Enseignement secondaire',
-    cycle: 'Lycée',
-    description: 'Des cours adaptés à votre classe et à votre série.',
-    classes: ['2nde', '1re', 'Terminale'],
-    examen: 'Préparation au baccalauréat',
-    image: 'images/lycee.svg',
-  },
-  {
-    numero: '03',
-    code: 'superieur',
-    nom: 'Enseignement supérieur',
-    cycle: 'Université',
-    description: 'Selon votre établissement, votre filière et votre semestre.',
-    classes: ['Licence', 'Master'],
-    examen: 'Système LMD',
-    image: 'images/universite.svg',
-  },
-];
-
+/** Section « Nos parcours » : les trois parcours, chacun vers sa page. */
 @Component({
   selector: 'app-accueil-parcours',
   imports: [NgOptimizedImage, RouterLink],
@@ -82,11 +36,10 @@ const PARCOURS: readonly Parcours[] = [
               </ul>
               <p class="examen">{{ p.examen }}</p>
               <a
-                routerLink="/cours"
-                [queryParams]="{ cycle: p.code }"
-                [attr.aria-label]="'Voir les cours : ' + p.nom"
+                [routerLink]="'/' + p.slug"
+                [attr.aria-label]="'Découvrir le parcours : ' + p.cycle"
               >
-                Voir les cours
+                Découvrir le parcours
                 <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>

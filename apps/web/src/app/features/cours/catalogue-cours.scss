@@ -5,95 +5,6 @@
   padding-bottom: 3rem;
 }
 
-/* ---------- Bandeau vert ---------- */
-
-.bandeau {
-  padding-block: 2.5rem 4.5rem;
-  color: var(--jt-blanc);
-  background:
-    radial-gradient(circle at 90% 10%, rgb(34 197 94 / 20%) 0, transparent 45%),
-    linear-gradient(160deg, var(--jt-vert) 0%, var(--jt-vert-fonce) 100%);
-
-  h1 {
-    margin: 0 0 0.75rem;
-    font-size: 2.25rem;
-    color: var(--jt-blanc);
-    letter-spacing: -0.02em;
-  }
-
-  .bouton {
-    color: var(--jt-vert-fonce);
-    background: var(--jt-jaune);
-
-    &:hover {
-      background: var(--jt-jaune-clair);
-    }
-  }
-
-  .bouton--contour-clair {
-    color: var(--jt-blanc);
-    background: transparent;
-    border: 2px solid rgb(255 255 255 / 70%);
-
-    &:hover {
-      background: rgb(255 255 255 / 12%);
-    }
-  }
-
-  :focus-visible {
-    outline-color: var(--jt-jaune);
-  }
-}
-
-.bandeau__surtitre {
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--jt-jaune);
-}
-
-.bandeau__texte {
-  max-width: 36rem;
-  margin: 0 0 1.5rem;
-  font-size: 1.125rem;
-  color: #d8eee2;
-}
-
-.bandeau__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* ---------- Points forts (carte posée à cheval sur le bandeau) ---------- */
-
-.points-forts {
-  position: relative;
-  display: grid;
-  gap: 1px;
-  margin-top: -2.5rem;
-  padding: 0;
-  list-style: none;
-  overflow: hidden;
-  background: var(--jt-bordure);
-  border: 1px solid var(--jt-bordure);
-  border-radius: var(--jt-rayon-carte);
-  box-shadow: var(--jt-ombre-carte);
-
-  li {
-    padding: 1rem 1.25rem;
-    color: var(--jt-texte-doux);
-    background: var(--jt-blanc);
-  }
-
-  strong {
-    display: block;
-    color: var(--jt-vert-fonce);
-  }
-}
-
 /* ---------- Filtres ---------- */
 
 .resultats {
@@ -212,37 +123,9 @@
   }
 }
 
-/* ---------- Appel final ---------- */
-
-.appel-final {
-  margin-top: 3.5rem;
-  padding-block: 2.5rem;
-  text-align: center;
-  background: var(--jt-vert-pale);
-  border-radius: var(--jt-rayon-carte);
-
-  h2 {
-    margin: 0 0 0.5rem;
-  }
-
-  p {
-    max-width: 34rem;
-    margin: 0 auto 1.5rem;
-    color: var(--jt-texte-doux);
-  }
-}
-
 /* ---------- Grand écran ---------- */
 
 @media (min-width: 40rem) {
-  .bandeau h1 {
-    font-size: 2.75rem;
-  }
-
-  .points-forts {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .grille-cours {
     grid-template-columns: repeat(2, 1fr);
   }

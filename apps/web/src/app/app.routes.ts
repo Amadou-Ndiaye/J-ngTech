@@ -15,6 +15,24 @@ export const routes: Routes = [
     loadComponent: () => import('./features/cours/catalogue-cours').then((m) => m.CatalogueCours),
   },
   {
+    path: 'college',
+    title: 'Collège – JàngTech',
+    data: { slug: 'college' },
+    loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
+  },
+  {
+    path: 'lycee',
+    title: 'Lycée – JàngTech',
+    data: { slug: 'lycee' },
+    loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
+  },
+  {
+    path: 'universite',
+    title: 'Université – JàngTech',
+    data: { slug: 'universite' },
+    loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
+  },
+  {
     path: 'inscription',
     title: 'Créer un compte – JàngTech',
     canActivate: [visiteurGuard],

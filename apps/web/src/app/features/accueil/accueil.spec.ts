@@ -108,11 +108,7 @@ describe('Accueil', () => {
       'Enseignement supérieur',
     ]);
     const liens = [...page.querySelectorAll('#niveaux a')].map((a) => a.getAttribute('href'));
-    expect(liens).toEqual([
-      '/cours?cycle=moyen',
-      '/cours?cycle=secondaire',
-      '/cours?cycle=superieur',
-    ]);
+    expect(liens).toEqual(['/college', '/lycee', '/universite']);
   });
 
   it("mène un visiteur à l'inscription depuis les niveaux et les offres", async () => {

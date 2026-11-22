@@ -3,9 +3,9 @@ import { IsActiveMatchOptions, Params } from '@angular/router';
 /**
  * Liens du menu principal (et de la colonne « Apprendre » du pied de page).
  *
- * Collège, Lycée et Université mènent pour l'instant au catalogue filtré sur leur
- * cycle ; leurs pages dédiées viendront à l'étape 4 de la refonte, et la page
- * « À propos » à l'étape 6. Il suffira alors de changer `chemin` ici.
+ * La page « À propos » viendra à l'étape 6 de la refonte : en attendant, le lien
+ * mène à la section « Pourquoi JàngTech » de l'accueil. Il suffira alors de changer
+ * `chemin` ici.
  */
 export interface LienMenu {
   libelle: string;
@@ -33,19 +33,9 @@ const AVEC_PARAMETRES: IsActiveMatchOptions = {
 
 export const LIENS_MENU: readonly LienMenu[] = [
   { libelle: 'Accueil', chemin: '/', actif: EXACT },
-  { libelle: 'Collège', chemin: '/cours', queryParams: { cycle: 'moyen' }, actif: AVEC_PARAMETRES },
-  {
-    libelle: 'Lycée',
-    chemin: '/cours',
-    queryParams: { cycle: 'secondaire' },
-    actif: AVEC_PARAMETRES,
-  },
-  {
-    libelle: 'Université',
-    chemin: '/cours',
-    queryParams: { cycle: 'superieur' },
-    actif: AVEC_PARAMETRES,
-  },
-  { libelle: 'Catalogue', chemin: '/cours', actif: { ...AVEC_PARAMETRES, queryParams: 'exact' } },
+  { libelle: 'Collège', chemin: '/college', actif: EXACT },
+  { libelle: 'Lycée', chemin: '/lycee', actif: EXACT },
+  { libelle: 'Université', chemin: '/universite', actif: EXACT },
+  { libelle: 'Catalogue', chemin: '/cours', actif: AVEC_PARAMETRES },
   { libelle: 'À propos', chemin: '/', fragment: 'pourquoi', actif: EXACT },
 ];

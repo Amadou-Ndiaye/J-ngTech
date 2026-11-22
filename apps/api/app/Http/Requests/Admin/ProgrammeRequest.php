@@ -12,7 +12,8 @@ use Illuminate\Validation\Validator;
  * Une ligne de programme doit respecter les règles de son cycle :
  * - moyen : ni série, ni filière, ni semestre, ni crédits ;
  * - secondaire : série facultative (vide = commune à toutes les séries) ;
- * - supérieur : filière et semestre obligatoires, crédits facultatifs, pas de série.
+ * - supérieur : semestre obligatoire (l'un des 2 du niveau), filière facultative
+ *   (vide = contenu général de la discipline), crédits facultatifs, pas de série.
  */
 class ProgrammeRequest extends FormRequest
 {
@@ -44,7 +45,8 @@ class ProgrammeRequest extends FormRequest
             return;
         }
 
-        $cycle = Niveau::with('cycle')->find($this->integer('niveau_id'))->cycle->code;
+        $niveau = Niveau::with('cycle')->find($this->integer('niveau_id'));
+        $cycle = $niveau->cycle->code;
         $interdit = 'Ce champ ne s\'applique pas à ce niveau.';
 
         if ($cycle !== Cycle::SECONDAIRE && $this->filled('serie_id')) {
@@ -52,11 +54,17 @@ class ProgrammeRequest extends FormRequest
         }
 
         if ($cycle === Cycle::SUPERIEUR) {
-            if (! $this->filled('filiere_id')) {
-                $validator->errors()->add('filiere_id', 'La filière est obligatoire dans le supérieur.');
-            }
+            // Filière vide = contenu général de la discipline, pour tous les établissements.
+            $semestres = $niveau->semestres();
+
             if (! $this->filled('semestre')) {
                 $validator->errors()->add('semestre', 'Le semestre est obligatoire dans le supérieur.');
+            } elseif (! in_array($this->integer('semestre'), $semestres, true)) {
+                $validator->errors()->add('semestre', sprintf(
+                    'En %s, le semestre est S%s.',
+                    $niveau->libelle,
+                    implode(' ou S', $semestres),
+                ));
             }
 
             return;

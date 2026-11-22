@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -53,6 +54,12 @@ class User extends Authenticatable
             'accord_parental_at' => 'datetime',
             'cgu_acceptees_at' => 'datetime',
         ];
+    }
+
+    /** @return HasOne<Parcours, $this> */
+    public function parcours(): HasOne
+    {
+        return $this->hasOne(Parcours::class);
     }
 
     public function estAdmin(): bool

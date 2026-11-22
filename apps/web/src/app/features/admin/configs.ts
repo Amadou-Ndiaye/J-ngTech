@@ -47,8 +47,26 @@ export const NIVEAUX: ConfigRessource = {
       min: 1,
       max: 50,
     },
+    {
+      cle: 'premier_semestre',
+      libelle: 'Premier semestre',
+      type: 'nombre',
+      min: 1,
+      max: 9,
+      aide: 'Numérotation LMD : 1 pour L1 (S1-S2), 3 pour L2 (S3-S4)… 9 pour M2 (S9-S10).',
+      visibleSi: (valeurs, options) => codeDuCycleChoisi(valeurs, options) === 'superieur',
+    },
   ],
 };
+
+/** Code du cycle choisi dans le formulaire des niveaux. */
+function codeDuCycleChoisi(
+  valeurs: Record<string, unknown>,
+  options: Record<string, OptionChoix[]>,
+): string | null {
+  const cycle = options['cycle_id']?.find((option) => option.valeur === valeurs['cycle_id']);
+  return texte(cycle?.donnees, 'code') || null;
+}
 
 export const SERIES: ConfigRessource = {
   titre: 'Séries',
@@ -157,10 +175,11 @@ const seriesOuFiliere = (p: ElementAdmin): string => {
   if (p['filiere']) {
     return `${texte(p, 'filiere', 'libelle')} (${nomCourtEtablissement(p['filiere'])})`;
   }
-  return (
-    texte(p, 'serie', 'code') ||
-    (texte(p, 'niveau', 'cycle', 'code') === 'secondaire' ? 'Toutes' : '')
-  );
+  const cycle = texte(p, 'niveau', 'cycle', 'code');
+  if (cycle === 'superieur') {
+    return 'Contenu général';
+  }
+  return texte(p, 'serie', 'code') || (cycle === 'secondaire' ? 'Toutes' : '');
 };
 
 export const PROGRAMMES: ConfigRessource = {
@@ -210,7 +229,7 @@ export const PROGRAMMES: ConfigRessource = {
       cle: 'filiere_id',
       libelle: 'Filière',
       type: 'choix',
-      aide: 'Obligatoire dans le supérieur.',
+      aide: 'Laisser vide pour un contenu général de la discipline (tous établissements).',
       options: {
         endpoint: 'filieres',
         libelle: (f) => `${texte(f, 'libelle')} (${nomCourtEtablissement(f)})`,
@@ -222,8 +241,8 @@ export const PROGRAMMES: ConfigRessource = {
       libelle: 'Semestre',
       type: 'nombre',
       min: 1,
-      max: 12,
-      aide: 'Obligatoire dans le supérieur (ex. 1 pour S1).',
+      max: 10,
+      aide: 'Obligatoire. L1 : S1 ou S2, L2 : S3 ou S4, L3 : S5 ou S6, M1 : S7 ou S8, M2 : S9 ou S10.',
       visibleSi: auSuperieur,
     },
     {

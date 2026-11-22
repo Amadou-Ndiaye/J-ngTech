@@ -12,6 +12,7 @@ const AWA: Utilisateur = {
   telephone: '+221771234567',
   role: 'apprenant',
   est_mineur: false,
+  a_un_parcours: false,
 };
 
 /** Laisse les promesses en attente avancer jusqu'à la requête HTTP suivante. */

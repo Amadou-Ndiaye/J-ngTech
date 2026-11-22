@@ -28,6 +28,7 @@ export class AuthService {
   readonly utilisateur = this.utilisateurCourant.asReadonly();
   readonly estConnecte = computed(() => this.utilisateurCourant() !== null);
   readonly estAdmin = computed(() => this.utilisateurCourant()?.role === 'admin');
+  readonly aUnParcours = computed(() => this.utilisateurCourant()?.a_un_parcours === true);
 
   /** Au démarrage de l'application : l'apprenant a-t-il déjà une session ouverte ? */
   async chargerUtilisateur(): Promise<void> {
@@ -66,6 +67,11 @@ export class AuthService {
     await this.preparerProtectionCsrf();
     await firstValueFrom(this.http.delete('/api/moi', { body: { password } }));
     this.utilisateurCourant.set(null);
+  }
+
+  /** Appelé quand l'apprenant vient d'enregistrer son parcours. */
+  marquerParcoursDefini(): void {
+    this.utilisateurCourant.update((u) => (u ? { ...u, a_un_parcours: true } : u));
   }
 
   private preparerProtectionCsrf(): Promise<void> {

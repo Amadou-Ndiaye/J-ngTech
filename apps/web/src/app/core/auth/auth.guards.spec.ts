@@ -8,7 +8,7 @@ import {
   provideRouter,
 } from '@angular/router';
 
-import { adminGuard, connecteGuard, visiteurGuard } from './auth.guards';
+import { adminGuard, connecteGuard, parcoursGuard, visiteurGuard } from './auth.guards';
 import { AuthService } from './auth.service';
 
 function executer(garde: typeof connecteGuard) {
@@ -24,14 +24,19 @@ function url(resultat: unknown): string {
 describe('Gardes de navigation', () => {
   const connecte = signal(false);
   const admin = signal(false);
+  const parcours = signal(false);
 
   beforeEach(() => {
     connecte.set(false);
     admin.set(false);
+    parcours.set(false);
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        { provide: AuthService, useValue: { estConnecte: connecte, estAdmin: admin } },
+        {
+          provide: AuthService,
+          useValue: { estConnecte: connecte, estAdmin: admin, aUnParcours: parcours },
+        },
       ],
     });
   });
@@ -49,9 +54,9 @@ describe('Gardes de navigation', () => {
     expect(executer(visiteurGuard)).toBe(true);
   });
 
-  it('visiteurGuard renvoie un apprenant connecté vers /mon-compte', () => {
+  it('visiteurGuard renvoie un apprenant connecté vers ses matières', () => {
     connecte.set(true);
-    expect(url(executer(visiteurGuard))).toBe('/mon-compte');
+    expect(url(executer(visiteurGuard))).toBe('/catalogue');
   });
 
   it("adminGuard laisse passer l'administrateur", () => {
@@ -67,5 +72,20 @@ describe('Gardes de navigation', () => {
 
   it('adminGuard renvoie un visiteur vers /connexion', () => {
     expect(url(executer(adminGuard))).toBe('/connexion');
+  });
+
+  it('parcoursGuard laisse passer un apprenant qui a défini son parcours', () => {
+    connecte.set(true);
+    parcours.set(true);
+    expect(executer(parcoursGuard)).toBe(true);
+  });
+
+  it('parcoursGuard envoie un apprenant sans parcours vers /mon-parcours', () => {
+    connecte.set(true);
+    expect(url(executer(parcoursGuard))).toBe('/mon-parcours');
+  });
+
+  it('parcoursGuard renvoie un visiteur vers /connexion', () => {
+    expect(url(executer(parcoursGuard))).toBe('/connexion');
   });
 });

@@ -90,7 +90,7 @@ export class Inscription {
 
     try {
       await this.auth.inscrire(this.donneesAEnvoyer());
-      await this.router.navigate(['/mon-compte']);
+      await this.router.navigate(['/mon-parcours']);
     } catch (erreur) {
       this.erreurs.set(lireErreursApi(erreur));
     } finally {

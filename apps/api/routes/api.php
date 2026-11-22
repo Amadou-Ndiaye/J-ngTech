@@ -9,8 +9,10 @@ use App\Http\Controllers\Admin\ProgrammeController;
 use App\Http\Controllers\Admin\SerieController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\CatalogueController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\ParcoursController;
 use App\Http\Middleware\EstAdmin;
 use App\Http\Middleware\SeulementVisiteur;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +38,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/moi', [CompteController::class, 'show'])->name('moi');
     Route::delete('/moi', [CompteController::class, 'destroy'])->name('moi.supprimer');
+
+    Route::get('/referentiel', [ParcoursController::class, 'referentiel'])->name('referentiel');
+    Route::get('/moi/parcours', [ParcoursController::class, 'show'])->name('parcours');
+    Route::put('/moi/parcours', [ParcoursController::class, 'update'])->name('parcours.modifier');
+    Route::get('/catalogue', CatalogueController::class)->name('catalogue');
 });
 
 // Administration : réservée à l'administrateur de la plateforme.

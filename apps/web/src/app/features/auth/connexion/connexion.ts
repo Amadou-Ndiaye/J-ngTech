@@ -35,7 +35,7 @@ export class Connexion {
     try {
       const { telephone, password } = this.formulaire.getRawValue();
       await this.auth.connecter(telephone, password);
-      await this.router.navigate(['/mon-compte']);
+      await this.router.navigate(['/catalogue']);
     } catch (erreur) {
       this.erreurs.set(lireErreursApi(erreur));
     } finally {

@@ -52,8 +52,15 @@ class StructureSeeder extends Seeder
             foreach ($donnees['niveaux'] as $code => $libelle) {
                 Niveau::updateOrCreate(
                     ['code' => $code],
-                    ['cycle_id' => $cycle->id, 'libelle' => $libelle, 'ordre' => $ordre++],
+                    [
+                        'cycle_id' => $cycle->id,
+                        'libelle' => $libelle,
+                        'ordre' => $ordre,
+                        // Supérieur, numérotation LMD : L1 = S1-S2, L2 = S3-S4… M2 = S9-S10.
+                        'premier_semestre' => $codeCycle === Cycle::SUPERIEUR ? 2 * $ordre - 1 : null,
+                    ],
                 );
+                $ordre++;
             }
         }
     }

@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Cycle;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class NiveauRequest extends FormRequest
 {
@@ -18,6 +20,7 @@ class NiveauRequest extends FormRequest
             ],
             'libelle' => ['required', 'string', 'max:100'],
             'ordre' => ['required', 'integer', 'between:1,50'],
+            'premier_semestre' => ['nullable', 'integer', 'between:1,11'],
         ];
     }
 
@@ -25,5 +28,28 @@ class NiveauRequest extends FormRequest
     public function messages(): array
     {
         return ['code.regex' => 'Le code ne peut contenir que des minuscules, chiffres et tirets.'];
+    }
+
+    /**
+     * Le premier semestre n'existe que dans le supérieur, où il est obligatoire.
+     *
+     * @return array<int, callable>
+     */
+    public function after(): array
+    {
+        return [function (Validator $validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $estSuperieur = Cycle::find($this->integer('cycle_id'))->code === Cycle::SUPERIEUR;
+
+            if ($estSuperieur && ! $this->filled('premier_semestre')) {
+                $validator->errors()->add('premier_semestre', 'Le premier semestre est obligatoire dans le supérieur.');
+            }
+            if (! $estSuperieur && $this->filled('premier_semestre')) {
+                $validator->errors()->add('premier_semestre', 'Les semestres ne concernent que le supérieur.');
+            }
+        }];
     }
 }

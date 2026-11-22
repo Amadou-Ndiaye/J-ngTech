@@ -105,6 +105,7 @@ class ReferentielsAdminTest extends AdminTestCase
             'code' => 'bts1',
             'libelle' => 'BTS 1re année',
             'ordre' => 10,
+            'premier_semestre' => 1,
         ])->assertCreated()->assertJsonPath('data.cycle.code', 'superieur');
 
         $this->postJson('/api/admin/niveaux', [
@@ -112,7 +113,27 @@ class ReferentielsAdminTest extends AdminTestCase
             'code' => 'BTS 2',
             'libelle' => 'BTS 2e année',
             'ordre' => 11,
+            'premier_semestre' => 3,
         ])->assertJsonValidationErrors('code');
+    }
+
+    public function test_premier_semestre_obligatoire_dans_le_superieur_seulement(): void
+    {
+        $superieur = Cycle::where('code', Cycle::SUPERIEUR)->first();
+        $moyen = Cycle::where('code', Cycle::MOYEN)->first();
+
+        $this->postJson('/api/admin/niveaux', ['cycle_id' => $superieur->id, 'code' => 'dut1', 'libelle' => 'DUT 1', 'ordre' => 12])
+            ->assertJsonValidationErrors(['premier_semestre' => 'Le premier semestre est obligatoire dans le supérieur.']);
+
+        $this->postJson('/api/admin/niveaux', ['cycle_id' => $moyen->id, 'code' => 'cm2', 'libelle' => 'X', 'ordre' => 9, 'premier_semestre' => 1])
+            ->assertJsonValidationErrors(['premier_semestre' => 'Les semestres ne concernent que le supérieur.']);
+    }
+
+    public function test_les_niveaux_du_superieur_suivent_la_numerotation_lmd(): void
+    {
+        $this->assertSame([1, 2], $this->niveau('l1')->semestres());
+        $this->assertSame([9, 10], $this->niveau('m2')->semestres());
+        $this->assertSame([], $this->niveau('3e')->semestres());
     }
 
     public function test_une_serie_supprimee_disparait(): void

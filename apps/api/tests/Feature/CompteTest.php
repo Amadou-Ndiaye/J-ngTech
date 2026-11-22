@@ -30,6 +30,7 @@ class CompteTest extends TestCase
                 'telephone' => $utilisateur->telephone,
                 'role' => 'apprenant',
                 'est_mineur' => true,
+                'a_un_parcours' => false,
             ]]);
     }
 

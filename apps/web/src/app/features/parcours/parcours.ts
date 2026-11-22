@@ -1,0 +1,105 @@
+/** Données de l'étape 3 telles que renvoyées par l'API. */
+
+export type CodeCycle = 'moyen' | 'secondaire' | 'superieur';
+
+export interface Niveau {
+  id: number;
+  cycle_id: number;
+  code: string;
+  libelle: string;
+  ordre: number;
+  /** Dans le supérieur, les 2 semestres du niveau (ex. L2 → [3, 4]). Vide sinon. */
+  semestres: number[];
+  cycle?: { id: number; code: CodeCycle; libelle: string };
+}
+
+export interface Cycle {
+  id: number;
+  code: CodeCycle;
+  libelle: string;
+  niveaux: Niveau[];
+}
+
+export interface Serie {
+  id: number;
+  code: string;
+  libelle: string;
+}
+
+export interface Etablissement {
+  id: number;
+  nom: string;
+  sigle: string | null;
+}
+
+export interface Filiere {
+  id: number;
+  etablissement_id: number;
+  libelle: string;
+  etablissement?: Etablissement;
+}
+
+/** Tous les choix possibles du formulaire « Mon parcours » (`GET /api/referentiel`). */
+export interface Referentiel {
+  cycles: Cycle[];
+  series: Serie[];
+  etablissements: Etablissement[];
+  filieres: Filiere[];
+}
+
+/** Valeurs envoyées à `PUT /api/moi/parcours`. */
+export interface ChoixParcours {
+  niveau_id: number;
+  serie_id: number | null;
+  filiere_id: number | null;
+  semestre: number | null;
+}
+
+/** Parcours enregistré (`GET /api/moi/parcours`). */
+export interface Parcours extends ChoixParcours {
+  niveau: Niveau & { cycle: { id: number; code: CodeCycle; libelle: string } };
+  serie: Serie | null;
+  filiere: (Filiere & { etablissement: Etablissement }) | null;
+}
+
+/** Une matière du catalogue de l'apprenant. */
+export interface MatiereCatalogue {
+  id: number;
+  matiere_id: number;
+  libelle: string;
+  credits: number | null;
+  /** Lycée : code de la série si la matière lui est propre, null si commune. */
+  serie: string | null;
+  /** Supérieur : vrai si propre à sa filière, faux si contenu général. */
+  specifique_filiere: boolean;
+}
+
+export interface Catalogue {
+  parcours: Parcours;
+  matieres: MatiereCatalogue[];
+}
+
+/** Nom court d'un établissement : son sigle s'il en a un. */
+export function nomCourt(etablissement: Etablissement): string {
+  return etablissement.sigle || etablissement.nom;
+}
+
+/** Résumé lisible d'un parcours, ex. « Licence 1 · Informatique (UCAD) · Semestre 1 ». */
+export function resumerParcours(parcours: Parcours): string {
+  const morceaux = [parcours.niveau.libelle];
+
+  if (parcours.serie) {
+    morceaux.push(`Série ${parcours.serie.code}`);
+  }
+  if (parcours.niveau.cycle.code === 'superieur') {
+    morceaux.push(
+      parcours.filiere
+        ? `${parcours.filiere.libelle} (${nomCourt(parcours.filiere.etablissement)})`
+        : 'Contenus généraux',
+    );
+  }
+  if (parcours.semestre) {
+    morceaux.push(`Semestre ${parcours.semestre}`);
+  }
+  return morceaux.join(' · ');
+}

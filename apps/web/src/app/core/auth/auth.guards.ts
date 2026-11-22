@@ -21,8 +21,17 @@ export const adminGuard: CanActivateFn = () => {
   return auth.estAdmin() ? true : inject(Router).createUrlTree(['/']);
 };
 
-/** Page réservée aux visiteurs (connexion, inscription) ; un apprenant connecté va sur son compte. */
+/** Page réservée aux visiteurs (connexion, inscription) ; un apprenant connecté va sur ses matières. */
 export const visiteurGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.estConnecte() ? inject(Router).createUrlTree(['/mon-compte']) : true;
+  return auth.estConnecte() ? inject(Router).createUrlTree(['/catalogue']) : true;
+};
+
+/** Page qui demande un parcours défini (le catalogue) ; sinon, direction « Mon parcours ». */
+export const parcoursGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  if (!auth.estConnecte()) {
+    return inject(Router).createUrlTree(['/connexion']);
+  }
+  return auth.aUnParcours() ? true : inject(Router).createUrlTree(['/mon-parcours']);
 };

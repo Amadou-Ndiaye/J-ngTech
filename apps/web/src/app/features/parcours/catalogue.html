@@ -1,0 +1,32 @@
+<section class="page">
+  <h1>Mes matières</h1>
+
+  @if (chargement()) {
+    <p role="status">Chargement…</p>
+  } @else if (erreur(); as message) {
+    <p class="alerte" role="alert">{{ message }}</p>
+  } @else if (catalogue(); as cat) {
+    <p>
+      Votre parcours : <strong>{{ resumerParcours(cat.parcours) }}</strong>.
+      <a routerLink="/mon-parcours">Modifier mon parcours</a>
+    </p>
+
+    @if (cat.matieres.length === 0) {
+      <p>
+        Aucune matière n'est encore disponible pour votre parcours. Les contenus sont ajoutés
+        progressivement : revenez bientôt.
+      </p>
+    } @else {
+      <ul class="matieres">
+        @for (matiere of cat.matieres; track matiere.id) {
+          <li class="matiere">
+            <h2>{{ matiere.libelle }}</h2>
+            @if (precision(matiere); as texte) {
+              <p class="precision">{{ texte }}</p>
+            }
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>

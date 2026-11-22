@@ -26,6 +26,8 @@ class UtilisateurResource extends JsonResource
             'telephone' => $this->telephone,
             'role' => $this->role,
             'est_mineur' => $this->est_mineur,
+            // Le front s'en sert pour envoyer l'apprenant définir son parcours.
+            'a_un_parcours' => $this->parcours()->exists(),
         ];
     }
 }

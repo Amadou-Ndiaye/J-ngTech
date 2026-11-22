@@ -6,6 +6,8 @@ export interface Utilisateur {
   telephone: string;
   role: 'apprenant' | 'admin';
   est_mineur: boolean;
+  /** Faux tant que l'apprenant n'a pas choisi son niveau (et sa série ou sa filière). */
+  a_un_parcours: boolean;
 }
 
 /** Données envoyées à `POST /api/inscription`. */

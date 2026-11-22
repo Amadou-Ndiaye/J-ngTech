@@ -8,10 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Niveau d'études : 6e, Terminale, Licence 1… */
-#[Fillable(['cycle_id', 'code', 'libelle', 'ordre'])]
+#[Fillable(['cycle_id', 'code', 'libelle', 'ordre', 'premier_semestre'])]
 class Niveau extends Model
 {
     protected $table = 'niveaux';
+
+    /** @var array<string, string> */
+    protected $casts = ['premier_semestre' => 'integer'];
 
     /** @return BelongsTo<Cycle, $this> */
     public function cycle(): BelongsTo
@@ -28,5 +31,20 @@ class Niveau extends Model
     public function estDuCycle(string $codeCycle): bool
     {
         return $this->cycle->code === $codeCycle;
+    }
+
+    /**
+     * Les 2 semestres du niveau dans le supérieur (ex. L2 → [3, 4]).
+     * Vide hors du supérieur.
+     *
+     * @return list<int>
+     */
+    public function semestres(): array
+    {
+        if ($this->premier_semestre === null) {
+            return [];
+        }
+
+        return [$this->premier_semestre, $this->premier_semestre + 1];
     }
 }

@@ -58,15 +58,30 @@ class ProgrammeAdminTest extends AdminTestCase
         ])->assertCreated()->assertJsonPath('data.serie.code', $serie->code);
     }
 
-    public function test_dans_le_superieur_filiere_et_semestre_obligatoires(): void
+    public function test_dans_le_superieur_le_semestre_est_obligatoire(): void
     {
         $this->postJson('/api/admin/programmes', [
             'matiere_id' => $this->maths->id,
             'niveau_id' => $this->niveau('l1')->id,
-        ])->assertJsonValidationErrors([
-            'filiere_id' => 'La filière est obligatoire dans le supérieur.',
-            'semestre' => 'Le semestre est obligatoire dans le supérieur.',
-        ]);
+        ])->assertJsonValidationErrors(['semestre' => 'Le semestre est obligatoire dans le supérieur.']);
+    }
+
+    public function test_le_semestre_doit_etre_celui_du_niveau(): void
+    {
+        $this->postJson('/api/admin/programmes', [
+            'matiere_id' => $this->maths->id,
+            'niveau_id' => $this->niveau('l2')->id,
+            'semestre' => 1,
+        ])->assertJsonValidationErrors(['semestre' => 'En Licence 2, le semestre est S3 ou S4.']);
+    }
+
+    public function test_un_contenu_general_du_superieur_sans_filiere(): void
+    {
+        $this->postJson('/api/admin/programmes', [
+            'matiere_id' => $this->maths->id,
+            'niveau_id' => $this->niveau('l1')->id,
+            'semestre' => 2,
+        ])->assertCreated()->assertJsonPath('data.filiere', null);
     }
 
     public function test_un_ec_du_superieur_avec_ses_credits(): void

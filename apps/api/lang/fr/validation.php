@@ -48,6 +48,7 @@ return [
         'filiere_id' => 'filière',
         'semestre' => 'semestre',
         'credits' => 'crédits',
+        'premier_semestre' => 'premier semestre',
         'telephone' => 'téléphone',
         'password' => 'mot de passe',
         'prenom' => 'prénom',

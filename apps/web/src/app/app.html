@@ -3,6 +3,9 @@
 
   <nav aria-label="Navigation principale">
     @if (auth.estConnecte()) {
+      <a routerLink="/catalogue" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        Mes matières
+      </a>
       @if (auth.estAdmin()) {
         <a routerLink="/admin" routerLinkActive="actif" ariaCurrentWhenActive="page">
           Administration

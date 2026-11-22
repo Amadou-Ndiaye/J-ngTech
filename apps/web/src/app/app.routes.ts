@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { adminGuard, connecteGuard, visiteurGuard } from './core/auth/auth.guards';
+import { adminGuard, connecteGuard, parcoursGuard, visiteurGuard } from './core/auth/auth.guards';
 
 // Chargement « paresseux » : le code d'une page n'est téléchargé que lorsqu'on la visite.
 export const routes: Routes = [
@@ -27,6 +27,18 @@ export const routes: Routes = [
     title: 'Mon compte – JàngTech',
     canActivate: [connecteGuard],
     loadComponent: () => import('./features/compte/mon-compte').then((m) => m.MonCompte),
+  },
+  {
+    path: 'mon-parcours',
+    title: 'Mon parcours – JàngTech',
+    canActivate: [connecteGuard],
+    loadComponent: () => import('./features/parcours/mon-parcours').then((m) => m.MonParcours),
+  },
+  {
+    path: 'catalogue',
+    title: 'Mes matières – JàngTech',
+    canActivate: [parcoursGuard],
+    loadComponent: () => import('./features/parcours/catalogue').then((m) => m.Catalogue),
   },
   {
     path: 'conditions-utilisation',

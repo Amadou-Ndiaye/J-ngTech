@@ -18,6 +18,8 @@ class NiveauResource extends JsonResource
             'code' => $this->code,
             'libelle' => $this->libelle,
             'ordre' => $this->ordre,
+            'premier_semestre' => $this->premier_semestre,
+            'semestres' => $this->semestres(),
             'cycle' => $this->whenLoaded('cycle', fn () => [
                 'id' => $this->cycle->id,
                 'code' => $this->cycle->code,

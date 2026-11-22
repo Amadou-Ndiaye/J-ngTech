@@ -18,7 +18,7 @@ import { Logo } from './logo';
           <app-logo class="pied__logo" [slogan]="true" [clair]="true" />
           <p>La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal.</p>
           <a class="pied__whatsapp" [href]="contact.whatsappLien" target="_blank" rel="noopener">
-            WhatsApp : {{ contact.whatsappAffiche }}
+            Écrire sur WhatsApp
             <span class="visuellement-cache">(nouvel onglet)</span>
           </a>
         </div>

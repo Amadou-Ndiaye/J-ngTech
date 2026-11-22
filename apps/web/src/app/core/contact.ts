@@ -1,6 +1,10 @@
-/** Coordonnées de contact affichées sur le site. */
+/**
+ * Coordonnées de contact du site.
+ *
+ * Le numéro n'est jamais affiché en clair sur le site : on montre seulement des liens
+ * « WhatsApp ». Il reste forcément dans l'adresse du lien (wa.me/…), comme sur tout site.
+ */
 export const CONTACT = {
-  whatsappAffiche: '77 588 71 04',
   whatsappLien: 'https://wa.me/221775887104',
 } as const;
 

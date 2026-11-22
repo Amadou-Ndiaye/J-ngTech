@@ -174,7 +174,7 @@ describe('Accueil', () => {
     expect(lien(page, 'Écrire sur WhatsApp')?.getAttribute('href')).toBe(
       'https://wa.me/221775887104',
     );
-    expect(page.textContent).toContain('77 588 71 04');
+    expect(page.textContent).not.toContain('77 588 71 04');
   });
 
   it('signale clairement les témoignages provisoires', async () => {

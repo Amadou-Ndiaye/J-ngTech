@@ -18,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
     'prenom',
     'nom',
     'telephone',
+    'email',
     'password',
     'est_mineur',
     'telephone_parent',
@@ -93,6 +94,12 @@ class User extends Authenticatable
         $fin = $this->abonnements()->actif()->max('fin');
 
         return $fin ? substr((string) $fin, 0, 10) : null;
+    }
+
+    /** Ce qui permet de reconnaître le compte : le téléphone, sinon l'e-mail. */
+    public function contact(): string
+    {
+        return $this->telephone ?? $this->email ?? '';
     }
 
     public function estAdmin(): bool

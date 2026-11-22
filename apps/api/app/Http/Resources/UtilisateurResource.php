@@ -24,6 +24,7 @@ class UtilisateurResource extends JsonResource
             'prenom' => $this->prenom,
             'nom' => $this->nom,
             'telephone' => $this->telephone,
+            'email' => $this->email,
             'role' => $this->role,
             'est_mineur' => $this->est_mineur,
             // Le front s'en sert pour envoyer l'apprenant définir son parcours.

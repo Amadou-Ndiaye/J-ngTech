@@ -50,7 +50,7 @@ class AbonnementController extends RessourceAdminController
             'id' => $element->id,
             'user_id' => $element->user_id,
             'utilisateur' => $element->user
-                ? "{$element->user->prenom} {$element->user->nom} ({$element->user->telephone})"
+                ? "{$element->user->prenom} {$element->user->nom} ({$element->user->contact()})"
                 : 'Compte supprimé',
             'formule' => $element->formule,
             'debut' => $element->debut->toDateString(),

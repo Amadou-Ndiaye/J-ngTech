@@ -42,6 +42,7 @@ function apprenant(aUnParcours: boolean): Utilisateur {
     prenom: 'Fatou',
     nom: 'Diop',
     telephone: '770000003',
+    email: null,
     role: 'apprenant',
     est_mineur: false,
     a_un_parcours: aUnParcours,

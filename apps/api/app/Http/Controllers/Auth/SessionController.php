@@ -17,12 +17,10 @@ class SessionController extends Controller
 {
     public function store(ConnexionRequest $request): UtilisateurResource
     {
-        $identifiants = $request->only('telephone', 'password');
-
-        if (! Auth::guard('web')->attempt($identifiants)) {
-            // Message volontairement vague : on ne révèle pas si le numéro existe.
+        if (! Auth::guard('web')->attempt($request->identifiants())) {
+            // Message volontairement vague : on ne révèle pas si le compte existe.
             throw ValidationException::withMessages([
-                'telephone' => 'Numéro de téléphone ou mot de passe incorrect.',
+                'identifiant' => 'Identifiant ou mot de passe incorrect.',
             ]);
         }
 

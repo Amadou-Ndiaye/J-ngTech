@@ -14,7 +14,7 @@ class SecuriteTest extends TestCase
     public function test_connexion_sans_session_refusee_proprement(): void
     {
         // Pas d'en-tête Referer : la requête ne vient pas du site, Sanctum n'ouvre pas de session.
-        $this->postJson('/api/connexion', ['telephone' => '770000001', 'password' => 'x'])
+        $this->postJson('/api/connexion', ['identifiant' => '770000001', 'password' => 'x'])
             ->assertForbidden()
             ->assertJsonPath('message', 'Requête refusée : utilisez le site JàngTech.');
 

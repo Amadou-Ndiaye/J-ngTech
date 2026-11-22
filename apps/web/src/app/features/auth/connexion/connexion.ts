@@ -16,7 +16,7 @@ export class Connexion {
   private readonly router = inject(Router);
 
   protected readonly formulaire = inject(FormBuilder).nonNullable.group({
-    telephone: ['', Validators.required],
+    identifiant: ['', Validators.required],
     password: ['', Validators.required],
   });
 
@@ -33,8 +33,8 @@ export class Connexion {
     this.erreurs.set({ champs: {}, general: null });
 
     try {
-      const { telephone, password } = this.formulaire.getRawValue();
-      await this.auth.connecter(telephone, password);
+      const { identifiant, password } = this.formulaire.getRawValue();
+      await this.auth.connecter(identifiant, password);
       await this.router.navigate([this.auth.pageDArrivee()]);
     } catch (erreur) {
       this.erreurs.set(lireErreursApi(erreur));
@@ -43,7 +43,7 @@ export class Connexion {
     }
   }
 
-  protected afficherErreurLocale(champ: 'telephone' | 'password'): boolean {
+  protected afficherErreurLocale(champ: 'identifiant' | 'password'): boolean {
     const controle = this.formulaire.controls[champ];
     return controle.invalid && controle.touched;
   }

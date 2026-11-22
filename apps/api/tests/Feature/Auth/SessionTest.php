@@ -21,11 +21,31 @@ class SessionTest extends TestCase
         $utilisateur = User::factory()->create(['telephone' => '+221771234567']);
 
         $this->postJson('/api/connexion', [
-            'telephone' => '77 123 45 67',
+            'identifiant' => '77 123 45 67',
             'password' => 'motdepasse1',
         ])->assertOk()->assertJsonPath('data.id', $utilisateur->id);
 
         $this->assertAuthenticatedAs($utilisateur, 'web');
+    }
+
+    public function test_connexion_avec_l_e_mail_quelle_que_soit_la_casse(): void
+    {
+        $utilisateur = User::factory()->create(['telephone' => null, 'email' => 'awa@exemple.com']);
+
+        $this->postJson('/api/connexion', [
+            'identifiant' => ' Awa@Exemple.com ',
+            'password' => 'motdepasse1',
+        ])->assertOk()->assertJsonPath('data.id', $utilisateur->id);
+
+        $this->assertAuthenticatedAs($utilisateur, 'web');
+    }
+
+    public function test_un_e_mail_inconnu_donne_le_meme_message(): void
+    {
+        $this->postJson('/api/connexion', [
+            'identifiant' => 'personne@exemple.com',
+            'password' => 'motdepasse1',
+        ])->assertJsonValidationErrors(['identifiant' => 'Identifiant ou mot de passe incorrect.']);
     }
 
     public function test_connexion_refusee_avec_un_mauvais_mot_de_passe(): void
@@ -33,10 +53,10 @@ class SessionTest extends TestCase
         User::factory()->create(['telephone' => '+221771234567']);
 
         $this->postJson('/api/connexion', [
-            'telephone' => '771234567',
+            'identifiant' => '771234567',
             'password' => 'mauvais1',
         ])->assertJsonValidationErrors([
-            'telephone' => 'Numéro de téléphone ou mot de passe incorrect.',
+            'identifiant' => 'Identifiant ou mot de passe incorrect.',
         ]);
 
         $this->assertGuest('web');
@@ -45,17 +65,17 @@ class SessionTest extends TestCase
     public function test_le_meme_message_si_le_numero_n_existe_pas(): void
     {
         $this->postJson('/api/connexion', [
-            'telephone' => '771234567',
+            'identifiant' => '771234567',
             'password' => 'motdepasse1',
         ])->assertJsonValidationErrors([
-            'telephone' => 'Numéro de téléphone ou mot de passe incorrect.',
+            'identifiant' => 'Identifiant ou mot de passe incorrect.',
         ]);
     }
 
     public function test_bloque_apres_5_tentatives_en_une_minute(): void
     {
         User::factory()->create(['telephone' => '+221771234567']);
-        $tentative = ['telephone' => '771234567', 'password' => 'mauvais1'];
+        $tentative = ['identifiant' => '771234567', 'password' => 'mauvais1'];
 
         for ($i = 0; $i < 5; $i++) {
             $this->postJson('/api/connexion', $tentative)->assertUnprocessable();
@@ -70,7 +90,7 @@ class SessionTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $this->postJson('/api/connexion', ['telephone' => '771234567', 'password' => 'motdepasse1'])
+        $this->postJson('/api/connexion', ['identifiant' => '771234567', 'password' => 'motdepasse1'])
             ->assertStatus(409)
             ->assertJsonPath('message', 'Vous êtes déjà connecté.');
 

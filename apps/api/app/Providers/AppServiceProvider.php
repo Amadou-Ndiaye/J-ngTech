@@ -29,9 +29,9 @@ class AppServiceProvider extends ServiceProvider
             'message' => 'Trop de tentatives. Réessayez dans une minute.',
         ], 429);
 
-        // 5 tentatives de connexion par minute, par numéro et par adresse IP.
+        // 5 tentatives de connexion par minute, par identifiant (téléphone ou e-mail) et par adresse IP.
         RateLimiter::for('connexion', fn (Request $request) => Limit::perMinute(5)
-            ->by($request->string('telephone')->lower().'|'.$request->ip())
+            ->by($request->string('identifiant')->trim()->lower().'|'.$request->ip())
             ->response($tropDeTentatives));
 
         // 10 inscriptions par heure par adresse IP.

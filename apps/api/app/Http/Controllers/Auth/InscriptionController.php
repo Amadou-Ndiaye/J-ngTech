@@ -22,7 +22,8 @@ class InscriptionController extends Controller
         $utilisateur = User::create([
             'prenom' => $donnees['prenom'],
             'nom' => $donnees['nom'],
-            'telephone' => $donnees['telephone'],
+            'telephone' => $donnees['telephone'] ?? null,
+            'email' => $donnees['email'] ?? null,
             'password' => $donnees['password'],
             'est_mineur' => $estMineur,
             'telephone_parent' => $estMineur ? $donnees['telephone_parent'] : null,

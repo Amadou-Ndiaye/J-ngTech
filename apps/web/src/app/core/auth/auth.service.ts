@@ -52,10 +52,11 @@ export class AuthService {
     this.utilisateurCourant.set(reponse.data);
   }
 
-  async connecter(telephone: string, password: string): Promise<void> {
+  /** `identifiant` : numéro de téléphone ou adresse e-mail. */
+  async connecter(identifiant: string, password: string): Promise<void> {
     await this.preparerProtectionCsrf();
     const reponse = await firstValueFrom(
-      this.http.post<ReponseUtilisateur>('/api/connexion', { telephone, password }),
+      this.http.post<ReponseUtilisateur>('/api/connexion', { identifiant, password }),
     );
     this.utilisateurCourant.set(reponse.data);
   }

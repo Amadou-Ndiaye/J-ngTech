@@ -49,6 +49,8 @@ class UtilisateurController extends Controller
             'id' => $u->id,
             'nom_complet' => "{$u->prenom} {$u->nom}",
             'telephone' => $u->telephone,
+            'email' => $u->email,
+            'contact' => $u->contact(),
             'role' => $u->role,
             'est_mineur' => $u->est_mineur,
             'parcours' => $parcours

@@ -27,6 +27,7 @@ class CompteTest extends TestCase
                 'id' => $utilisateur->id,
                 'prenom' => $utilisateur->prenom,
                 'nom' => $utilisateur->nom,
+                'email' => null,
                 'telephone' => $utilisateur->telephone,
                 'role' => 'apprenant',
                 'est_mineur' => true,

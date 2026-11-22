@@ -138,6 +138,17 @@ class ContenusAdminTest extends AdminTestCase
             ->assertJsonValidationErrors('nouveau_mot_de_passe');
     }
 
+    public function test_la_liste_des_utilisateurs_donne_le_telephone_ou_l_e_mail(): void
+    {
+        User::factory()->create(['telephone' => '+221771112233']);
+        User::factory()->create(['telephone' => null, 'email' => 'awa@exemple.com']);
+
+        $contacts = collect($this->getJson('/api/admin/utilisateurs')->assertOk()->json('data'))->pluck('contact');
+
+        $this->assertContains('+221771112233', $contacts);
+        $this->assertContains('awa@exemple.com', $contacts);
+    }
+
     public function test_statistiques_simples(): void
     {
         User::factory()->count(2)->create();

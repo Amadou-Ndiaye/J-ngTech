@@ -32,7 +32,7 @@ export class Premium {
   protected readonly lienPremium = computed(() => {
     const u = this.auth.utilisateur();
     const action = this.auth.premiumJusquAu() ? 'prolonger mon' : 'passer au';
-    const compte = u ? ` Mon compte : ${u.prenom} ${u.nom}, ${u.telephone}.` : '';
+    const compte = u ? ` Mon compte : ${u.prenom} ${u.nom}, ${u.telephone ?? u.email}.` : '';
     return lienWhatsappAvecMessage(`Bonjour, je souhaite ${action} Premium JàngTech.${compte}`);
   });
 

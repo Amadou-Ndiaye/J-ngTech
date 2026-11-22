@@ -337,7 +337,8 @@ export const UTILISATEURS: ConfigRessource = {
   nomElement: (u) => texte(u, 'nom_complet'),
   colonnes: [
     { libelle: 'Nom', valeur: (u) => texte(u, 'nom_complet') },
-    { libelle: 'Téléphone', valeur: (u) => texte(u, 'telephone') },
+    // Téléphone, ou e-mail pour un compte créé sans téléphone.
+    { libelle: 'Contact', valeur: (u) => texte(u, 'contact') },
     { libelle: 'Statut', valeur: (u) => (u['est_mineur'] ? 'Mineur' : 'Majeur') },
     { libelle: 'Parcours', valeur: (u) => texte(u, 'parcours') || '—' },
     { libelle: 'Premium jusqu’au', valeur: (u) => texte(u, 'premium_jusqu_au') || '—' },
@@ -377,7 +378,7 @@ export const ABONNEMENTS: ConfigRessource = {
       obligatoire: true,
       options: {
         endpoint: 'utilisateurs',
-        libelle: (u) => `${texte(u, 'nom_complet')} (${texte(u, 'telephone')})`,
+        libelle: (u) => `${texte(u, 'nom_complet')} (${texte(u, 'contact')})`,
       },
     },
     {

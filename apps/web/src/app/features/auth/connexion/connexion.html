@@ -7,22 +7,23 @@
 
   <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="seConnecter()" novalidate>
     <div class="champ">
-      <label for="telephone">Numéro de téléphone</label>
+      <label for="identifiant">Téléphone ou adresse e-mail</label>
       <input
-        id="telephone"
-        type="tel"
-        inputmode="tel"
-        autocomplete="tel"
-        formControlName="telephone"
-        placeholder="77 123 45 67"
-        [attr.aria-invalid]="afficherErreurLocale('telephone') || !!erreurs().champs['telephone']"
-        aria-describedby="telephone-erreur"
+        id="identifiant"
+        type="text"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        formControlName="identifiant"
+        [attr.aria-invalid]="afficherErreurLocale('identifiant') || !!erreurs().champs['identifiant']"
+        aria-describedby="identifiant-aide identifiant-erreur"
       />
-      <p id="telephone-erreur" class="erreur">
-        @if (afficherErreurLocale('telephone')) {
-          Saisissez votre numéro de téléphone.
+      <p id="identifiant-aide" class="aide">Celui que vous avez choisi en créant votre compte.</p>
+      <p id="identifiant-erreur" class="erreur">
+        @if (afficherErreurLocale('identifiant')) {
+          Saisissez votre numéro de téléphone ou votre adresse e-mail.
         } @else {
-          {{ erreurs().champs['telephone'] }}
+          {{ erreurs().champs['identifiant'] }}
         }
       </p>
     </div>

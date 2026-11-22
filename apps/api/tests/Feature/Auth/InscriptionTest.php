@@ -124,4 +124,48 @@ class InscriptionTest extends TestCase
 
         $this->assertSame(User::ROLE_APPRENANT, User::first()->role);
     }
+
+    public function test_inscription_avec_un_e_mail_sans_telephone(): void
+    {
+        $donnees = $this->donnees(['email' => '  Awa.Diop@Exemple.com ']);
+        unset($donnees['telephone']);
+
+        $this->postJson('/api/inscription', $donnees)
+            ->assertCreated()
+            ->assertJsonPath('data.email', 'awa.diop@exemple.com')
+            ->assertJsonPath('data.telephone', null);
+
+        $this->assertAuthenticated('web');
+    }
+
+    public function test_un_champ_telephone_vide_est_ignore_si_l_e_mail_est_donne(): void
+    {
+        $this->postJson('/api/inscription', $this->donnees(['telephone' => '', 'email' => 'awa@exemple.com']))
+            ->assertCreated();
+    }
+
+    public function test_il_faut_un_telephone_ou_un_e_mail(): void
+    {
+        $donnees = $this->donnees();
+        unset($donnees['telephone']);
+
+        $this->postJson('/api/inscription', $donnees)->assertJsonValidationErrors([
+            'telephone' => 'Saisissez votre numéro de téléphone ou votre adresse e-mail.',
+            'email' => 'Saisissez votre adresse e-mail ou votre numéro de téléphone.',
+        ]);
+    }
+
+    public function test_un_e_mail_invalide_est_refuse(): void
+    {
+        $this->postJson('/api/inscription', $this->donnees(['telephone' => '', 'email' => 'awa@']))
+            ->assertJsonValidationErrors(['email' => 'Saisissez une adresse e-mail valide (ex. awa@exemple.com).']);
+    }
+
+    public function test_un_e_mail_deja_utilise_est_refuse_quelle_que_soit_la_casse(): void
+    {
+        User::factory()->create(['email' => 'awa@exemple.com']);
+
+        $this->postJson('/api/inscription', $this->donnees(['telephone' => '', 'email' => 'AWA@exemple.com']))
+            ->assertJsonValidationErrors(['email' => 'Un compte existe déjà avec cette adresse e-mail.']);
+    }
 }

@@ -23,7 +23,10 @@ import { RouterLink } from '@angular/router';
 
       <h2>Les données que nous gardons</h2>
       <ul>
-        <li>votre numéro de téléphone, votre prénom et votre nom ;</li>
+        <li>
+          votre numéro de téléphone ou votre adresse e-mail (celui que vous avez choisi pour vous
+          connecter), votre prénom et votre nom ;
+        </li>
         <li>si vous êtes mineur ou majeur (nous ne demandons pas votre date de naissance) ;</li>
         <li>pour un mineur : le numéro d'un parent ou tuteur et la date de son accord ;</li>
         <li>votre parcours : cycle, niveau, série ou filière, semestre ;</li>
@@ -54,8 +57,8 @@ import { RouterLink } from '@angular/router';
         </li>
       </ul>
       <p>
-        Pour corriger votre nom ou votre numéro, contactez l'équipe JàngTech (adresse de contact à
-        compléter).
+        Pour corriger votre nom, votre numéro ou votre adresse e-mail, contactez l'équipe JàngTech
+        (adresse de contact à compléter).
       </p>
 
       <h2>À préciser avant le lancement</h2>

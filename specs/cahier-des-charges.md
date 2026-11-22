@@ -173,7 +173,7 @@ Principe : JàngTech est une plateforme d'apprentissage autonome. Tous les utili
 
 ### A. Apprenant (collégien, lycéen, étudiant)
 
-- S'inscrire et se connecter avec son numéro de téléphone et un mot de passe.
+- S'inscrire et se connecter avec son numéro de téléphone **ou** son adresse e-mail (au choix), et un mot de passe. (Décision du 22/11/2026, prompt master.)
 - Définir son parcours : cycle, niveau, puis série (lycée) ou établissement, filière et semestre (supérieur).
 - Modifier son parcours (exemple : passage en classe supérieure).
 - Consulter le catalogue adapté à son parcours.
@@ -271,7 +271,7 @@ Principe : la version gratuite doit être réellement utile ; le Premium apporte
 - Front-end : Angular (standalone, SCSS), conçu mobile-first.
 - Back-end : API REST Laravel.
 - Base de données : MySQL.
-- Authentification : Laravel Sanctum, connexion par numéro de téléphone et mot de passe.
+- Authentification : Laravel Sanctum, connexion par numéro de téléphone ou adresse e-mail, et mot de passe.
 
 ### B. Organisation du code
 
@@ -292,6 +292,7 @@ Le dépôt Minka-Tech est dédié à JàngTech (monorepo) :
 ### D. Décisions reportées
 
 - Vérification du numéro de téléphone par SMS : après le MVP. Au MVP, le numéro n'est pas vérifié ; la réinitialisation d'un mot de passe oublié est faite par l'administrateur.
+- Vérification de l'adresse e-mail et « mot de passe oublié » par e-mail : après le MVP (aucun service d'envoi d'e-mails n'est configuré). Au MVP, l'adresse n'est pas vérifiée.
 - Hébergement : à définir.
 - Fournisseur de SMS : à définir.
 
@@ -311,7 +312,7 @@ Avertissement : les points juridiques de cette section sont à vérifier auprès
 
 ### B. Données collectées (minimum nécessaire)
 
-- Numéro de téléphone, prénom, nom.
+- Numéro de téléphone **ou** adresse e-mail (au choix de l'apprenant), prénom, nom.
 - Statut mineur ou majeur (pas de date de naissance).
 - Parcours académique.
 - Résultats et progression.

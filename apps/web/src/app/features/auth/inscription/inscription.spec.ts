@@ -42,7 +42,7 @@ describe('Inscription', () => {
     saisir('telephone', '77 123 45 67');
     saisir('password', 'motdepasse1');
     saisir('password_confirmation', 'motdepasse1');
-    cocher('input[type="radio"]'); // Premier choix : majeur.
+    cocher('input[formControlName="est_mineur"]'); // Premier choix : majeur.
     cocher('input[formControlName="cgu_acceptees"]');
   }
 
@@ -58,7 +58,7 @@ describe('Inscription', () => {
     expect(element.querySelector('#telephone_parent')).toBeNull();
 
     // Deuxième choix : mineur.
-    element.querySelectorAll<HTMLInputElement>('input[type="radio"]')[1].click();
+    element.querySelectorAll<HTMLInputElement>('input[formControlName="est_mineur"]')[1].click();
     await fixture.whenStable();
 
     expect(element.querySelector('#telephone_parent')).not.toBeNull();
@@ -87,5 +87,36 @@ describe('Inscription', () => {
       est_mineur: false,
       cgu_acceptees: true,
     });
+  });
+
+  it("permet de s'inscrire avec une adresse e-mail à la place du téléphone", async () => {
+    remplirMajeur();
+    element.querySelectorAll<HTMLInputElement>('input[formControlName="mode"]')[1].click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('#telephone')).toBeNull();
+    saisir('email', ' awa@exemple.com ');
+    await envoyer();
+
+    expect(inscrire).toHaveBeenCalledWith({
+      prenom: 'Awa',
+      nom: 'Diop',
+      email: 'awa@exemple.com',
+      password: 'motdepasse1',
+      password_confirmation: 'motdepasse1',
+      est_mineur: false,
+      cgu_acceptees: true,
+    });
+  });
+
+  it('refuse une adresse e-mail invalide', async () => {
+    remplirMajeur();
+    element.querySelectorAll<HTMLInputElement>('input[formControlName="mode"]')[1].click();
+    await fixture.whenStable();
+    saisir('email', 'awa@');
+    await envoyer();
+
+    expect(inscrire).not.toHaveBeenCalled();
+    expect(element.textContent).toContain('Saisissez une adresse e-mail valide');
   });
 });

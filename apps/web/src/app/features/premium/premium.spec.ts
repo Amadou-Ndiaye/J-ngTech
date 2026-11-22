@@ -12,6 +12,7 @@ const ELEVE: Utilisateur = {
   prenom: 'Awa',
   nom: 'Diop',
   telephone: '+221770000001',
+  email: null,
   role: 'apprenant',
   est_mineur: false,
   a_un_parcours: true,

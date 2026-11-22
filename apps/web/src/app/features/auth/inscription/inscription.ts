@@ -11,7 +11,9 @@ import { motDePasseSolide, telephoneSenegal } from '../../../core/validation/val
 type Champ =
   | 'prenom'
   | 'nom'
+  | 'mode'
   | 'telephone'
+  | 'email'
   | 'password'
   | 'password_confirmation'
   | 'est_mineur'
@@ -23,9 +25,15 @@ type Champ =
 const MESSAGES: Record<Champ, Record<string, string>> = {
   prenom: { required: 'Saisissez votre prénom.' },
   nom: { required: 'Saisissez votre nom.' },
+  mode: { required: 'Choisissez téléphone ou e-mail.' },
   telephone: {
     required: 'Saisissez votre numéro de téléphone.',
     telephoneSenegal: 'Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).',
+  },
+  email: {
+    required: 'Saisissez votre adresse e-mail.',
+    email: 'Saisissez une adresse e-mail valide (ex. awa@exemple.com).',
+    maxlength: "L'adresse e-mail est trop longue.",
   },
   password: {
     required: 'Choisissez un mot de passe.',
@@ -41,6 +49,8 @@ const MESSAGES: Record<Champ, Record<string, string>> = {
   cgu_acceptees: { required: "Vous devez accepter les conditions d'utilisation." },
 };
 
+type ModeInscription = 'telephone' | 'email';
+
 @Component({
   selector: 'app-inscription',
   imports: [ReactiveFormsModule, RouterLink],
@@ -55,7 +65,10 @@ export class Inscription {
   protected readonly formulaire = this.fb.group({
     prenom: ['', Validators.required],
     nom: ['', Validators.required],
+    // L'apprenant crée son compte avec son téléphone OU son adresse e-mail.
+    mode: ['telephone' as ModeInscription, Validators.required],
     telephone: ['', [Validators.required, telephoneSenegal]],
+    email: [''],
     password: ['', [Validators.required, motDePasseSolide]],
     password_confirmation: ['', Validators.required],
     // null tant que l'apprenant n'a pas choisi : on l'oblige à répondre.
@@ -69,6 +82,10 @@ export class Inscription {
     initialValue: null,
   });
 
+  protected readonly mode = toSignal(this.formulaire.controls.mode.valueChanges, {
+    initialValue: 'telephone' as ModeInscription,
+  });
+
   protected readonly envoiEnCours = signal(false);
   protected readonly erreurs = signal<ErreursFormulaire>({ champs: {}, general: null });
 
@@ -77,6 +94,11 @@ export class Inscription {
     this.formulaire.controls.est_mineur.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((mineur) => this.adapterChampsParent(mineur === true));
+
+    // Seul le champ choisi (téléphone ou e-mail) est obligatoire.
+    this.formulaire.controls.mode.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe((mode) => this.adapterIdentifiant(mode));
   }
 
   protected async creerCompte(): Promise<void> {
@@ -108,6 +130,21 @@ export class Inscription {
     return this.erreurs().champs[champ] ?? null;
   }
 
+  private adapterIdentifiant(mode: ModeInscription): void {
+    const { telephone, email } = this.formulaire.controls;
+    const [actif, inactif] = mode === 'email' ? [email, telephone] : [telephone, email];
+
+    actif.setValidators(
+      mode === 'email'
+        ? [Validators.required, Validators.email, Validators.maxLength(191)]
+        : [Validators.required, telephoneSenegal],
+    );
+    inactif.clearValidators();
+    inactif.reset('');
+    telephone.updateValueAndValidity();
+    email.updateValueAndValidity();
+  }
+
   private adapterChampsParent(mineur: boolean): void {
     const { telephone_parent, accord_parental } = this.formulaire.controls;
 
@@ -132,7 +169,9 @@ export class Inscription {
     return {
       prenom: valeurs.prenom.trim(),
       nom: valeurs.nom.trim(),
-      telephone: valeurs.telephone,
+      ...(valeurs.mode === 'email'
+        ? { email: valeurs.email.trim() }
+        : { telephone: valeurs.telephone }),
       password: valeurs.password,
       password_confirmation: valeurs.password_confirmation,
       est_mineur: mineur,

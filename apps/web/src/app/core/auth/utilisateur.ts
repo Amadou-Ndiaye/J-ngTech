@@ -3,7 +3,9 @@ export interface Utilisateur {
   id: number;
   prenom: string;
   nom: string;
-  telephone: string;
+  /** Téléphone ou e-mail : au moins l'un des deux (l'apprenant choisit à l'inscription). */
+  telephone: string | null;
+  email: string | null;
   role: 'apprenant' | 'admin';
   est_mineur: boolean;
   /** Faux tant que l'apprenant n'a pas choisi son niveau (et sa série ou sa filière). */
@@ -16,7 +18,9 @@ export interface Utilisateur {
 export interface DonneesInscription {
   prenom: string;
   nom: string;
-  telephone: string;
+  /** L'un OU l'autre, selon le choix de l'apprenant. */
+  telephone?: string;
+  email?: string;
   password: string;
   password_confirmation: string;
   est_mineur: boolean;

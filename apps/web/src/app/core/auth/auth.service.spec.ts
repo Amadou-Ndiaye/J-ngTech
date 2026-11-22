@@ -10,6 +10,7 @@ const AWA: Utilisateur = {
   prenom: 'Awa',
   nom: 'Diop',
   telephone: '+221771234567',
+  email: null,
   role: 'apprenant',
   est_mineur: false,
   a_un_parcours: false,
@@ -65,7 +66,7 @@ describe('AuthService', () => {
 
     const requete = http.expectOne('/api/connexion');
     expect(requete.request.method).toBe('POST');
-    expect(requete.request.body).toEqual({ telephone: '771234567', password: 'motdepasse1' });
+    expect(requete.request.body).toEqual({ identifiant: '771234567', password: 'motdepasse1' });
     requete.flush({ data: AWA });
     await connexion;
 
@@ -80,7 +81,7 @@ describe('AuthService', () => {
     http
       .expectOne('/api/connexion')
       .flush(
-        { errors: { telephone: ['Incorrect'] } },
+        { errors: { identifiant: ['Incorrect'] } },
         { status: 422, statusText: 'Unprocessable' },
       );
 

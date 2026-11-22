@@ -3,8 +3,11 @@ pre-commit:
   commands:
     lint:
       glob: '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}'
+      exclude: 'apps/api/**'
       run: pnpm exec oxlint {staged_files}
     format:
       glob: '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,md,yml,yaml}'
+      # L'API Laravel a son propre formateur (Pint) et Composer gère ses fichiers JSON.
+      exclude: 'apps/api/**'
       run: pnpm exec oxfmt {staged_files}
       stage_fixed: true

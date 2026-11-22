@@ -32,7 +32,7 @@ Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /uni
 
 ## En attente du porteur de projet
 
-- La suite du cahier des charges (le texte reçu s'arrête à « D. Présentation des cours »).
+- La suite du cahier des charges n'a jamais été reçue : remplacée par `specs/proposition-suite-refonte.md` (validée le 22/11).
 - Les photos : à copier dans `apps/web/public/images/` (non trouvées le 22/11).
 - Le prix du Premium en FCFA.
 - Les vrais témoignages (avec accord, et accord parental pour un mineur).

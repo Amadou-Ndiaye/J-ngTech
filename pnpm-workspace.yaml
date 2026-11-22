@@ -1,5 +1,7 @@
 packages:
   - apps/*
+  # apps/api est l'API Laravel (PHP) : ses dépendances sont gérées par Composer, pas par pnpm.
+  - '!apps/api'
   - packages/*
   - tools/*
 

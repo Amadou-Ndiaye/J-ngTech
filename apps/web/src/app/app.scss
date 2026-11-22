@@ -1,36 +1,184 @@
+/* Menu principal : blanc, collé en haut de l'écran, déroulant sur téléphone. */
+
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: var(--couleur-principale);
+  border-radius: var(--rayon);
+}
+
+.lien-evitement:focus {
+  top: 0.5rem;
+}
+
 .entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(255 255 255 / 96%);
+  border-bottom: 1px solid #e6ece8;
+  box-shadow: 0 2px 12px rgb(11 93 59 / 6%);
+}
+
+.entete__barre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--couleur-principale);
-  color: #ffffff;
-}
-
-.entete a {
-  color: #ffffff;
-  text-decoration: none;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0.5rem 1rem;
 }
 
 .logo {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--couleur-texte);
+  text-decoration: none;
+}
+
+.logo__marque {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0b5d3b, #138a57);
+  border-radius: 0.625rem;
+}
+
+.logo__accent {
+  color: var(--couleur-principale);
+}
+
+.burger {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--couleur-texte);
+  background: transparent;
+  border: 1px solid #d5ddd8;
+  border-radius: 0.625rem;
+  cursor: pointer;
+}
+
+.burger svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Téléphone : menu caché tant qu'on n'a pas touché le bouton. */
+.menu {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.menu--ouvert {
+  display: flex;
+}
+
+.menu__liens {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu__liens a,
+.lien-connexion {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.menu__liens a:hover,
+.lien-connexion:hover {
+  color: var(--couleur-principale);
+  background: #eef7f1;
+}
+
+.menu__liens a.actif {
+  color: var(--couleur-principale);
   font-weight: 700;
 }
 
-nav {
-  display: flex;
-  gap: 1rem;
+.menu__actions {
+  display: grid;
+  gap: 0.5rem;
 }
 
-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+.lien-connexion {
+  justify-content: center;
+  border: 1px solid #d5ddd8;
 }
 
-nav a:hover,
-nav a.actif {
-  text-decoration: underline;
+.bouton-deconnexion {
+  font: inherit;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--couleur-danger);
+    background: #fdecea;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+/* Grand écran : liens au centre, boutons à droite, pas de bouton « menu ». */
+@media (min-width: 60rem) {
+  .burger {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    flex: 1;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 2rem;
+  }
+
+  .menu__liens {
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+
+  .menu__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .lien-connexion {
+    border: 0;
+  }
+}
+
+main:focus {
+  outline: none;
 }

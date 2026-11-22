@@ -1,82 +1,130 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { httpResource } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { ApiStatusService } from '../../core/api/api-status.service';
+import { AuthService } from '../../core/auth/auth.service';
+import { AccueilBanniere } from './accueil-banniere';
 
-type EtatApi = 'chargement' | 'ok' | 'base-indisponible' | 'api-indisponible';
+type Couleur = 'vert' | 'bleu' | 'orange' | 'violet';
+
+/** Réponse de `GET /api/chiffres`. */
+interface ChiffresAccueil {
+  niveaux: number;
+  matieres: number;
+  lecons: number;
+  exercices: number;
+}
+
+function libelle(nombre: number, singulier: string, pluriel: string): string {
+  return nombre > 1 ? pluriel : singulier;
+}
 
 /**
- * Page d'accueil provisoire (étape 0).
- * Elle sert à vérifier que le front Angular communique avec l'API Laravel.
+ * Page d'accueil.
+ * Visiteur : présentation de JàngTech et invitation à créer un compte.
+ * Apprenant connecté : accès direct à ses matières (ou au choix du parcours).
  */
 @Component({
   selector: 'app-accueil',
+  imports: [RouterLink, NgTemplateOutlet, AccueilBanniere],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section class="accueil">
-      <h2>Bienvenue sur JàngTech</h2>
-      <p>Plateforme d'apprentissage pour les collégiens, lycéens et étudiants du Sénégal.</p>
-
-      <div class="statut" role="status" aria-live="polite" [class]="'statut--' + etat()">
-        @switch (etat()) {
-          @case ('chargement') {
-            Vérification de la connexion à l'API…
-          }
-          @case ('ok') {
-            ✅ L'API et la base de données répondent.
-          }
-          @case ('base-indisponible') {
-            ⚠️ L'API répond, mais la base de données est inaccessible.
-          }
-          @case ('api-indisponible') {
-            ❌ L'API ne répond pas.
-          }
-        }
-      </div>
-    </section>
-  `,
-  styles: `
-    .accueil {
-      max-width: 40rem;
-      margin-inline: auto;
-      padding: 1rem;
-    }
-
-    .statut {
-      margin-top: 1.5rem;
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      border: 1px solid currentColor;
-    }
-
-    .statut--ok {
-      color: #1b5e20;
-      background: #e8f5e9;
-    }
-
-    .statut--base-indisponible {
-      color: #7a4100;
-      background: #fff3e0;
-    }
-
-    .statut--api-indisponible {
-      color: #b71c1c;
-      background: #ffebee;
-    }
-  `,
+  templateUrl: './accueil.html',
+  styleUrl: './accueil.scss',
 })
 export class Accueil {
-  private readonly apiStatus = inject(ApiStatusService);
+  protected readonly auth = inject(AuthService);
 
-  protected readonly etat = signal<EtatApi>('chargement');
+  /** Les trois cycles du cahier des charges (section 4). */
+  protected readonly cycles: readonly {
+    nom: string;
+    niveaux: string;
+    examen: string;
+    couleur: Couleur;
+  }[] = [
+    { nom: 'Collège', niveaux: 'De la 6e à la 3e', examen: 'Préparation au BFEM', couleur: 'vert' },
+    {
+      nom: 'Lycée',
+      niveaux: 'De la 2nde à la Terminale, selon ta série',
+      examen: 'Préparation au baccalauréat',
+      couleur: 'bleu',
+    },
+    {
+      nom: 'Université',
+      niveaux: 'Licence et Master (LMD)',
+      examen: 'Selon ton établissement, ta filière et ton semestre',
+      couleur: 'orange',
+    },
+  ];
 
-  constructor() {
-    this.apiStatus.getHealth().subscribe({
-      next: (health) => this.etat.set(health.database === 'ok' ? 'ok' : 'base-indisponible'),
-      error: (erreur: unknown) => {
-        // L'API renvoie 503 quand elle répond mais que la base est inaccessible.
-        const status = (erreur as { status?: number }).status;
-        this.etat.set(status === 503 ? 'base-indisponible' : 'api-indisponible');
-      },
-    });
-  }
+  /** Atouts de la plateforme ; `icone` est le tracé SVG (24 × 24). */
+  protected readonly atouts: readonly {
+    titre: string;
+    texte: string;
+    couleur: Couleur;
+    icone: string;
+  }[] = [
+    {
+      titre: 'Leçons claires',
+      texte: 'Des cours courts et bien rangés, avec des formules faciles à lire.',
+      couleur: 'vert',
+      icone: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z',
+    },
+    {
+      titre: 'Quiz corrigés',
+      texte: 'Ta note tout de suite, avec une explication pour chaque réponse.',
+      couleur: 'bleu',
+      icone: 'M9 11l2 2 4-4M5 4h14v16H5z',
+    },
+    {
+      titre: 'Conseils de révision',
+      texte: 'JàngTech te dit quels chapitres revoir, et pourquoi.',
+      couleur: 'orange',
+      icone: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    },
+    {
+      titre: 'Sur ton téléphone',
+      texte: 'Des pages légères, pensées pour les petits forfaits internet.',
+      couleur: 'violet',
+      icone: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
+    },
+  ];
+
+  protected readonly etapes: readonly { titre: string; texte: string }[] = [
+    {
+      titre: 'Crée ton compte',
+      texte:
+        "Avec ton numéro de téléphone. Si tu as moins de 18 ans, l'accord d'un parent est demandé.",
+    },
+    { titre: 'Choisis ton parcours', texte: 'Ta classe, ta série ou ta filière.' },
+    { titre: 'Apprends et entraîne-toi', texte: 'Lis les leçons, fais les quiz, vois ta note.' },
+    { titre: 'Suis tes progrès', texte: 'Chaque chapitre affiche ton niveau de maîtrise.' },
+  ];
+
+  /** Vrais chiffres de la plateforme ; le bloc reste caché si l'API ne répond pas. */
+  private readonly chiffres = httpResource<{ data: ChiffresAccueil }>(() => '/api/chiffres');
+
+  protected readonly tuilesChiffres = computed(() => {
+    const c = this.chiffres.hasValue() ? this.chiffres.value().data : null;
+    if (!c) return [];
+    return [
+      { valeur: c.niveaux, libelle: libelle(c.niveaux, 'Niveau', 'Niveaux') },
+      { valeur: c.matieres, libelle: libelle(c.matieres, 'Matière', 'Matières') },
+      { valeur: c.lecons, libelle: libelle(c.lecons, 'Leçon', 'Leçons') },
+      { valeur: c.exercices, libelle: libelle(c.exercices, 'Exercice', 'Exercices') },
+    ];
+  });
+
+  /** Où mènent les boutons principaux, selon la situation de la personne. */
+  protected readonly lienDepart = computed(() => {
+    if (!this.auth.utilisateur()) return '/inscription';
+    if (this.auth.estAdmin()) return '/admin';
+    return this.auth.aUnParcours() ? '/catalogue' : '/mon-parcours';
+  });
+
+  protected readonly texteDepart = computed(() => {
+    if (!this.auth.utilisateur()) return 'Commencer gratuitement';
+    if (this.auth.estAdmin()) return 'Mon tableau de bord';
+    return this.auth.aUnParcours() ? 'Voir mes matières' : 'Choisir mon parcours';
+  });
 }

@@ -1,0 +1,150 @@
+<!-- Flèche réutilisée dans les boutons (décorative). -->
+<ng-template #fleche>
+  <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+</ng-template>
+
+<!-- 1. Bannière du haut -->
+<app-accueil-banniere [lien]="lienDepart()" [texte]="texteDepart()" />
+
+<!-- 2. Chiffres clés (venant de la base de données) -->
+@if (tuilesChiffres().length) {
+  <section class="conteneur chiffres-zone" aria-label="JàngTech en chiffres">
+    <dl class="chiffres">
+      @for (tuile of tuilesChiffres(); track tuile.libelle) {
+        <div>
+          <dt>{{ tuile.libelle }}</dt>
+          <dd>{{ tuile.valeur }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+}
+
+<!-- 3. Atouts -->
+<section class="section conteneur" aria-labelledby="titre-atouts">
+  <header class="section__tete">
+    <p class="surtitre">Pourquoi JàngTech&nbsp;?</p>
+    <h2 id="titre-atouts">Tout ce qu'il faut pour progresser</h2>
+  </header>
+  <ul class="grille grille--4">
+    @for (atout of atouts; track atout.titre) {
+      <li class="carte-atout">
+        <span class="tuile" [class]="'tuile--' + atout.couleur">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="atout.icone" /></svg>
+        </span>
+        <h3>{{ atout.titre }}</h3>
+        <p>{{ atout.texte }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- 4. Niveaux -->
+<section id="niveaux" class="section section--teintee" aria-labelledby="titre-niveaux">
+  <div class="conteneur">
+    <header class="section__tete">
+      <p class="surtitre">Pour chaque élève</p>
+      <h2 id="titre-niveaux">Choisis ton niveau</h2>
+    </header>
+    <ul class="grille grille--3">
+      @for (cycle of cycles; track cycle.nom) {
+        <li class="carte-niveau" [class]="'carte-niveau--' + cycle.couleur">
+          <h3>{{ cycle.nom }}</h3>
+          <p>{{ cycle.niveaux }}</p>
+          <p class="carte-niveau__examen">{{ cycle.examen }}</p>
+          <a [routerLink]="lienDepart()" [attr.aria-label]="'Explorer : ' + cycle.nom">
+            Explorer <ng-container [ngTemplateOutlet]="fleche" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Comment ça marche -->
+<section id="fonctionnement" class="section conteneur" aria-labelledby="titre-etapes">
+  <header class="section__tete">
+    <p class="surtitre">En 4 étapes</p>
+    <h2 id="titre-etapes">Comment ça marche&nbsp;?</h2>
+  </header>
+  <ol class="etapes">
+    @for (etape of etapes; track etape.titre) {
+      <li>
+        <h3>{{ etape.titre }}</h3>
+        <p>{{ etape.texte }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- 6. Gratuit / Premium -->
+<section id="offres" class="section section--teintee" aria-labelledby="titre-offres">
+  <div class="conteneur">
+    <header class="section__tete">
+      <p class="surtitre">Nos offres</p>
+      <h2 id="titre-offres">Gratuit ou Premium</h2>
+    </header>
+    <div class="grille grille--2 offres">
+      <article class="offre">
+        <h3>Gratuit</h3>
+        <p class="offre__sous-titre">Pour bien démarrer</p>
+        <ul class="coches">
+          <li>Toutes tes matières et le plan des chapitres</li>
+          <li>Les premières leçons de chaque chapitre</li>
+          <li>Des exercices pour t'entraîner</li>
+          <li>Ta progression et des conseils de révision</li>
+        </ul>
+        <a class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
+      </article>
+      <article class="offre offre--premium">
+        <p class="offre__etiquette">Pour aller plus loin</p>
+        <h3>Premium</h3>
+        <p class="offre__sous-titre">Formule mensuelle ou annuelle</p>
+        <ul class="coches">
+          <li>Toutes les leçons</li>
+          <li>Tous les exercices</li>
+          <li>Un suivi plus détaillé de ta progression</li>
+          <li>Paiement par mobile money (Wave, Orange Money…)</li>
+        </ul>
+        <a class="bouton bouton--clair" [routerLink]="auth.utilisateur() ? '/premium' : '/inscription'">Découvrir Premium</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Dernier appel -->
+<section class="conteneur appel" aria-labelledby="titre-appel">
+  <div class="appel__boite">
+    <h2 id="titre-appel">Prêt à réviser autrement&nbsp;?</h2>
+    <p>Crée ton compte en une minute avec ton numéro de téléphone.</p>
+    <a class="bouton bouton--clair bouton--grand" [routerLink]="lienDepart()">
+      {{ texteDepart() }}
+      <ng-container [ngTemplateOutlet]="fleche" />
+    </a>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div>
+      <p class="pied__logo">Jàng<span>Tech</span></p>
+      <p>
+        La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal. Un projet
+        Minka-Tech.
+      </p>
+    </div>
+    <nav aria-label="Plateforme">
+      <h2>Plateforme</h2>
+      <a routerLink="/" fragment="niveaux">Niveaux</a>
+      <a routerLink="/" fragment="fonctionnement">Comment ça marche</a>
+      <a routerLink="/" fragment="offres">Gratuit et Premium</a>
+    </nav>
+    <nav aria-label="Informations légales">
+      <h2>Informations</h2>
+      <a routerLink="/conditions-utilisation">Conditions d'utilisation</a>
+      <a routerLink="/confidentialite">Politique de confidentialité</a>
+    </nav>
+  </div>
+</footer>

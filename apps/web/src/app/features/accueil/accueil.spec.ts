@@ -1,62 +1,155 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { computed, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
+import { AuthService } from '../../core/auth/auth.service';
+import { Utilisateur } from '../../core/auth/utilisateur';
 import { Accueil } from './accueil';
 
-describe('Accueil', () => {
-  let fixture: ComponentFixture<Accueil>;
-  let httpTesting: HttpTestingController;
+const CHIFFRES = { niveaux: 12, matieres: 1, lecons: 9, exercices: 7 };
 
-  beforeEach(() => {
+/** Texte de chaque tuile de chiffres, ex. « Niveaux 12 ». */
+function tuiles(page: HTMLElement): string[] {
+  return [...page.querySelectorAll('.chiffres div')].map((d) =>
+    (d.textContent ?? '').replace(/\s+/g, ' ').trim(),
+  );
+}
+
+function lien(page: HTMLElement, texte: string): HTMLAnchorElement | undefined {
+  return [...page.querySelectorAll('a')].find((a) => a.textContent?.includes(texte));
+}
+
+function apprenant(aUnParcours: boolean): Utilisateur {
+  return {
+    id: 1,
+    prenom: 'Fatou',
+    nom: 'Diop',
+    telephone: '770000003',
+    role: 'apprenant',
+    est_mineur: false,
+    a_un_parcours: aUnParcours,
+    premium_jusqu_au: null,
+  };
+}
+
+describe('Accueil', () => {
+  const utilisateur = signal<Utilisateur | null>(null);
+
+  /** Affiche la page ; l'API des chiffres répond `chiffres`, ou échoue avec 'erreur'. */
+  async function afficher(chiffres: object | 'erreur' = CHIFFRES): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       imports: [Accueil],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            utilisateur,
+            aUnParcours: computed(() => utilisateur()?.a_un_parcours === true),
+            estAdmin: computed(() => utilisateur()?.role === 'admin'),
+          },
+        },
+      ],
     });
-    httpTesting = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(Accueil);
-  });
-
-  afterEach(() => httpTesting.verify());
-
-  function statut(): string {
-    return fixture.nativeElement.querySelector('[role="status"]')?.textContent ?? '';
+    const fixture = TestBed.createComponent(Accueil);
+    TestBed.tick();
+    const requete = TestBed.inject(HttpTestingController).expectOne('/api/chiffres');
+    if (chiffres === 'erreur') {
+      requete.flush(null, { status: 500, statusText: 'Erreur' });
+    } else {
+      requete.flush({ data: chiffres });
+    }
+    await fixture.whenStable();
+    return fixture.nativeElement;
   }
 
-  it('affiche un message de chargement avant la réponse', async () => {
-    await fixture.whenStable();
-    expect(statut()).toContain("Vérification de la connexion à l'API");
+  it("invite un visiteur à s'inscrire ou à se connecter", async () => {
+    utilisateur.set(null);
+    const page = await afficher();
 
-    httpTesting.expectOne('/api/health').flush({ status: 'ok', app: 'x', database: 'ok' });
+    expect(page.querySelector('h1')?.textContent).toContain('Apprends simplement');
+    expect(lien(page, 'Commencer gratuitement')?.getAttribute('href')).toBe('/inscription');
+    expect(lien(page, "J'ai déjà un compte")?.getAttribute('href')).toBe('/connexion');
   });
 
-  it("affiche un succès quand l'API et la base répondent", async () => {
-    httpTesting
-      .expectOne('/api/health')
-      .flush({ status: 'ok', app: 'JàngTech API', database: 'ok' });
-    await fixture.whenStable();
+  it("mène un visiteur à l'inscription depuis les niveaux et les offres", async () => {
+    utilisateur.set(null);
+    const page = await afficher();
 
-    expect(statut()).toContain("L'API et la base de données répondent");
+    for (const texte of ['Explorer', 'Commencer', 'Découvrir Premium']) {
+      expect(lien(page, texte)?.getAttribute('href')).toBe('/inscription');
+    }
   });
 
-  it('signale une base de données inaccessible (HTTP 503)', async () => {
-    httpTesting
-      .expectOne('/api/health')
-      .flush(
-        { status: 'error', app: 'JàngTech API', database: 'error' },
-        { status: 503, statusText: 'Service Unavailable' },
-      );
-    await fixture.whenStable();
+  it('propose des ancres pour les sections du menu', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
 
-    expect(statut()).toContain('la base de données est inaccessible');
+    for (const id of ['niveaux', 'fonctionnement', 'offres']) {
+      expect(page.querySelector(`section#${id}`)).not.toBeNull();
+    }
   });
 
-  it('signale une API qui ne répond pas', async () => {
-    httpTesting
-      .expectOne('/api/health')
-      .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
-    await fixture.whenStable();
+  it('présente les trois publics et les offres', async () => {
+    utilisateur.set(null);
+    const texte = (await afficher()).textContent ?? '';
 
-    expect(statut()).toContain("L'API ne répond pas");
+    for (const mot of ['Collège', 'Lycée', 'Université', 'Gratuit', 'Premium']) {
+      expect(texte).toContain(mot);
+    }
+  });
+
+  it("affiche les vrais chiffres renvoyés par l'API", async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+
+    expect(tuiles(page)).toEqual(['Niveaux 12', 'Matière 1', 'Leçons 9', 'Exercices 7']);
+  });
+
+  it("cache les chiffres si l'API ne répond pas", async () => {
+    utilisateur.set(null);
+    const page = await afficher('erreur');
+
+    expect(page.querySelector('.chiffres')).toBeNull();
+    expect(page.querySelector('h1')).not.toBeNull();
+  });
+
+  it('affiche les liens vers les documents légaux', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+
+    expect(lien(page, "Conditions d'utilisation")?.getAttribute('href')).toBe(
+      '/conditions-utilisation',
+    );
+    expect(lien(page, 'confidentialité')?.getAttribute('href')).toBe('/confidentialite');
+  });
+
+  it('envoie un apprenant connecté vers ses matières', async () => {
+    utilisateur.set(apprenant(true));
+    const page = await afficher();
+
+    expect(page.querySelector('h1')?.textContent).toContain('Fatou');
+    expect(lien(page, 'Découvrir Premium')?.getAttribute('href')).toBe('/premium');
+    expect(lien(page, 'Voir mes matières')?.getAttribute('href')).toBe('/catalogue');
+    expect(lien(page, 'Commencer gratuitement')).toBeUndefined();
+    expect(lien(page, "J'ai déjà un compte")).toBeUndefined();
+  });
+
+  it("envoie l'administrateur vers son tableau de bord", async () => {
+    utilisateur.set({ ...apprenant(false), role: 'admin' });
+    const page = await afficher();
+
+    expect(lien(page, 'Mon tableau de bord')?.getAttribute('href')).toBe('/admin');
+  });
+
+  it("propose de choisir un parcours s'il n'en a pas encore", async () => {
+    utilisateur.set(apprenant(false));
+    const page = await afficher();
+
+    expect(lien(page, 'Choisir mon parcours')?.getAttribute('href')).toBe('/mon-parcours');
   });
 });

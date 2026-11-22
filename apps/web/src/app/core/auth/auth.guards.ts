@@ -21,10 +21,13 @@ export const adminGuard: CanActivateFn = () => {
   return auth.estAdmin() ? true : inject(Router).createUrlTree(['/']);
 };
 
-/** Page réservée aux visiteurs (connexion, inscription) ; un apprenant connecté va sur ses matières. */
+/**
+ * Page réservée aux visiteurs (connexion, inscription) : un apprenant connecté va sur
+ * ses matières, un administrateur sur son tableau de bord.
+ */
 export const visiteurGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.estConnecte() ? inject(Router).createUrlTree(['/catalogue']) : true;
+  return auth.estConnecte() ? inject(Router).createUrlTree([auth.pageDArrivee()]) : true;
 };
 
 /** Page qui demande un parcours défini (le catalogue) ; sinon, direction « Mon parcours ». */

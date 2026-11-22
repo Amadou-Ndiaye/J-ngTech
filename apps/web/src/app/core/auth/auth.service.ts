@@ -30,6 +30,8 @@ export class AuthService {
   readonly estAdmin = computed(() => this.utilisateurCourant()?.role === 'admin');
   readonly premiumJusquAu = computed(() => this.utilisateurCourant()?.premium_jusqu_au ?? null);
   readonly aUnParcours = computed(() => this.utilisateurCourant()?.a_un_parcours === true);
+  /** Page d'arrivée après connexion : tableau de bord pour l'admin, matières pour l'apprenant. */
+  readonly pageDArrivee = computed(() => (this.estAdmin() ? '/admin' : '/catalogue'));
 
   /** Au démarrage de l'application : l'apprenant a-t-il déjà une session ouverte ? */
   async chargerUtilisateur(): Promise<void> {

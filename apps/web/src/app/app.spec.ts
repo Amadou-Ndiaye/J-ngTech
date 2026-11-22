@@ -28,4 +28,27 @@ describe('App', () => {
     expect(nav).toContain("S'inscrire");
     expect(nav).not.toContain('Mon compte');
   });
+
+  it('ouvre et ferme le menu sur téléphone avec le bouton', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const bouton = element.querySelector<HTMLButtonElement>(
+      'button[aria-controls="menu-principal"]',
+    );
+    const menu = element.querySelector('#menu-principal');
+
+    expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+    expect(menu?.classList).not.toContain('menu--ouvert');
+
+    bouton?.click();
+    await fixture.whenStable();
+    expect(bouton?.getAttribute('aria-expanded')).toBe('true');
+    expect(menu?.classList).toContain('menu--ouvert');
+    expect(bouton?.textContent).toContain('Fermer le menu');
+
+    bouton?.click();
+    await fixture.whenStable();
+    expect(bouton?.getAttribute('aria-expanded')).toBe('false');
+  });
 });

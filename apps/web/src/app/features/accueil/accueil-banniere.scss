@@ -1,0 +1,222 @@
+/* Bannière du haut de la page d'accueil. */
+
+$vert: #0b5d3b;
+$vert-fonce: #073f28;
+
+:host {
+  display: block;
+}
+
+.hero {
+  overflow: hidden;
+  padding-block: 2.5rem 4.5rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(34 197 94 / 22%) 0, transparent 45%),
+    radial-gradient(circle at 5% 95%, rgb(253 230 138 / 10%) 0, transparent 35%),
+    linear-gradient(160deg, $vert 0%, $vert-fonce 100%);
+
+  .bouton {
+    color: $vert-fonce;
+    background: #fcd34d;
+
+    &:hover {
+      background: #fde68a;
+    }
+  }
+
+  :focus-visible {
+    outline-color: #fcd34d;
+  }
+
+  .bouton--secondaire {
+    color: #fff;
+    background: transparent;
+    border: 2px solid rgb(255 255 255 / 70%);
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
+}
+
+.hero__grille {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+}
+
+.pastille__point {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #fcd34d;
+  border-radius: 50%;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.surligne {
+  color: #fcd34d;
+}
+
+.accroche {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.125rem;
+  color: #d8eee2;
+}
+
+.hero__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero__atouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: #d8eee2;
+
+  li::before {
+    content: '✓ ';
+    font-weight: 700;
+    color: #fcd34d;
+  }
+}
+
+/* Illustration du téléphone */
+.telephone {
+  justify-self: center;
+  width: min(18rem, 100%);
+  padding: 0.75rem;
+  background: #111a16;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 2.25rem;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 60%);
+  transform: rotate(2deg);
+}
+
+.telephone__ecran {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border-radius: 1.75rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.telephone__matiere {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $vert;
+}
+
+.telephone__titre {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.telephone__barre {
+  height: 0.5rem;
+  background: #e5efe9;
+  border-radius: 999px;
+
+  span {
+    display: block;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, $vert, #22c55e);
+    border-radius: inherit;
+  }
+}
+
+.telephone__legende {
+  font-size: 0.8125rem;
+  color: var(--couleur-texte-doux);
+}
+
+.telephone__carte {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+
+  small {
+    display: block;
+    color: var(--couleur-texte-doux);
+  }
+}
+
+.telephone__carte--score {
+  background: #ecfdf3;
+}
+
+.telephone__carte--conseil {
+  background: #fff7e6;
+}
+
+.ico-rond {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: $vert;
+  border-radius: 50%;
+
+  .telephone__carte--conseil & {
+    background: #b45309;
+  }
+}
+
+@media (min-width: 40rem) {
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    padding-block: 4rem 6rem;
+  }
+
+  .hero__grille {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  h1 {
+    font-size: 3.25rem;
+  }
+}

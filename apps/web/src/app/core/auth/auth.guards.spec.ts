@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
@@ -35,7 +35,12 @@ describe('Gardes de navigation', () => {
         provideRouter([]),
         {
           provide: AuthService,
-          useValue: { estConnecte: connecte, estAdmin: admin, aUnParcours: parcours },
+          useValue: {
+            estConnecte: connecte,
+            estAdmin: admin,
+            aUnParcours: parcours,
+            pageDArrivee: computed(() => (admin() ? '/admin' : '/catalogue')),
+          },
         },
       ],
     });
@@ -57,6 +62,12 @@ describe('Gardes de navigation', () => {
   it('visiteurGuard renvoie un apprenant connecté vers ses matières', () => {
     connecte.set(true);
     expect(url(executer(visiteurGuard))).toBe('/catalogue');
+  });
+
+  it('visiteurGuard renvoie un administrateur connecté vers son tableau de bord', () => {
+    connecte.set(true);
+    admin.set(true);
+    expect(url(executer(visiteurGuard))).toBe('/admin');
   });
 
   it("adminGuard laisse passer l'administrateur", () => {

@@ -11,6 +11,11 @@ import { PAGES_ADMIN } from './configs';
   template: `
     <nav class="menu-admin" aria-label="Administration">
       <ul>
+        <li>
+          <a routerLink="tableau-de-bord" routerLinkActive="actif" ariaCurrentWhenActive="page">
+            Tableau de bord
+          </a>
+        </li>
         @for (page of pages; track page.chemin) {
           <li>
             <a [routerLink]="page.chemin" routerLinkActive="actif" ariaCurrentWhenActive="page">
@@ -18,11 +23,6 @@ import { PAGES_ADMIN } from './configs';
             </a>
           </li>
         }
-        <li>
-          <a routerLink="statistiques" routerLinkActive="actif" ariaCurrentWhenActive="page">
-            Statistiques
-          </a>
-        </li>
       </ul>
     </nav>
     <router-outlet />

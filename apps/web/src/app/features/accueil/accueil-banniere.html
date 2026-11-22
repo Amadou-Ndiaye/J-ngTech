@@ -1,0 +1,67 @@
+<section class="hero" aria-labelledby="titre-accueil">
+  <div class="conteneur hero__grille">
+    <div class="hero__texte">
+      <p class="pastille">
+        <span class="pastille__point" aria-hidden="true"></span>
+        Programme sénégalais · du collège à l'université
+      </p>
+
+      @if (auth.utilisateur(); as utilisateur) {
+        <h1 id="titre-accueil">
+          Bon retour, <span class="surligne">{{ utilisateur.prenom }}</span>&nbsp;!
+        </h1>
+        <p class="accroche">
+          Tes leçons et tes quiz t'attendent. Reprends là où tu t'es arrêté et suis tes progrès
+          chapitre par chapitre.
+        </p>
+      } @else {
+        <h1 id="titre-accueil">
+          Apprends simplement, <span class="surligne">réussis sereinement</span>
+        </h1>
+        <p class="accroche">
+          Des leçons claires, des quiz corrigés tout de suite et des conseils pour savoir quoi
+          réviser. Sur ton téléphone, selon ta classe, ta série ou ta filière.
+        </p>
+      }
+
+      <div class="hero__actions">
+        <a class="bouton bouton--grand" [routerLink]="lien()">
+          {{ texte() }}
+          <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        @if (!auth.utilisateur()) {
+          <a class="bouton bouton--secondaire bouton--grand" routerLink="/connexion">
+            J'ai déjà un compte
+          </a>
+        }
+      </div>
+
+      <ul class="hero__atouts" aria-label="Points forts">
+        <li>Gratuit pour commencer</li>
+        <li>Pensé pour le téléphone</li>
+        <li>Formules mathématiques lisibles</li>
+      </ul>
+    </div>
+
+    <!-- Illustration : un téléphone qui montre l'application (décoratif). -->
+    <div class="telephone" aria-hidden="true">
+      <div class="telephone__ecran">
+        <p class="telephone__matiere">Mathématiques · 3e</p>
+        <p class="telephone__titre">Équations du premier degré</p>
+        <div class="telephone__barre"><span></span></div>
+        <p class="telephone__legende">Chapitre en cours</p>
+
+        <div class="telephone__carte telephone__carte--score">
+          <span class="ico-rond">✓</span>
+          <span><strong>Quiz terminé</strong><small>Note : 8 / 10</small></span>
+        </div>
+        <div class="telephone__carte telephone__carte--conseil">
+          <span class="ico-rond">!</span>
+          <span><strong>À revoir</strong><small>Les fractions</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

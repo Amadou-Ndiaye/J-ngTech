@@ -11,7 +11,13 @@ export const ADMIN_ROUTES: Routes = [
     path: '',
     component: AdminLayout,
     children: [
-      { path: '', pathMatch: 'full', redirectTo: PAGES_ADMIN[0].chemin },
+      // /admin ouvre le tableau de bord.
+      { path: '', pathMatch: 'full', redirectTo: 'tableau-de-bord' },
+      {
+        path: 'tableau-de-bord',
+        title: 'Tableau de bord – Administration JàngTech',
+        component: Statistiques,
+      },
       ...PAGES_ADMIN.map((page) => ({
         path: page.chemin,
         title: `${page.config.titre} – Administration JàngTech`,
@@ -19,11 +25,8 @@ export const ADMIN_ROUTES: Routes = [
         // Transmis à l'entrée « config » du composant (withComponentInputBinding).
         data: { config: page.config },
       })),
-      {
-        path: 'statistiques',
-        title: 'Statistiques – Administration JàngTech',
-        component: Statistiques,
-      },
+      // Ancienne adresse, conservée pour les favoris.
+      { path: 'statistiques', redirectTo: 'tableau-de-bord' },
     ],
   },
 ];

@@ -2,8 +2,12 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { CodeCycle } from '../cours/cours';
+
 interface Parcours {
   numero: string;
+  /** Code du cycle, pour filtrer le catalogue. */
+  code: CodeCycle;
   nom: string;
   cycle: string;
   description: string;
@@ -17,6 +21,7 @@ interface Parcours {
 const PARCOURS: readonly Parcours[] = [
   {
     numero: '01',
+    code: 'moyen',
     nom: 'Enseignement moyen',
     cycle: 'Collège',
     description: 'Les bases solides de la 6e à la 3e, chapitre par chapitre.',
@@ -26,6 +31,7 @@ const PARCOURS: readonly Parcours[] = [
   },
   {
     numero: '02',
+    code: 'secondaire',
     nom: 'Enseignement secondaire',
     cycle: 'Lycée',
     description: 'Des cours adaptés à votre classe et à votre série.',
@@ -35,6 +41,7 @@ const PARCOURS: readonly Parcours[] = [
   },
   {
     numero: '03',
+    code: 'superieur',
     nom: 'Enseignement supérieur',
     cycle: 'Université',
     description: 'Selon votre établissement, votre filière et votre semestre.',
@@ -74,7 +81,11 @@ const PARCOURS: readonly Parcours[] = [
                 }
               </ul>
               <p class="examen">{{ p.examen }}</p>
-              <a routerLink="/" fragment="cours" [attr.aria-label]="'Voir les cours : ' + p.nom">
+              <a
+                routerLink="/cours"
+                [queryParams]="{ cycle: p.code }"
+                [attr.aria-label]="'Voir les cours : ' + p.nom"
+              >
                 Voir les cours
                 <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />

@@ -1,24 +1,51 @@
+import { IsActiveMatchOptions, Params } from '@angular/router';
+
 /**
- * Liens du menu principal.
+ * Liens du menu principal (et de la colonne « Apprendre » du pied de page).
  *
- * Les pages Collège, Lycée, Université, Catalogue et À propos seront créées aux
- * étapes 3 à 6 de la refonte. En attendant, leurs liens mènent à la section
- * correspondante de la page d'accueil (`fragment`). Quand une page existera,
- * il suffira de changer `chemin` et de retirer `fragment` ici.
+ * Collège, Lycée et Université mènent pour l'instant au catalogue filtré sur leur
+ * cycle ; leurs pages dédiées viendront à l'étape 4 de la refonte, et la page
+ * « À propos » à l'étape 6. Il suffira alors de changer `chemin` ici.
  */
 export interface LienMenu {
   libelle: string;
   chemin: string;
+  queryParams?: Params;
   fragment?: string;
-  /** Vrai seulement pour l'accueil : le lien n'est « actif » que sur « / » exactement. */
-  exact?: boolean;
+  /** Quand le lien est marqué « page en cours » (trait jaune). */
+  actif: IsActiveMatchOptions;
 }
 
+const EXACT: IsActiveMatchOptions = {
+  paths: 'exact',
+  queryParams: 'exact',
+  fragment: 'exact',
+  matrixParams: 'ignored',
+};
+
+/** Actif sur le bon chemin avec ces paramètres, quels que soient les filtres ajoutés. */
+const AVEC_PARAMETRES: IsActiveMatchOptions = {
+  paths: 'exact',
+  queryParams: 'subset',
+  fragment: 'ignored',
+  matrixParams: 'ignored',
+};
+
 export const LIENS_MENU: readonly LienMenu[] = [
-  { libelle: 'Accueil', chemin: '/', exact: true },
-  { libelle: 'Collège', chemin: '/', fragment: 'niveaux' },
-  { libelle: 'Lycée', chemin: '/', fragment: 'niveaux' },
-  { libelle: 'Université', chemin: '/', fragment: 'niveaux' },
-  { libelle: 'Catalogue', chemin: '/', fragment: 'cours' },
-  { libelle: 'À propos', chemin: '/', fragment: 'pourquoi' },
+  { libelle: 'Accueil', chemin: '/', actif: EXACT },
+  { libelle: 'Collège', chemin: '/cours', queryParams: { cycle: 'moyen' }, actif: AVEC_PARAMETRES },
+  {
+    libelle: 'Lycée',
+    chemin: '/cours',
+    queryParams: { cycle: 'secondaire' },
+    actif: AVEC_PARAMETRES,
+  },
+  {
+    libelle: 'Université',
+    chemin: '/cours',
+    queryParams: { cycle: 'superieur' },
+    actif: AVEC_PARAMETRES,
+  },
+  { libelle: 'Catalogue', chemin: '/cours', actif: { ...AVEC_PARAMETRES, queryParams: 'exact' } },
+  { libelle: 'À propos', chemin: '/', fragment: 'pourquoi', actif: EXACT },
 ];

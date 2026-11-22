@@ -94,7 +94,7 @@ describe('Accueil', () => {
     expect(page.querySelector('h1')?.textContent).toContain('Réussissez à votre manière.');
     expect(page.textContent).toContain("de la 6e à l'université");
     expect(lien(page, 'Commencer gratuitement')?.getAttribute('href')).toBe('/inscription');
-    expect(lien(page, 'Découvrir les cours')?.getAttribute('href')).toBe('/#cours');
+    expect(lien(page, 'Découvrir les cours')?.getAttribute('href')).toBe('/cours');
   });
 
   it('présente les trois parcours avec un lien vers les cours', async () => {
@@ -108,7 +108,11 @@ describe('Accueil', () => {
       'Enseignement supérieur',
     ]);
     const liens = [...page.querySelectorAll('#niveaux a')].map((a) => a.getAttribute('href'));
-    expect(liens).toEqual(['/#cours', '/#cours', '/#cours']);
+    expect(liens).toEqual([
+      '/cours?cycle=moyen',
+      '/cours?cycle=secondaire',
+      '/cours?cycle=superieur',
+    ]);
   });
 
   it("mène un visiteur à l'inscription depuis les niveaux et les offres", async () => {
@@ -156,7 +160,7 @@ describe('Accueil', () => {
   it('affiche les vrais cours en cartes avec image', async () => {
     utilisateur.set(null);
     const page = await afficher();
-    const carte = page.querySelector('.carte-cours');
+    const carte = page.querySelector('app-carte-cours');
 
     expect(carte?.querySelector('h3')?.textContent).toContain('Mathématiques');
     expect(carte?.querySelector('.etiquette')?.textContent).toContain('Terminale S2');

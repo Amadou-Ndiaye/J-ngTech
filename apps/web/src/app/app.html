@@ -46,18 +46,16 @@
       <ul class="menu__liens">
         @for (lien of liens; track lien.libelle) {
           <li>
-            @if (lien.exact) {
-              <a
-                [routerLink]="lien.chemin"
-                routerLinkActive="actif"
-                ariaCurrentWhenActive="page"
-                [routerLinkActiveOptions]="{ exact: true }"
-              >
-                {{ lien.libelle }}
-              </a>
-            } @else {
-              <a [routerLink]="lien.chemin" [fragment]="lien.fragment">{{ lien.libelle }}</a>
-            }
+            <a
+              [routerLink]="lien.chemin"
+              [queryParams]="lien.queryParams"
+              [fragment]="lien.fragment"
+              routerLinkActive="actif"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="lien.actif"
+            >
+              {{ lien.libelle }}
+            </a>
           </li>
         }
       </ul>

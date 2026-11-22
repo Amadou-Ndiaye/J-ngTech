@@ -37,6 +37,18 @@ describe('App', () => {
     ].map((a) => a.textContent?.trim());
 
     expect(liens).toEqual(['Accueil', 'Collège', 'Lycée', 'Université', 'Catalogue', 'À propos']);
+
+    const adresses = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('.menu__liens a'),
+    ].map((lien) => lien.getAttribute('href'));
+    expect(adresses).toEqual([
+      '/',
+      '/cours?cycle=moyen',
+      '/cours?cycle=secondaire',
+      '/cours?cycle=superieur',
+      '/cours',
+      '/#pourquoi',
+    ]);
   });
 
   it('affiche le slogan de JàngTech', async () => {

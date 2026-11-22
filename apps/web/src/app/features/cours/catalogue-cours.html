@@ -1,0 +1,164 @@
+<!-- 1. Bandeau vert -->
+<section class="bandeau" aria-labelledby="titre-catalogue">
+  <div class="conteneur">
+    <p class="bandeau__surtitre">Catalogue</p>
+    <h1 id="titre-catalogue">Tous nos cours</h1>
+    <p class="bandeau__texte">
+      @if (catalogue.hasValue()) {
+        {{ total() }} cours disponibles, du collège à l'université.
+      }
+      Des leçons claires et des exercices corrigés, adaptés à votre niveau.
+    </p>
+    <div class="bandeau__actions">
+      @if (auth.utilisateur()) {
+        <a class="bouton bouton--grand" [routerLink]="auth.pageDArrivee()">
+          {{ auth.estAdmin() ? 'Mon tableau de bord' : 'Mes matières' }}
+        </a>
+      } @else {
+        <a class="bouton bouton--grand" routerLink="/inscription">Commencer gratuitement</a>
+      }
+      <a
+        class="bouton bouton--grand bouton--contour-clair"
+        [href]="contact.whatsappLien"
+        target="_blank"
+        rel="noopener"
+      >
+        Parler à un conseiller
+        <span class="visuellement-cache">sur WhatsApp (nouvel onglet)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Points forts -->
+<ul class="conteneur points-forts" aria-label="Points forts">
+  <li><strong>Gratuit pour commencer</strong> Les premières leçons de chaque chapitre</li>
+  <li><strong>Exercices corrigés</strong> Votre note tout de suite</li>
+  <li><strong>Sur votre téléphone</strong> Partout, à votre rythme</li>
+</ul>
+
+<!-- 3. Filtres et résultats -->
+<section id="resultats" class="conteneur resultats" aria-labelledby="titre-resultats">
+  <h2 id="titre-resultats" class="visuellement-cache">Liste des cours</h2>
+
+  <form class="recherche" role="search" (submit)="$event.preventDefault()">
+    <label for="recherche-cours">Rechercher un cours</label>
+    <input
+      id="recherche-cours"
+      type="search"
+      placeholder="Matière, classe, série…"
+      autocomplete="off"
+      [formControl]="recherche"
+    />
+  </form>
+
+  <div class="onglets" role="group" aria-label="Accès">
+    <a
+      routerLink="/cours"
+      [queryParams]="{ acces: null, page: null }"
+      queryParamsHandling="merge"
+      fragment="resultats"
+      [attr.aria-current]="premiumSeulement() ? null : 'true'"
+    >
+      Tous les cours <span class="compteur">{{ compteurs().tous }}</span>
+    </a>
+    <a
+      routerLink="/cours"
+      [queryParams]="{ acces: 'premium', page: null }"
+      queryParamsHandling="merge"
+      fragment="resultats"
+      [attr.aria-current]="premiumSeulement() ? 'true' : null"
+    >
+      Avec contenu Premium <span class="compteur">{{ compteurs().premium }}</span>
+    </a>
+  </div>
+
+  <nav class="filtres" aria-label="Filtrer par niveau">
+    <a
+      routerLink="/cours"
+      [queryParams]="{ cycle: null, matiere: null, page: null }"
+      queryParamsHandling="merge"
+      fragment="resultats"
+      [attr.aria-current]="cycleActif() ? null : 'true'"
+    >
+      Tous les niveaux
+    </a>
+    @for (c of cycles; track c.code) {
+      <a
+        routerLink="/cours"
+        [queryParams]="{ cycle: c.code, matiere: null, page: null }"
+        queryParamsHandling="merge"
+        fragment="resultats"
+        [attr.aria-current]="cycleActif() === c.code ? 'true' : null"
+      >
+        {{ c.nom }}
+      </a>
+    }
+  </nav>
+
+  @if (matieres().length > 1) {
+    <nav class="filtres filtres--matieres" aria-label="Filtrer par matière">
+      <a
+        routerLink="/cours"
+        [queryParams]="{ matiere: null, page: null }"
+        queryParamsHandling="merge"
+        fragment="resultats"
+        [attr.aria-current]="matiereActive() ? null : 'true'"
+      >
+        Toutes les matières
+      </a>
+      @for (m of matieres(); track m) {
+        <a
+          routerLink="/cours"
+          [queryParams]="{ matiere: m, page: null }"
+          queryParamsHandling="merge"
+          fragment="resultats"
+          [attr.aria-current]="matiereActive() === m ? 'true' : null"
+        >
+          {{ m }}
+        </a>
+      }
+    </nav>
+  }
+
+  @if (catalogue.isLoading() && !catalogue.hasValue()) {
+    <p class="etat" role="status">Chargement des cours…</p>
+  } @else if (catalogue.error()) {
+    <p class="alerte" role="alert">
+      Le catalogue n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.
+    </p>
+  } @else {
+    <p class="resume" role="status">{{ resume() }}</p>
+
+    @if (cartes().length) {
+      <ul class="grille-cours">
+        @for (c of cartes(); track c.id) {
+          <li><app-carte-cours [cours]="c" [lien]="lienCours()" /></li>
+        }
+      </ul>
+      <app-pagination [page]="pageActive()" [pages]="pages()" ancre="resultats" />
+    } @else {
+      <div class="vide">
+        <p>Aucun cours ne correspond à votre recherche.</p>
+        @if (filtreActif()) {
+          <a class="bouton bouton--secondaire" routerLink="/cours" fragment="resultats">
+            Effacer les filtres
+          </a>
+        }
+      </div>
+    }
+  }
+</section>
+
+<!-- 4. Appel final -->
+<section class="conteneur appel-final" aria-labelledby="titre-aide">
+  <h2 id="titre-aide">Vous ne savez pas par où commencer&nbsp;?</h2>
+  <p>
+    Écrivez-nous sur WhatsApp au {{ contact.whatsappAffiche }} : nous vous aidons à choisir les
+    cours adaptés à votre classe.
+  </p>
+  <a class="bouton bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+    Écrire sur WhatsApp
+    <span class="visuellement-cache">(nouvel onglet)</span>
+  </a>
+</section>

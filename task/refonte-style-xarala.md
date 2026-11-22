@@ -24,7 +24,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 | 5   | Fiche de cours publique : modules en accordéon, questions fréquentes                                                                             | à faire               |
 | 6   | À propos + contact                                                                                                                               | à faire               |
 
-En attendant les étapes 3 à 6, les liens du menu mènent aux sections de l'accueil
+Catalogue public : /cours (filtres dans l'adresse). En attendant les étapes 4 à 6, Collège, Lycée et Université mènent au catalogue filtré, et À propos à une section de l'accueil
 (`apps/web/src/app/core/navigation.ts`).
 
 ## En attente du porteur de projet

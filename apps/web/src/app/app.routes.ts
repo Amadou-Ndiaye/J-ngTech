@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/accueil/accueil').then((m) => m.Accueil),
   },
   {
+    path: 'cours',
+    title: 'Catalogue des cours – JàngTech',
+    loadComponent: () => import('./features/cours/catalogue-cours').then((m) => m.CatalogueCours),
+  },
+  {
     path: 'inscription',
     title: 'Créer un compte – JàngTech',
     canActivate: [visiteurGuard],

@@ -26,8 +26,14 @@ import { Logo } from './logo';
         <nav aria-label="Apprendre">
           <h2>Apprendre</h2>
           @for (lien of liens; track lien.libelle) {
-            @if (!lien.exact) {
-              <a [routerLink]="lien.chemin" [fragment]="lien.fragment">{{ lien.libelle }}</a>
+            @if (lien.chemin !== '/' || lien.fragment) {
+              <a
+                [routerLink]="lien.chemin"
+                [queryParams]="lien.queryParams"
+                [fragment]="lien.fragment"
+              >
+                {{ lien.libelle }}
+              </a>
             }
           }
           <a routerLink="/" fragment="offres">Gratuit et Premium</a>

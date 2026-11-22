@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\CatalogueController;
+use App\Http\Controllers\CatalogueCoursController;
 use App\Http\Controllers\ChiffresController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\CoursController;
@@ -35,6 +36,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', HealthController::class)->name('health');
 Route::get('/chiffres', ChiffresController::class)->name('chiffres');
 Route::get('/cours', CoursController::class)->name('cours');
+Route::get('/cours/catalogue', CatalogueCoursController::class)->name('cours.catalogue');
 
 // Réservées aux visiteurs non connectés.
 Route::middleware(SeulementVisiteur::class)->group(function () {

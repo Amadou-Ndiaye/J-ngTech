@@ -1,1 +1,161 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux de JàngTech — conçus d'abord pour le téléphone (mobile-first). */
+
+:root {
+  --couleur-principale: #0b5d3b;
+  --couleur-principale-fonce: #084a2f;
+  --couleur-texte: #1a1a1a;
+  --couleur-texte-doux: #4a4a4a;
+  --couleur-bordure: #8a8a8a;
+  --couleur-erreur: #b3261e;
+  --couleur-fond-erreur: #fdecea;
+  --couleur-danger: #b3261e;
+  --rayon: 0.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: #ffffff;
+}
+
+/* Contour bien visible pour la navigation au clavier. */
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* ---------- Mise en page ---------- */
+
+.page {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+/* ---------- Formulaires ---------- */
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.champ label,
+.champ legend {
+  font-weight: 600;
+}
+
+.champ input[type='text'],
+.champ input[type='tel'],
+.champ input[type='password'] {
+  width: 100%;
+  min-height: 2.75rem; /* Zone tactile confortable. */
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+}
+
+.champ input[aria-invalid='true'] {
+  border-color: var(--couleur-erreur);
+}
+
+.champ fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.aide {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-doux);
+}
+
+.erreur {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--couleur-erreur);
+}
+
+.alerte {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon);
+  color: var(--couleur-erreur);
+  background: var(--couleur-fond-erreur);
+}
+
+.choix {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-block: 0.25rem;
+}
+
+.choix input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--couleur-principale);
+  border: 0;
+  border-radius: var(--rayon);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background: var(--couleur-principale-fonce);
+}
+
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.bouton--secondaire {
+  color: var(--couleur-principale);
+  background: transparent;
+  border: 2px solid var(--couleur-principale);
+}
+
+.bouton--secondaire:hover {
+  color: #ffffff;
+}
+
+.bouton--danger {
+  background: var(--couleur-danger);
+}
+
+.bouton--danger:hover {
+  background: #8c1d18;
+}

@@ -1,0 +1,93 @@
+<?php
+
+namespace Tests\Feature\Auth;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SessionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withHeader('Referer', 'http://localhost:4200');
+    }
+
+    public function test_connexion_avec_le_bon_mot_de_passe(): void
+    {
+        $utilisateur = User::factory()->create(['telephone' => '+221771234567']);
+
+        $this->postJson('/api/connexion', [
+            'telephone' => '77 123 45 67',
+            'password' => 'motdepasse1',
+        ])->assertOk()->assertJsonPath('data.id', $utilisateur->id);
+
+        $this->assertAuthenticatedAs($utilisateur, 'web');
+    }
+
+    public function test_connexion_refusee_avec_un_mauvais_mot_de_passe(): void
+    {
+        User::factory()->create(['telephone' => '+221771234567']);
+
+        $this->postJson('/api/connexion', [
+            'telephone' => '771234567',
+            'password' => 'mauvais1',
+        ])->assertJsonValidationErrors([
+            'telephone' => 'Numéro de téléphone ou mot de passe incorrect.',
+        ]);
+
+        $this->assertGuest('web');
+    }
+
+    public function test_le_meme_message_si_le_numero_n_existe_pas(): void
+    {
+        $this->postJson('/api/connexion', [
+            'telephone' => '771234567',
+            'password' => 'motdepasse1',
+        ])->assertJsonValidationErrors([
+            'telephone' => 'Numéro de téléphone ou mot de passe incorrect.',
+        ]);
+    }
+
+    public function test_bloque_apres_5_tentatives_en_une_minute(): void
+    {
+        User::factory()->create(['telephone' => '+221771234567']);
+        $tentative = ['telephone' => '771234567', 'password' => 'mauvais1'];
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/connexion', $tentative)->assertUnprocessable();
+        }
+
+        $this->postJson('/api/connexion', $tentative)
+            ->assertTooManyRequests()
+            ->assertJsonPath('message', 'Trop de tentatives. Réessayez dans une minute.');
+    }
+
+    public function test_un_apprenant_deja_connecte_ne_peut_ni_se_connecter_ni_s_inscrire(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->postJson('/api/connexion', ['telephone' => '771234567', 'password' => 'motdepasse1'])
+            ->assertStatus(409)
+            ->assertJsonPath('message', 'Vous êtes déjà connecté.');
+
+        $this->postJson('/api/inscription', [])->assertStatus(409);
+    }
+
+    public function test_deconnexion(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->postJson('/api/deconnexion')->assertNoContent();
+
+        $this->assertGuest('web');
+    }
+
+    public function test_deconnexion_impossible_sans_etre_connecte(): void
+    {
+        $this->postJson('/api/deconnexion')->assertUnauthorized();
+    }
+}

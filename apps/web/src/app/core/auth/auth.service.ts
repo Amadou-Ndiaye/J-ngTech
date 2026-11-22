@@ -1,0 +1,71 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+
+import { DonneesInscription, Utilisateur } from './utilisateur';
+
+interface ReponseUtilisateur {
+  data: Utilisateur;
+}
+
+/**
+ * Gère la session de l'apprenant.
+ *
+ * La session repose sur un cookie sécurisé posé par Laravel (Sanctum) :
+ * Angular ne voit jamais de jeton secret. Avant chaque action qui modifie
+ * des données, on récupère un cookie « XSRF-TOKEN » qu'Angular renvoie
+ * automatiquement dans l'en-tête X-XSRF-TOKEN (protection contre le CSRF).
+ */
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly http = inject(HttpClient);
+
+  private readonly utilisateurCourant = signal<Utilisateur | null>(null);
+
+  /** L'utilisateur connecté, ou null pour un visiteur. */
+  readonly utilisateur = this.utilisateurCourant.asReadonly();
+  readonly estConnecte = computed(() => this.utilisateurCourant() !== null);
+
+  /** Au démarrage de l'application : l'apprenant a-t-il déjà une session ouverte ? */
+  async chargerUtilisateur(): Promise<void> {
+    try {
+      const reponse = await firstValueFrom(this.http.get<ReponseUtilisateur>('/api/moi'));
+      this.utilisateurCourant.set(reponse.data);
+    } catch {
+      // 401 (non connecté) ou API injoignable : on reste visiteur.
+      this.utilisateurCourant.set(null);
+    }
+  }
+
+  async inscrire(donnees: DonneesInscription): Promise<void> {
+    await this.preparerProtectionCsrf();
+    const reponse = await firstValueFrom(
+      this.http.post<ReponseUtilisateur>('/api/inscription', donnees),
+    );
+    this.utilisateurCourant.set(reponse.data);
+  }
+
+  async connecter(telephone: string, password: string): Promise<void> {
+    await this.preparerProtectionCsrf();
+    const reponse = await firstValueFrom(
+      this.http.post<ReponseUtilisateur>('/api/connexion', { telephone, password }),
+    );
+    this.utilisateurCourant.set(reponse.data);
+  }
+
+  async deconnecter(): Promise<void> {
+    await this.preparerProtectionCsrf();
+    await firstValueFrom(this.http.post('/api/deconnexion', {}));
+    this.utilisateurCourant.set(null);
+  }
+
+  async supprimerCompte(password: string): Promise<void> {
+    await this.preparerProtectionCsrf();
+    await firstValueFrom(this.http.delete('/api/moi', { body: { password } }));
+    this.utilisateurCourant.set(null);
+  }
+
+  private async preparerProtectionCsrf(): Promise<void> {
+    await firstValueFrom(this.http.get('/sanctum/csrf-cookie'));
+  }
+}

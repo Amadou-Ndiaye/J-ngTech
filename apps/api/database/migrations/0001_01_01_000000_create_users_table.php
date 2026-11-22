@@ -13,10 +13,18 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('prenom', 100);
+            $table->string('nom', 100);
+            // Format international : +221 suivi de 9 chiffres (ex. +221771234567).
+            $table->string('telephone', 20)->unique();
             $table->string('password');
+            // 'apprenant' par défaut ; 'admin' pour l'administrateur de la plateforme.
+            $table->string('role', 20)->default('apprenant');
+            $table->boolean('est_mineur');
+            // Renseignés uniquement pour un apprenant mineur.
+            $table->string('telephone_parent', 20)->nullable();
+            $table->dateTime('accord_parental_at')->nullable();
+            $table->dateTime('cgu_acceptees_at');
             $table->rememberToken();
             $table->timestamps();
         });

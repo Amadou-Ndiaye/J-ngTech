@@ -1,0 +1,60 @@
+<section class="page">
+  <h1>Mon compte</h1>
+
+  @if (utilisateur(); as moi) {
+  <dl class="infos">
+    <dt>Nom</dt>
+    <dd>{{ moi.prenom }} {{ moi.nom }}</dd>
+    <dt>Téléphone</dt>
+    <dd>{{ moi.telephone }}</dd>
+    <dt>Statut</dt>
+    <dd>{{ moi.est_mineur ? 'Mineur' : 'Majeur' }}</dd>
+  </dl>
+  }
+
+  <button class="bouton bouton--secondaire" type="button" (click)="seDeconnecter()">
+    Se déconnecter
+  </button>
+
+  <h2>Supprimer mon compte</h2>
+  <p>
+    La suppression est <strong>définitive</strong> : votre compte et vos données personnelles seront
+    effacés.
+  </p>
+
+  @if (!suppressionDemandee()) {
+  <button class="bouton bouton--danger" type="button" (click)="demanderSuppression()">
+    Supprimer mon compte
+  </button>
+  } @else { @if (erreurs().general; as message) {
+  <p class="alerte" role="alert">{{ message }}</p>
+  }
+
+  <form
+    class="formulaire"
+    [formGroup]="formulaireSuppression"
+    (ngSubmit)="confirmerSuppression()"
+    novalidate
+  >
+    <div class="champ">
+      <label for="password-suppression">Saisissez votre mot de passe pour confirmer</label>
+      <input
+        id="password-suppression"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        [attr.aria-invalid]="!!messageErreurMotDePasse()"
+        aria-describedby="password-suppression-erreur"
+      />
+      <p id="password-suppression-erreur" class="erreur">{{ messageErreurMotDePasse() }}</p>
+    </div>
+
+    <button class="bouton bouton--danger" type="submit" [disabled]="envoiEnCours()">
+      {{ envoiEnCours() ? 'Suppression…' : 'Confirmer la suppression définitive' }}
+    </button>
+    <button class="bouton bouton--secondaire" type="button" (click)="annulerSuppression()">
+      Annuler
+    </button>
+  </form>
+  }
+</section>

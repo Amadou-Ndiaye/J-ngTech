@@ -2,23 +2,41 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        $this->configurerLimitesDeTentatives();
+    }
+
+    /**
+     * Limites contre les robots qui testent des milliers de mots de passe
+     * ou créent des comptes en masse.
+     */
+    private function configurerLimitesDeTentatives(): void
+    {
+        $tropDeTentatives = fn () => response()->json([
+            'message' => 'Trop de tentatives. Réessayez dans une minute.',
+        ], 429);
+
+        // 5 tentatives de connexion par minute, par numéro et par adresse IP.
+        RateLimiter::for('connexion', fn (Request $request) => Limit::perMinute(5)
+            ->by($request->string('telephone')->lower().'|'.$request->ip())
+            ->response($tropDeTentatives));
+
+        // 10 inscriptions par heure par adresse IP.
+        RateLimiter::for('inscription', fn (Request $request) => Limit::perHour(10)
+            ->by($request->ip())
+            ->response($tropDeTentatives));
     }
 }

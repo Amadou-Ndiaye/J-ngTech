@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
@@ -7,13 +9,8 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
-  });
-
-  it("crée l'application", () => {
-    const fixture = TestBed.createComponent(App);
-    expect(fixture.componentInstance).toBeTruthy();
   });
 
   it("affiche le nom JàngTech dans l'en-tête", async () => {
@@ -21,5 +18,14 @@ describe('App', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('header')?.textContent).toContain('JàngTech');
+  });
+
+  it('propose de se connecter ou de s’inscrire à un visiteur', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const nav = (fixture.nativeElement as HTMLElement).querySelector('nav')?.textContent ?? '';
+    expect(nav).toContain('Se connecter');
+    expect(nav).toContain("S'inscrire");
+    expect(nav).not.toContain('Mon compte');
   });
 });

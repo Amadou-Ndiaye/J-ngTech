@@ -3576,17 +3576,17 @@
         <source>Comment passer au Premium ?</source>
       </segment>
     </unit>
-    <unit id="ficheCours.paiementSeFaitMobile">
+    <unit id="ficheCours.paiementMobilePrix">
       <notes>
         <note category="location">src/app/features/cours/fiche-cours.html:124,127</note>
       </notes>
       <segment>
-        <source> Le paiement se fait par mobile money (Wave, Orange Money…). Une fois le paiement reçu, l&apos;équipe JàngTech active votre Premium. Les tarifs seront bientôt affichés. </source>
+        <source> Le paiement se fait par mobile money (Wave, Orange Money…). Une fois le paiement reçu, l&apos;équipe JàngTech active votre Premium. Les prix sont sur la page <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
       </segment>
     </unit>
     <unit id="ficheCours.puisJeSuivreCe">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:129,130</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:130,131</note>
       </notes>
       <segment>
         <source>Puis-je suivre ce cours sur mon téléphone ?</source>
@@ -3594,7 +3594,7 @@
     </unit>
     <unit id="ficheCours.ouiJangtechEstPense">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:130,133</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:131,134</note>
       </notes>
       <segment>
         <source>Oui. JàngTech est pensé d&apos;abord pour le téléphone, et fonctionne aussi sur ordinateur.</source>
@@ -3602,7 +3602,7 @@
     </unit>
     <unit id="ficheCours.jAiAutreQuestion">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:133,134</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:134,135</note>
       </notes>
       <segment>
         <source>J&apos;ai une autre question</source>
@@ -3610,7 +3610,7 @@
     </unit>
     <unit id="ficheCours.ecrivezNousWhatsappNouvel">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:135,139</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:136,140</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;contact.whatsappLien&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;"> Écrivez-nous sur WhatsApp<pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;"> (nouvel onglet)</pc></pc> : nous vous répondons rapidement. </source>
@@ -3618,7 +3618,7 @@
     </unit>
     <unit id="ficheCours.pretCommencerNbsp">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:146,147</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:147,148</note>
       </notes>
       <segment>
         <source>Prêt à commencer <ph id="0" equiv="INTERPOLATION" disp="{{ v.titre }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ v.niveau }}"/> ?</source>
@@ -3626,7 +3626,7 @@
     </unit>
     <unit id="ficheCours.commencezGratuitementRythme">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:147,148</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:148,149</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ v.resume }}"/>. Commencez gratuitement, à votre rythme.</source>
@@ -3634,7 +3634,7 @@
     </unit>
     <unit id="ficheCours.ceCoursEstIntrouvable">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:152,153</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:153,154</note>
       </notes>
       <segment>
         <source>Ce cours est introuvable</source>
@@ -3642,7 +3642,7 @@
     </unit>
     <unit id="ficheCours.ilNExistePas">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:153,154</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:154,155</note>
       </notes>
       <segment>
         <source>Il n&apos;existe pas, ou il n&apos;a pas encore de leçon publiée.</source>
@@ -3650,7 +3650,7 @@
     </unit>
     <unit id="ficheCours.voirCatalogue">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:154,156</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:155,157</note>
       </notes>
       <segment>
         <source>Voir le catalogue</source>
@@ -3658,7 +3658,7 @@
     </unit>
     <unit id="ficheCours.ficheCours">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:158,159</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:159,160</note>
       </notes>
       <segment>
         <source>Fiche du cours</source>
@@ -3666,7 +3666,7 @@
     </unit>
     <unit id="ficheCours.coursNPasPu">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:160,163</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:161,164</note>
       </notes>
       <segment>
         <source> Le cours n&apos;a pas pu être chargé. Vérifiez votre connexion puis rechargez la page. </source>
@@ -3674,7 +3674,7 @@
     </unit>
     <unit id="ficheCours.chargementCours">
       <notes>
-        <note category="location">src/app/features/cours/fiche-cours.html:165,168</note>
+        <note category="location">src/app/features/cours/fiche-cours.html:166,169</note>
       </notes>
       <segment>
         <source>Chargement du cours…</source>

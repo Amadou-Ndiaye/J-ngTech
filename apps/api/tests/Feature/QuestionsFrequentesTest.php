@@ -27,6 +27,16 @@ class QuestionsFrequentesTest extends TestCase
             ->assertJsonStructure(['data' => [['id', 'question', 'reponse']]]);
     }
 
+    public function test_les_reponses_de_depart_sont_a_jour(): void
+    {
+        $reponse = fn (string $question) => QuestionFrequente::where('question', $question)->value('reponse');
+
+        // Inscription par téléphone ou e-mail ; prix affichés sur la page « Gratuit et Premium ».
+        $this->assertStringContainsString('votre numéro de téléphone ou votre adresse e-mail', $reponse('Comment créer mon compte ?'));
+        $this->assertStringContainsString('téléphone ou adresse e-mail', $reponse('Que faites-vous de mes données ?'));
+        $this->assertStringContainsString('Le détail et les prix', $reponse('Quelle différence entre Gratuit et Premium ?'));
+    }
+
     public function test_seules_les_questions_publiees_sont_visibles_dans_l_ordre(): void
     {
         QuestionFrequente::query()->delete();

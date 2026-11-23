@@ -1,0 +1,42 @@
+# Revue du cahier des charges (2026-11-23)
+
+Comparaison de `cahier-des-charges.md` avec ce qui existe réellement dans le code
+(API Laravel et site Angular), après les étapes du prompt master.
+
+## Déjà en place
+
+| Section       | Exigence                                                                                                                           | Où                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 3             | Les 3 cycles pris en charge ; un parcours pilote de démonstration par cycle                                                        | `parcours-pilotes.md` (3e maths, Terminale S2 maths, L1 algèbre) |
+| 4             | Niveaux, séries, établissements, domaines, mentions, filières, semestres, crédits, UE / EC, chapitres, leçons, exercices           | structure pédagogique + administration                           |
+| 4.C           | Contenu général ou rattaché à un établissement avec source                                                                         | filière facultative, source obligatoire pour « validé »          |
+| 5.A           | Compte téléphone ou e-mail, parcours modifiable, catalogue adapté, leçons, quiz corrigés, progression, abonnement                  |                                                                  |
+| 5.B           | Mineur : téléphone d'un parent et case d'accord                                                                                    | inscription                                                      |
+| 5.C           | Administration : structure, contenus avec statut et source, utilisateurs, Premium, statistiques simples                            | `/admin`                                                         |
+| 6             | Maîtrise par chapitre et par matière, seuils réglables, 4 règles de recommandation avec leur raison                                | `Services/Progression.php`, réglages                             |
+| 7.A, 7.C, 7.D | Gratuit réellement utile, limites réglables, Premium activé à la main avec dates et expiration automatique                         |                                                                  |
+| 8             | Angular / Laravel / MySQL / Sanctum, règles métier côté API, tests automatiques                                                    |                                                                  |
+| 8.D           | Mot de passe oublié : réinitialisé par l'administrateur                                                                            | `Admin/UtilisateurController`                                    |
+| 9.A           | Mots de passe hachés, tentatives limitées, droits contrôlés côté API, validation                                                   |                                                                  |
+| 9.D           | Conditions et confidentialité, suppression du compte par l'apprenant                                                               |                                                                  |
+| 10            | Mobile d'abord, pages légères, réponses d'exercice gardées en cas de coupure, vidéos au clic, PDF, KaTeX, accessibilité (axe-core) |                                                                  |
+
+## Manque
+
+| #   | Section                | Exigence                                                                                | État                                                                                                                           |
+| --- | ---------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 9.D                    | « L'apprenant peut consulter **et corriger** ses données »                              | consultation et suppression seulement : pas de modification du prénom, du nom, du téléphone ou de l'e-mail, ni du mot de passe |
+| 2   | 7.B                    | Premium : « sujets d'entraînement au BFEM, au baccalauréat et aux examens semestriels » | absent                                                                                                                         |
+| 3   | 7.B                    | Premium : « statistiques de progression détaillées »                                    | la progression est la même en Gratuit et en Premium                                                                            |
+| 4   | 4.A–C                  | « Compétences » et « objectifs d'apprentissage »                                        | absents (ni en base, ni à l'écran)                                                                                             |
+| 5   | 10.D                   | « Code préparé pour l'internationalisation »                                            | textes écrits directement dans les gabarits, aucun outil de traduction en place                                                |
+| 6   | 9.A, 9.E, 11 (étape 9) | HTTPS, sauvegardes, déclaration CDP, relecture des documents légaux, mise en ligne      | dépend de l'hébergement (à choisir) et du porteur de projet                                                                    |
+
+## Ordre proposé
+
+1. **Modifier ses informations** (n° 1) : obligation sur les données personnelles, petite étape.
+2. **Sujets d'entraînement aux examens** (n° 2) : principal apport du Premium encore absent.
+3. **Statistiques détaillées pour le Premium** (n° 3).
+4. **Compétences et objectifs d'apprentissage** (n° 4).
+5. **Préparation à l'internationalisation** (n° 5) : utile seulement quand le wolof sera prévu.
+6. **Mise en ligne** (n° 6) : après le choix de l'hébergement.

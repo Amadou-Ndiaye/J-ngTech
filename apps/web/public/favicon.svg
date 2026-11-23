@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Logo JàngTech (même dessin que core/layout/logo.ts). -->
+  <rect width="40" height="40" rx="11" fill="#0b5d3b"/>
+  <path d="M8 13.5c4-1.6 8-1.2 12 1.2v14c-4-2.4-8-2.8-12-1.2z" fill="#fff"/>
+  <path d="M20 14.7c3.2-2 6.4-2.6 9.6-1.9V27c-3.2-.7-6.4-.1-9.6 1.9z" fill="#fcd34d"/>
+  <path d="M26 9.5l5.5-.5-.5 5.5M31.5 9l-6.5 6.5" fill="none" stroke="#fcd34d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

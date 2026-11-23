@@ -83,6 +83,11 @@ class MediasTest extends TestCase
             ->assertForbidden()
             ->assertJsonPath('premium', true);
 
+        // Lien ouvert directement dans un onglet : renvoi vers la page Premium.
+        $this->withHeader('Sec-Fetch-Dest', 'document')
+            ->get("/api/documents/{$document->id}")
+            ->assertRedirect('/premium');
+
         $this->rendrePremium($this->eleve);
         $this->get("/api/documents/{$document->id}")->assertOk();
     }
@@ -107,8 +112,12 @@ class MediasTest extends TestCase
         $this->app['auth']->guard('web')->logout();
 
         $this->getJson("/api/documents/{$document->id}")->assertUnauthorized();
-        // Lien ouvert directement par le navigateur (sans « Accept: application/json »).
+        // Requête du navigateur qui n'est pas une page (ex. une image) : toujours 401.
         $this->get("/api/documents/{$document->id}")->assertUnauthorized();
+        // Lien ouvert dans un onglet (session expirée, lien partagé) : page de connexion du site.
+        $this->withHeader('Sec-Fetch-Dest', 'document')
+            ->get("/api/documents/{$document->id}")
+            ->assertRedirect('/connexion');
     }
 
     public function test_lecture_des_liens_youtube(): void

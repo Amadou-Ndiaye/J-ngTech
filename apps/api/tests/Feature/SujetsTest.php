@@ -71,6 +71,10 @@ class SujetsTest extends TestCase
             ->assertJsonPath('premium', true)
             ->assertJsonMissingPath('data');
         $this->get("/api/sujets/{$sujet->id}/pdf/enonce")->assertForbidden();
+        // PDF ouvert directement dans un onglet : renvoi vers la page Premium.
+        $this->withHeader('Sec-Fetch-Dest', 'document')
+            ->get("/api/sujets/{$sujet->id}/pdf/enonce")
+            ->assertRedirect('/premium');
     }
 
     public function test_un_compte_premium_lit_l_enonce_le_corrige_et_les_pdf(): void

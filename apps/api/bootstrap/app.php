@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Middleware\EntetesSecurite;
+use App\Http\Middleware\OuvertureDansUnOnglet;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +21,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Le front Angular s'authentifie par cookie de session sécurisé (Sanctum, mode SPA).
         $middleware->statefulApi();
         $middleware->append(EntetesSecurite::class);
+        // Doit passer avant le contrôle de connexion pour transformer son refus (401) en renvoi.
+        $middleware->prependToPriorityList(
+            before: AuthenticatesRequests::class,
+            prepend: OuvertureDansUnOnglet::class,
+        );
         // Pas de page « login » côté Laravel : un visiteur non connecté reçoit une erreur 401
         // (même quand le navigateur ouvre directement un lien, ex. un PDF), jamais une redirection.
         $middleware->redirectGuestsTo(fn () => null);

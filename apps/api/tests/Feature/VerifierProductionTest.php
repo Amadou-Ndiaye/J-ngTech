@@ -28,6 +28,7 @@ class VerifierProductionTest extends TestCase
             'session.secure' => true,
             'session.encrypt' => true,
             'sanctum.stateful' => ['jangtech.sn'],
+            'logging.default' => 'daily',
         ]);
     }
 
@@ -46,6 +47,17 @@ class VerifierProductionTest extends TestCase
         $this->artisan('jangtech:verifier-production')
             ->expectsOutputToContain('Mettez APP_ENV=production dans .env.')
             ->expectsOutputToContain('Lancez php artisan jangtech:creer-admin.')
+            ->assertFailed();
+    }
+
+    public function test_journal_unique_signale(): void
+    {
+        $this->reglagesDeProduction();
+        config(['logging.default' => 'stack', 'logging.channels.stack.channels' => ['single']]);
+
+        $this->artisan('jangtech:verifier-production')
+            ->expectsOutputToContain('Mettez LOG_CHANNEL=daily')
+            ->expectsOutputToContain('1 point(s) à corriger')
             ->assertFailed();
     }
 

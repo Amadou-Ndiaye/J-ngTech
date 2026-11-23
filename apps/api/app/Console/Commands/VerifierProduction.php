@@ -40,6 +40,8 @@ class VerifierProduction extends Command
                 'Mettez SESSION_ENCRYPT=true.'],
             ['Domaine du site autorisé pour la connexion (Sanctum)', $this->domaineAutorise(),
                 'Mettez SANCTUM_STATEFUL_DOMAINS=<domaine de APP_URL>, sans https://.'],
+            ['Journal des erreurs renouvelé chaque jour', $this->journalQuotidien(),
+                'Mettez LOG_CHANNEL=daily et LOG_DAILY_DAYS=14 : sinon le journal grossit sans fin.'],
         ];
 
         $baseJoignable = $this->baseJoignable();
@@ -82,6 +84,15 @@ class VerifierProduction extends Command
         $this->line('Restent à vérifier par une personne : liste de contrôle de docs/deploiement.md.');
 
         return self::SUCCESS;
+    }
+
+    /** Journal « daily » (directement ou dans la pile « stack ») : anciens fichiers effacés. */
+    private function journalQuotidien(): bool
+    {
+        $canal = config('logging.default');
+        $canaux = $canal === 'stack' ? (array) config('logging.channels.stack.channels') : [$canal];
+
+        return in_array('daily', $canaux, true);
     }
 
     private function domaineAutorise(): bool

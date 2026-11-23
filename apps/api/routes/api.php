@@ -29,11 +29,9 @@ use App\Http\Controllers\CatalogueCoursController;
 use App\Http\Controllers\ChiffresController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\CoursController;
-use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
-use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
 use App\Http\Controllers\MesStatistiquesController;
@@ -99,10 +97,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/matieres/{programme}', [MatiereApprenantController::class, 'show'])->name('matiere');
     Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');
     Route::post('/lecons/{lecon}/terminee', [LeconController::class, 'terminer'])->name('lecon.terminee');
-    Route::get('/documents/{document}', DocumentController::class)->name('document');
-    Route::get('/images/{image}', ImageController::class)->name('image');
     Route::get('/sujets/{sujet}', [SujetController::class, 'show'])->name('sujet');
-    Route::get('/sujets/{sujet}/pdf/{piece}', [SujetController::class, 'pdf'])->name('sujet.pdf');
     Route::get('/exercices/{exercice}', [ExerciceController::class, 'show'])->name('exercice');
     Route::post('/exercices/{exercice}/tentatives', [ExerciceController::class, 'repondre'])
         ->middleware('throttle:60,1')

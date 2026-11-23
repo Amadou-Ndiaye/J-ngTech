@@ -592,9 +592,58 @@
         <source>Notifications, <ph id="0" equiv="nombre" disp="n"/> non lue</source>
       </segment>
     </unit>
+    <unit id="offres.cycleCollege">
+      <notes>
+        <note category="location">src/app/core/offres.ts:26</note>
+      </notes>
+      <segment>
+        <source>Collège</source>
+      </segment>
+    </unit>
+    <unit id="offres.cycleLycee">
+      <notes>
+        <note category="location">src/app/core/offres.ts:27</note>
+      </notes>
+      <segment>
+        <source>Lycée</source>
+      </segment>
+    </unit>
+    <unit id="offres.cycleUniversite">
+      <notes>
+        <note category="location">src/app/core/offres.ts:28</note>
+      </notes>
+      <segment>
+        <source>Université</source>
+      </segment>
+    </unit>
+    <unit id="offres.montantParMois">
+      <notes>
+        <note category="location">src/app/core/offres.ts:35</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="montant" disp="chiffres"/> FCFA / mois</source>
+      </segment>
+    </unit>
+    <unit id="offres.montantParAn">
+      <notes>
+        <note category="location">src/app/core/offres.ts:36</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="montant" disp="chiffres"/> FCFA / an</source>
+      </segment>
+    </unit>
+    <unit id="offres.desPrix">
+      <notes>
+        <note category="location">src/app/core/offres.ts:48</note>
+      </notes>
+      <segment>
+        <source>Dès <ph id="0" equiv="prix" disp="prix"/></source>
+      </segment>
+    </unit>
     <unit id="offres.prixBientotDisponible">
       <notes>
-        <note category="location">src/app/core/offres.ts:19</note>
+        <note category="location">src/app/core/offres.ts:59</note>
+        <note category="location">src/app/core/offres.ts:68</note>
       </notes>
       <segment>
         <source>Prix bientôt disponible</source>
@@ -602,7 +651,7 @@
     </unit>
     <unit id="offres.compteChoixParcours">
       <notes>
-        <note category="location">src/app/core/offres.ts:35</note>
+        <note category="location">src/app/core/offres.ts:84</note>
       </notes>
       <segment>
         <source>Compte et choix de votre parcours</source>
@@ -610,7 +659,7 @@
     </unit>
     <unit id="offres.planCompletChaqueMatiere">
       <notes>
-        <note category="location">src/app/core/offres.ts:40</note>
+        <note category="location">src/app/core/offres.ts:89</note>
       </notes>
       <segment>
         <source>Plan complet de chaque matière</source>
@@ -618,7 +667,7 @@
     </unit>
     <unit id="offres.leconsContenus">
       <notes>
-        <note category="location">src/app/core/offres.ts:45</note>
+        <note category="location">src/app/core/offres.ts:94</note>
       </notes>
       <segment>
         <source>Leçons (texte, schémas, vidéos, PDF)</source>
@@ -626,7 +675,7 @@
     </unit>
     <unit id="offres.premieresChaqueChapitre">
       <notes>
-        <note category="location">src/app/core/offres.ts:46</note>
+        <note category="location">src/app/core/offres.ts:95</note>
       </notes>
       <segment>
         <source>Les premières de chaque chapitre</source>
@@ -634,7 +683,7 @@
     </unit>
     <unit id="offres.toutes">
       <notes>
-        <note category="location">src/app/core/offres.ts:47</note>
+        <note category="location">src/app/core/offres.ts:96</note>
       </notes>
       <segment>
         <source>Toutes</source>
@@ -642,7 +691,7 @@
     </unit>
     <unit id="offres.exercicesQuiz">
       <notes>
-        <note category="location">src/app/core/offres.ts:50</note>
+        <note category="location">src/app/core/offres.ts:99</note>
       </notes>
       <segment>
         <source>Exercices et quiz</source>
@@ -650,7 +699,7 @@
     </unit>
     <unit id="offres.nombreLimiteChapitre">
       <notes>
-        <note category="location">src/app/core/offres.ts:51</note>
+        <note category="location">src/app/core/offres.ts:100</note>
       </notes>
       <segment>
         <source>Un nombre limité par chapitre</source>
@@ -658,7 +707,7 @@
     </unit>
     <unit id="offres.tous">
       <notes>
-        <note category="location">src/app/core/offres.ts:52</note>
+        <note category="location">src/app/core/offres.ts:101</note>
       </notes>
       <segment>
         <source>Tous</source>
@@ -666,7 +715,7 @@
     </unit>
     <unit id="offres.noteChaqueQuiz">
       <notes>
-        <note category="location">src/app/core/offres.ts:55</note>
+        <note category="location">src/app/core/offres.ts:104</note>
       </notes>
       <segment>
         <source>Votre note à chaque quiz</source>
@@ -674,7 +723,7 @@
     </unit>
     <unit id="offres.corrigeDetailleChaqueQuestion">
       <notes>
-        <note category="location">src/app/core/offres.ts:60</note>
+        <note category="location">src/app/core/offres.ts:109</note>
       </notes>
       <segment>
         <source>Corrigé détaillé de chaque question</source>
@@ -682,7 +731,7 @@
     </unit>
     <unit id="offres.progressionConseilsRevision">
       <notes>
-        <note category="location">src/app/core/offres.ts:65</note>
+        <note category="location">src/app/core/offres.ts:114</note>
       </notes>
       <segment>
         <source>Progression et conseils de révision</source>
@@ -690,7 +739,7 @@
     </unit>
     <unit id="offres.statistiquesDetailleesActiviteEvolution">
       <notes>
-        <note category="location">src/app/core/offres.ts:70</note>
+        <note category="location">src/app/core/offres.ts:119</note>
       </notes>
       <segment>
         <source>Statistiques détaillées (activité, évolution des notes)</source>
@@ -1325,17 +1374,49 @@
         <source>Passez au Premium quand vous voulez aller plus loin.</source>
       </segment>
     </unit>
+    <unit id="accueil.offreGratuit">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:81,82</note>
+      </notes>
+      <segment>
+        <source>Gratuit</source>
+      </segment>
+    </unit>
+    <unit id="accueil.offreGratuitSousTitre">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:83,84</note>
+      </notes>
+      <segment>
+        <source>Pour bien démarrer</source>
+      </segment>
+    </unit>
     <unit id="accueil.commencer">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.html:85,86</note>
+        <note category="location">src/app/features/accueil/accueil.html:87,88</note>
       </notes>
       <segment>
         <source>Commencer</source>
       </segment>
     </unit>
+    <unit id="accueil.offrePremium">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:90,91</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="accueil.offrePremiumEtiquette">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:93,94</note>
+      </notes>
+      <segment>
+        <source>Pour aller plus loin</source>
+      </segment>
+    </unit>
     <unit id="accueil.decouvrirPremium">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.html:94,96</note>
+        <note category="location">src/app/features/accueil/accueil.html:98,100</note>
       </notes>
       <segment>
         <source>Découvrir Premium</source>
@@ -1343,7 +1424,7 @@
     </unit>
     <unit id="accueil.questionNbspParlonsWhatsapp">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.html:103,104</note>
+        <note category="location">src/app/features/accueil/accueil.html:107,108</note>
       </notes>
       <segment>
         <source>Une question ? Parlons-en sur WhatsApp</source>
@@ -1351,7 +1432,7 @@
     </unit>
     <unit id="accueil.eleveOuParentEcrivez">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.html:105,108</note>
+        <note category="location">src/app/features/accueil/accueil.html:109,112</note>
       </notes>
       <segment>
         <source> Élève ou parent, écrivez-nous sur WhatsApp : nous vous aidons à choisir votre parcours ou à activer le Premium. </source>
@@ -1359,7 +1440,7 @@
     </unit>
     <unit id="accueil.ecrireWhatsappNouvelOnglet">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.html:110,113</note>
+        <note category="location">src/app/features/accueil/accueil.html:114,117</note>
       </notes>
       <segment>
         <source> Écrire sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
@@ -1367,7 +1448,7 @@
     </unit>
     <unit id="accueil.toutesMatieresPlanChapitres">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:50</note>
+        <note category="location">src/app/features/accueil/accueil.ts:51</note>
       </notes>
       <segment>
         <source>Toutes vos matières et le plan des chapitres</source>
@@ -1375,7 +1456,7 @@
     </unit>
     <unit id="accueil.premieresLeconsChaqueChapitre">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:51</note>
+        <note category="location">src/app/features/accueil/accueil.ts:52</note>
       </notes>
       <segment>
         <source>Les premières leçons de chaque chapitre</source>
@@ -1383,7 +1464,7 @@
     </unit>
     <unit id="accueil.exercicesVousEntrainer">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:52</note>
+        <note category="location">src/app/features/accueil/accueil.ts:53</note>
       </notes>
       <segment>
         <source>Des exercices pour vous entraîner</source>
@@ -1391,15 +1472,23 @@
     </unit>
     <unit id="accueil.progressionConseilsRevision">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:53</note>
+        <note category="location">src/app/features/accueil/accueil.ts:54</note>
       </notes>
       <segment>
         <source>Votre progression et des conseils de révision</source>
       </segment>
     </unit>
+    <unit id="accueil.formuleMensuelleAnnuelle">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:59</note>
+      </notes>
+      <segment>
+        <source>Formule mensuelle ou annuelle</source>
+      </segment>
+    </unit>
     <unit id="accueil.toutesLeconsAvecLeurs">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:57</note>
+        <note category="location">src/app/features/accueil/accueil.ts:62</note>
       </notes>
       <segment>
         <source>Toutes les leçons, avec leurs vidéos et PDF</source>
@@ -1407,7 +1496,7 @@
     </unit>
     <unit id="accueil.tousExercices">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:58</note>
+        <note category="location">src/app/features/accueil/accueil.ts:63</note>
       </notes>
       <segment>
         <source>Tous les exercices</source>
@@ -1415,7 +1504,7 @@
     </unit>
     <unit id="accueil.corrigeDetailleChaqueQuestion">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:59</note>
+        <note category="location">src/app/features/accueil/accueil.ts:64</note>
       </notes>
       <segment>
         <source>Le corrigé détaillé de chaque question</source>
@@ -1423,7 +1512,7 @@
     </unit>
     <unit id="accueil.paiementMobileMoneyWave">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:60</note>
+        <note category="location">src/app/features/accueil/accueil.ts:65</note>
       </notes>
       <segment>
         <source>Paiement par mobile money (Wave, Orange Money…)</source>
@@ -1431,7 +1520,7 @@
     </unit>
     <unit id="accueil.leconsClaires">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:74</note>
+        <note category="location">src/app/features/accueil/accueil.ts:79</note>
       </notes>
       <segment>
         <source>Leçons claires</source>
@@ -1439,7 +1528,7 @@
     </unit>
     <unit id="accueil.coursCourtsBienRanges">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:75</note>
+        <note category="location">src/app/features/accueil/accueil.ts:80</note>
       </notes>
       <segment>
         <source>Des cours courts et bien rangés, avec des formules faciles à lire.</source>
@@ -1447,7 +1536,7 @@
     </unit>
     <unit id="accueil.quizCorriges">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:80</note>
+        <note category="location">src/app/features/accueil/accueil.ts:85</note>
       </notes>
       <segment>
         <source>Quiz corrigés</source>
@@ -1455,7 +1544,7 @@
     </unit>
     <unit id="accueil.noteToutSuiteAvec">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:81</note>
+        <note category="location">src/app/features/accueil/accueil.ts:86</note>
       </notes>
       <segment>
         <source>Votre note tout de suite, avec une explication pour chaque réponse.</source>
@@ -1463,7 +1552,7 @@
     </unit>
     <unit id="accueil.conseilsRevision">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:86</note>
+        <note category="location">src/app/features/accueil/accueil.ts:91</note>
       </notes>
       <segment>
         <source>Conseils de révision</source>
@@ -1471,7 +1560,7 @@
     </unit>
     <unit id="accueil.jangtechVousDitQuels">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:87</note>
+        <note category="location">src/app/features/accueil/accueil.ts:92</note>
       </notes>
       <segment>
         <source>JàngTech vous dit quels chapitres revoir, et pourquoi.</source>
@@ -1479,7 +1568,7 @@
     </unit>
     <unit id="accueil.telephone">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:92</note>
+        <note category="location">src/app/features/accueil/accueil.ts:97</note>
       </notes>
       <segment>
         <source>Sur votre téléphone</source>
@@ -1487,7 +1576,7 @@
     </unit>
     <unit id="accueil.pagesLegeresPenseesPetits">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:93</note>
+        <note category="location">src/app/features/accueil/accueil.ts:98</note>
       </notes>
       <segment>
         <source>Des pages légères, pensées pour les petits forfaits internet.</source>
@@ -1495,7 +1584,7 @@
     </unit>
     <unit id="accueil.creezCompte">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:101</note>
+        <note category="location">src/app/features/accueil/accueil.ts:106</note>
       </notes>
       <segment>
         <source>Créez votre compte</source>
@@ -1503,7 +1592,7 @@
     </unit>
     <unit id="accueil.etapeCompte">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:102</note>
+        <note category="location">src/app/features/accueil/accueil.ts:107</note>
       </notes>
       <segment>
         <source>Avec votre numéro de téléphone. Avant 18 ans, l&apos;accord d&apos;un parent est demandé.</source>
@@ -1511,7 +1600,7 @@
     </unit>
     <unit id="accueil.choisissezParcours">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:105</note>
+        <note category="location">src/app/features/accueil/accueil.ts:110</note>
       </notes>
       <segment>
         <source>Choisissez votre parcours</source>
@@ -1519,7 +1608,7 @@
     </unit>
     <unit id="accueil.classeSerieOuFiliere">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:106</note>
+        <note category="location">src/app/features/accueil/accueil.ts:111</note>
       </notes>
       <segment>
         <source>Votre classe, votre série ou votre filière.</source>
@@ -1527,7 +1616,7 @@
     </unit>
     <unit id="accueil.apprenezEntrainezVous">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:109</note>
+        <note category="location">src/app/features/accueil/accueil.ts:114</note>
       </notes>
       <segment>
         <source>Apprenez et entraînez-vous</source>
@@ -1535,7 +1624,7 @@
     </unit>
     <unit id="accueil.lisezLeconsFaitesQuiz">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:110</note>
+        <note category="location">src/app/features/accueil/accueil.ts:115</note>
       </notes>
       <segment>
         <source>Lisez les leçons, faites les quiz, voyez votre note.</source>
@@ -1543,7 +1632,7 @@
     </unit>
     <unit id="accueil.suivezProgres">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:113</note>
+        <note category="location">src/app/features/accueil/accueil.ts:118</note>
       </notes>
       <segment>
         <source>Suivez vos progrès</source>
@@ -1551,7 +1640,7 @@
     </unit>
     <unit id="accueil.chaqueChapitreAfficheNiveau">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:114</note>
+        <note category="location">src/app/features/accueil/accueil.ts:119</note>
       </notes>
       <segment>
         <source>Chaque chapitre affiche votre niveau de maîtrise.</source>
@@ -1559,7 +1648,7 @@
     </unit>
     <unit id="accueil.niveau">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:129</note>
+        <note category="location">src/app/features/accueil/accueil.ts:134</note>
       </notes>
       <segment>
         <source>Niveau</source>
@@ -1567,7 +1656,7 @@
     </unit>
     <unit id="accueil.niveaux">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:130</note>
+        <note category="location">src/app/features/accueil/accueil.ts:135</note>
       </notes>
       <segment>
         <source>Niveaux</source>
@@ -1575,7 +1664,7 @@
     </unit>
     <unit id="accueil.matiere">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:137</note>
+        <note category="location">src/app/features/accueil/accueil.ts:142</note>
       </notes>
       <segment>
         <source>Matière</source>
@@ -1583,7 +1672,7 @@
     </unit>
     <unit id="accueil.matieres">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:138</note>
+        <note category="location">src/app/features/accueil/accueil.ts:143</note>
       </notes>
       <segment>
         <source>Matières</source>
@@ -1591,7 +1680,7 @@
     </unit>
     <unit id="accueil.lecon">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:145</note>
+        <note category="location">src/app/features/accueil/accueil.ts:150</note>
       </notes>
       <segment>
         <source>Leçon</source>
@@ -1599,7 +1688,7 @@
     </unit>
     <unit id="accueil.lecons">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:146</note>
+        <note category="location">src/app/features/accueil/accueil.ts:151</note>
       </notes>
       <segment>
         <source>Leçons</source>
@@ -1607,7 +1696,7 @@
     </unit>
     <unit id="accueil.exercice">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:153</note>
+        <note category="location">src/app/features/accueil/accueil.ts:158</note>
       </notes>
       <segment>
         <source>Exercice</source>
@@ -1615,7 +1704,7 @@
     </unit>
     <unit id="accueil.exercices">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:154</note>
+        <note category="location">src/app/features/accueil/accueil.ts:159</note>
       </notes>
       <segment>
         <source>Exercices</source>
@@ -1623,7 +1712,7 @@
     </unit>
     <unit id="accueil.commencerGratuitement">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:169</note>
+        <note category="location">src/app/features/accueil/accueil.ts:174</note>
       </notes>
       <segment>
         <source>Commencer gratuitement</source>
@@ -1631,7 +1720,7 @@
     </unit>
     <unit id="accueil.monTableauBord">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:170</note>
+        <note category="location">src/app/features/accueil/accueil.ts:175</note>
       </notes>
       <segment>
         <source>Mon tableau de bord</source>
@@ -1639,7 +1728,7 @@
     </unit>
     <unit id="accueil.voirMesMatieres">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:172</note>
+        <note category="location">src/app/features/accueil/accueil.ts:177</note>
       </notes>
       <segment>
         <source>Voir mes matières</source>
@@ -1647,7 +1736,7 @@
     </unit>
     <unit id="accueil.choisirMonParcours">
       <notes>
-        <note category="location">src/app/features/accueil/accueil.ts:173</note>
+        <note category="location">src/app/features/accueil/accueil.ts:178</note>
       </notes>
       <segment>
         <source>Choisir mon parcours</source>
@@ -5107,9 +5196,17 @@
         <source>Les formules Premium</source>
       </segment>
     </unit>
+    <unit id="premium.prixSelonCycle">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:64,66</note>
+      </notes>
+      <segment>
+        <source> Le prix dépend de votre cycle : celui de votre parcours (collège, lycée ou université). </source>
+      </segment>
+    </unit>
     <unit id="premium.paiementMobileMoneyWave">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:64,67</note>
+        <note category="location">src/app/features/premium/premium.html:67,70</note>
       </notes>
       <segment>
         <source> Paiement par mobile money (Wave, Orange Money…). Pas de renouvellement automatique. </source>
@@ -5117,7 +5214,7 @@
     </unit>
     <unit id="premium.commentPasserPremiumNbsp">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:67,69</note>
+        <note category="location">src/app/features/premium/premium.html:70,72</note>
       </notes>
       <segment>
         <source>Comment passer au Premium ?</source>
@@ -5125,23 +5222,23 @@
     </unit>
     <unit id="premium.creezCompteGratuitChoisissez">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:71,73</note>
+        <note category="location">src/app/features/premium/premium.html:74,76</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Créez votre compte gratuit</pc> et choisissez votre parcours. </source>
       </segment>
     </unit>
-    <unit id="premium.ecrivezNousWhatsappNous">
+    <unit id="premium.ecrivezNousWhatsappNumero">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:75,78</note>
+        <note category="location">src/app/features/premium/premium.html:78,81</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Écrivez-nous sur WhatsApp</pc> : nous vous indiquons le prix et le numéro de paiement. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Écrivez-nous sur WhatsApp</pc> : nous vous confirmons le prix de votre cycle et vous indiquons le numéro de paiement. </source>
       </segment>
     </unit>
     <unit id="premium.payezMobileMoneyWave">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:78,79</note>
+        <note category="location">src/app/features/premium/premium.html:81,82</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Payez par mobile money</pc> (Wave, Orange Money…).</source>
@@ -5149,7 +5246,7 @@
     </unit>
     <unit id="premium.nousActivonsPremiumTous">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:80,82</note>
+        <note category="location">src/app/features/premium/premium.html:83,85</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Nous activons votre Premium</pc> : tous les contenus s&apos;ouvrent sur votre compte. </source>
@@ -5157,7 +5254,7 @@
     </unit>
     <unit id="premium.prolongerSurWhatsapp">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:88,90</note>
+        <note category="location">src/app/features/premium/premium.html:91,93</note>
       </notes>
       <segment>
         <source>Prolonger mon Premium sur WhatsApp</source>
@@ -5165,7 +5262,7 @@
     </unit>
     <unit id="premium.passerSurWhatsapp">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:90,93</note>
+        <note category="location">src/app/features/premium/premium.html:93,96</note>
       </notes>
       <segment>
         <source>Passer au Premium sur WhatsApp</source>
@@ -5173,7 +5270,7 @@
     </unit>
     <unit id="premium.creerMonCompteGratuit">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:94,95</note>
+        <note category="location">src/app/features/premium/premium.html:97,98</note>
       </notes>
       <segment>
         <source>Créer mon compte gratuit</source>
@@ -5181,7 +5278,7 @@
     </unit>
     <unit id="premium.poserQuestionWhatsapp">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:96,101</note>
+        <note category="location">src/app/features/premium/premium.html:99,104</note>
       </notes>
       <segment>
         <source> Poser une question sur WhatsApp </source>
@@ -5189,7 +5286,7 @@
     </unit>
     <unit id="premium.questionsFrequentes">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:101,103</note>
+        <note category="location">src/app/features/premium/premium.html:104,106</note>
       </notes>
       <segment>
         <source>Questions fréquentes</source>
@@ -5197,7 +5294,7 @@
     </unit>
     <unit id="premium.puisJeResterVersion">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:104,105</note>
+        <note category="location">src/app/features/premium/premium.html:107,108</note>
       </notes>
       <segment>
         <source>Puis-je rester en version gratuite ?</source>
@@ -5205,7 +5302,7 @@
     </unit>
     <unit id="premium.ouiAussiLongtempsVous">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:105,108</note>
+        <note category="location">src/app/features/premium/premium.html:108,111</note>
       </notes>
       <segment>
         <source>Oui, aussi longtemps que vous le souhaitez. Elle ne s&apos;arrête jamais.</source>
@@ -5213,7 +5310,7 @@
     </unit>
     <unit id="premium.sePasseTIl">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:108,109</note>
+        <note category="location">src/app/features/premium/premium.html:111,112</note>
       </notes>
       <segment>
         <source>Que se passe-t-il à la fin de mon Premium ?</source>
@@ -5221,7 +5318,7 @@
     </unit>
     <unit id="premium.ilArreteAutomatiquementDate">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:110,114</note>
+        <note category="location">src/app/features/premium/premium.html:113,117</note>
       </notes>
       <segment>
         <source> Il s&apos;arrête automatiquement à la date de fin, sans aucun prélèvement. Votre compte repasse en version gratuite et vous gardez votre progression. </source>
@@ -5229,7 +5326,7 @@
     </unit>
     <unit id="premium.premiumChangeTIl">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:115,116</note>
+        <note category="location">src/app/features/premium/premium.html:118,119</note>
       </notes>
       <segment>
         <source>Le Premium change-t-il mon parcours ?</source>
@@ -5237,7 +5334,7 @@
     </unit>
     <unit id="premium.nonVousVoyezToujours">
       <notes>
-        <note category="location">src/app/features/premium/premium.html:117,120</note>
+        <note category="location">src/app/features/premium/premium.html:120,123</note>
       </notes>
       <segment>
         <source> Non. Vous voyez toujours les matières de votre parcours, mais toutes leurs leçons et tous leurs exercices sont ouverts. </source>
@@ -5245,7 +5342,7 @@
     </unit>
     <unit id="premium.mensuelle">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:28</note>
+        <note category="location">src/app/features/premium/premium.ts:33</note>
       </notes>
       <segment>
         <source>Mensuelle</source>
@@ -5253,7 +5350,7 @@
     </unit>
     <unit id="premium.moisPremium">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:29</note>
+        <note category="location">src/app/features/premium/premium.ts:34</note>
       </notes>
       <segment>
         <source>Un mois de Premium.</source>
@@ -5261,7 +5358,7 @@
     </unit>
     <unit id="premium.annuelle">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:33</note>
+        <note category="location">src/app/features/premium/premium.ts:39</note>
       </notes>
       <segment>
         <source>Annuelle</source>
@@ -5269,7 +5366,7 @@
     </unit>
     <unit id="premium.anneeScolaireComplete">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:34</note>
+        <note category="location">src/app/features/premium/premium.ts:40</note>
       </notes>
       <segment>
         <source>Une année scolaire complète.</source>
@@ -5277,7 +5374,7 @@
     </unit>
     <unit id="premium.messageProlonger">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:44</note>
+        <note category="location">src/app/features/premium/premium.ts:50</note>
       </notes>
       <segment>
         <source>Bonjour, je souhaite prolonger mon Premium JàngTech.</source>
@@ -5285,7 +5382,7 @@
     </unit>
     <unit id="premium.messagePasser">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:45</note>
+        <note category="location">src/app/features/premium/premium.ts:51</note>
       </notes>
       <segment>
         <source>Bonjour, je souhaite passer au Premium JàngTech.</source>
@@ -5293,7 +5390,7 @@
     </unit>
     <unit id="premium.messageCompte">
       <notes>
-        <note category="location">src/app/features/premium/premium.ts:53</note>
+        <note category="location">src/app/features/premium/premium.ts:59</note>
       </notes>
       <segment>
         <source>Mon compte : <ph id="0" equiv="nom" disp="nom"/>, <ph id="1" equiv="contact" disp="contact"/>.</source>

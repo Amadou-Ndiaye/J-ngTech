@@ -79,15 +79,19 @@
     <div class="grille grille--2 offres">
       <app-carte-abonnement
         titre="Gratuit"
+        i18n-titre="@@accueil.offreGratuit"
         sousTitre="Pour bien démarrer"
+        i18n-sousTitre="@@accueil.offreGratuitSousTitre"
         [points]="pointsGratuit"
       >
         <a i18n="@@accueil.commencer" class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
       </app-carte-abonnement>
       <app-carte-abonnement
         titre="Premium"
-        sousTitre="Formule mensuelle ou annuelle"
+        i18n-titre="@@accueil.offrePremium"
+        [sousTitre]="sousTitrePremium"
         etiquette="Pour aller plus loin"
+        i18n-etiquette="@@accueil.offrePremiumEtiquette"
         [points]="pointsPremium"
         miseEnAvant
       >

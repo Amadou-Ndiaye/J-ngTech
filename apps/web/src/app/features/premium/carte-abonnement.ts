@@ -1,5 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 
+import { LignePrix } from '../../core/offres';
+
 /**
  * Carte d'une offre ou d'une formule d'abonnement (Gratuit, Premium, mensuelle, annuelle).
  * Le bouton d'action se place dans la carte (contenu projeté), en bas.
@@ -15,8 +17,17 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
         <p class="etiquette">{{ etiquette() }}</p>
       }
       <h3>{{ titre() }}</h3>
-      @if (prix()) {
-        <p class="prix">{{ prix() }}</p>
+      @if (prix().length === 1 && !prix()[0].cycle) {
+        <p class="prix">{{ prix()[0].prix }}</p>
+      } @else if (prix().length) {
+        <dl class="tarifs">
+          @for (ligne of prix(); track ligne.cycle) {
+            <div>
+              <dt>{{ ligne.cycle }}</dt>
+              <dd class="prix">{{ ligne.prix }}</dd>
+            </div>
+          }
+        </dl>
       }
       @if (sousTitre()) {
         <p class="sous-titre">{{ sousTitre() }}</p>
@@ -65,6 +76,30 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--jt-vert-fonce);
+    }
+
+    .tarifs {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0;
+    }
+
+    .tarifs div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 0.75rem;
+      padding-block: 0.25rem;
+      border-bottom: 1px dashed var(--jt-bordure);
+    }
+
+    .tarifs dt {
+      font-weight: 600;
+    }
+
+    .tarifs dd {
+      margin: 0;
     }
 
     .coches {
@@ -128,8 +163,8 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
 export class CarteAbonnement {
   readonly titre = input.required<string>();
   readonly sousTitre = input<string>('');
-  /** Ex. « 2 000 FCFA / mois » (voir libellePrix). Vide : pas de ligne de prix. */
-  readonly prix = input<string>('');
+  /** Prix par cycle (voir lignesPrix). Vide : pas de prix affiché. */
+  readonly prix = input<readonly LignePrix[]>([]);
   /** Petite pastille au-dessus du titre, ex. « Pour aller plus loin ». */
   readonly etiquette = input<string>('');
   readonly points = input<readonly string[]>([]);

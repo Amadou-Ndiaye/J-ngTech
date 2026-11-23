@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { CONTACT, lienWhatsappAvecMessage } from '../../core/contact';
-import { COMPARAISON, Formule, libellePrix } from '../../core/offres';
+import { COMPARAISON, Formule, LignePrix, lignesPrix } from '../../core/offres';
 import { CarteAbonnement } from './carte-abonnement';
 
 /**
@@ -22,19 +22,25 @@ export class Premium {
   protected readonly auth = inject(AuthService);
 
   protected readonly comparaison = COMPARAISON;
-  protected readonly formules: { cle: Formule; nom: string; precision: string }[] = [
+  protected readonly formules: {
+    cle: Formule;
+    nom: string;
+    precision: string;
+    prix: LignePrix[];
+  }[] = [
     {
       cle: 'mensuelle',
       nom: $localize`:@@premium.mensuelle:Mensuelle`,
       precision: $localize`:@@premium.moisPremium:Un mois de Premium.`,
+      prix: lignesPrix('mensuelle'),
     },
     {
       cle: 'annuelle',
       nom: $localize`:@@premium.annuelle:Annuelle`,
       precision: $localize`:@@premium.anneeScolaireComplete:Une année scolaire complète.`,
+      prix: lignesPrix('annuelle'),
     },
   ];
-  protected readonly libellePrix = libellePrix;
   protected readonly lienQuestion = CONTACT.whatsappLien;
 
   /** Message WhatsApp prérempli : le compte est indiqué pour faciliter l'activation. */

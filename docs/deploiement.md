@@ -234,4 +234,5 @@ Technique (vérifié par `jangtech:verifier-production` et le point 6) :
 - [ ] Conditions d'utilisation et Politique de confidentialité relues par un professionnel. La Politique de confidentialité liste trois points « à préciser avant le lancement » : durée de conservation des informations d'abonnement, lieu d'hébergement des données, coordonnées du responsable des données.
 - [ ] Obligations de déclaration auprès de la CDP vérifiées.
 - [ ] Contenus relus par des enseignants. Seuls les contenus avec une source vérifiable sont passés en « validé ».
-- [ ] Prix et moyens de paiement du Premium décidés (le Premium est activé à la main par l'administrateur pour l'instant).
+- [x] Prix mensuels du Premium fixés (23/11/2026) : collège 1 500 FCFA, lycée et université 2 500 FCFA (`apps/web/src/app/core/offres.ts`).
+- [ ] Prix annuel et numéro de paiement mobile money décidés (le Premium est activé à la main par l'administrateur pour l'instant).

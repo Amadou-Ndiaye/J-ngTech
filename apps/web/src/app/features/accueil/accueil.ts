@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { CONTACT } from '../../core/contact';
+import { prixDeDepart } from '../../core/offres';
 import { AccueilBanniere } from './accueil-banniere';
 import { AccueilCours } from './accueil-cours';
 import { AccueilParcours } from './accueil-parcours';
@@ -52,6 +53,10 @@ export class Accueil {
     $localize`:@@accueil.exercicesVousEntrainer:Des exercices pour vous entraîner`,
     $localize`:@@accueil.progressionConseilsRevision:Votre progression et des conseils de révision`,
   ];
+
+  /** « Dès 1 500 FCFA / mois », calculé à partir des prix (core/offres.ts). */
+  protected readonly sousTitrePremium =
+    prixDeDepart() ?? $localize`:@@accueil.formuleMensuelleAnnuelle:Formule mensuelle ou annuelle`;
 
   protected readonly pointsPremium = [
     $localize`:@@accueil.toutesLeconsAvecLeurs:Toutes les leçons, avec leurs vidéos et PDF`,

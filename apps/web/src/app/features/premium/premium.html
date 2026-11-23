@@ -54,12 +54,15 @@
       <li>
         <app-carte-abonnement
           [titre]="formule.nom"
-          [prix]="libellePrix(formule.cle)"
+          [prix]="formule.prix"
           [sousTitre]="formule.precision"
         />
       </li>
     }
   </ul>
+  <p i18n="@@premium.prixSelonCycle" class="aide">
+    Le prix dépend de votre cycle : celui de votre parcours (collège, lycée ou université).
+  </p>
   <p i18n="@@premium.paiementMobileMoneyWave" class="aide">
     Paiement par mobile money (Wave, Orange Money…). Pas de renouvellement automatique.
   </p>
@@ -71,9 +74,9 @@
         <strong>Créez votre compte gratuit</strong> et choisissez votre parcours.
       </li>
     }
-    <li i18n="@@premium.ecrivezNousWhatsappNous">
-      <strong>Écrivez-nous sur WhatsApp</strong> : nous vous indiquons le prix et le numéro de
-      paiement.
+    <li i18n="@@premium.ecrivezNousWhatsappNumero">
+      <strong>Écrivez-nous sur WhatsApp</strong> : nous vous confirmons le prix de votre cycle et
+      vous indiquons le numéro de paiement.
     </li>
     <li i18n="@@premium.payezMobileMoneyWave"><strong>Payez par mobile money</strong> (Wave, Orange Money…).</li>
     <li i18n="@@premium.nousActivonsPremiumTous">

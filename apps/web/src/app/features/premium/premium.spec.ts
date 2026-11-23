@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { Utilisateur } from '../../core/auth/utilisateur';
-import { TARIFS, libellePrix } from '../../core/offres';
+import { TARIFS, lignesPrix, prixDeDepart } from '../../core/offres';
 import { Premium } from './premium';
 
 const ELEVE: Utilisateur = {
@@ -44,8 +44,10 @@ function lien(page: HTMLElement, texte: string): HTMLAnchorElement | undefined {
 }
 
 describe('Premium', () => {
+  // Prix fixés par le porteur de projet ; chaque test qui les change les remet ensuite.
+  const prixFixes = structuredClone(TARIFS);
   afterEach(() => {
-    TARIFS.mensuelle = null;
+    Object.assign(TARIFS, structuredClone(prixFixes));
   });
 
   it('compare les offres dans un tableau accessible', async () => {
@@ -59,20 +61,39 @@ describe('Premium', () => {
     expect(page.querySelectorAll('tbody th[scope="row"]').length).toBe(lignes.length);
   });
 
-  it("n'invente aucun prix", async () => {
+  it('affiche le prix mensuel de chaque cycle, sans inventer le prix annuel', async () => {
     const page = await afficher(null);
+    const [mensuelle, annuelle] = [...page.querySelectorAll('app-carte-abonnement')];
 
-    const prix = [...page.querySelectorAll('app-carte-abonnement .prix')].map((p) =>
-      p.textContent?.trim(),
+    const lignes = [...mensuelle.querySelectorAll('.tarifs div')].map((l) =>
+      [l.querySelector('dt')?.textContent?.trim(), l.querySelector('dd')?.textContent?.trim()].join(
+        ' : ',
+      ),
     );
-    expect(prix).toEqual(['Prix bientôt disponible', 'Prix bientôt disponible']);
+    expect(lignes).toEqual([
+      'Collège : 1 500 FCFA / mois',
+      'Lycée : 2 500 FCFA / mois',
+      'Université : 2 500 FCFA / mois',
+    ]);
+    expect(annuelle.querySelector('.prix')?.textContent?.trim()).toBe('Prix bientôt disponible');
+    expect(annuelle.querySelector('.tarifs')).toBeNull();
   });
 
-  it('formate un prix une fois fixé', () => {
-    TARIFS.mensuelle = 2000;
+  it('formate les prix, et ne montre « Dès … » que si un prix mensuel est fixé', () => {
+    TARIFS.moyen.annuelle = 15000;
 
-    expect(libellePrix('mensuelle')).toBe('2 000 FCFA / mois');
-    expect(libellePrix('annuelle')).toBe('Prix bientôt disponible');
+    expect(lignesPrix('annuelle')).toEqual([
+      { cycle: 'Collège', prix: '15 000 FCFA / an' },
+      { cycle: 'Lycée', prix: 'Prix bientôt disponible' },
+      { cycle: 'Université', prix: 'Prix bientôt disponible' },
+    ]);
+    expect(prixDeDepart()).toBe('Dès 1 500 FCFA / mois');
+
+    for (const cycle of Object.values(TARIFS)) {
+      cycle.mensuelle = null;
+    }
+    expect(lignesPrix('mensuelle')).toEqual([{ cycle: null, prix: 'Prix bientôt disponible' }]);
+    expect(prixDeDepart()).toBeNull();
   });
 
   it('invite un visiteur à créer son compte gratuit', async () => {

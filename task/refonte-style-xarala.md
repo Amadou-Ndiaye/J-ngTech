@@ -38,5 +38,5 @@ Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /uni
 
 - La suite du cahier des charges n'a jamais été reçue : remplacée par `specs/proposition-suite-refonte.md` (validée le 22/11).
 - Les photos : des photos libres (Unsplash) sont en place depuis le 23/11 ; à remplacer par les vôtres quand vous voulez (`docs/photos.md`).
-- Le prix du Premium en FCFA.
+- Le prix du Premium : mensuel fixé le 23/11 (collège 1 500 FCFA, lycée et université 2 500 FCFA) ; prix annuel encore à fixer.
 - Les vrais témoignages (avec accord, et accord parental pour un mineur) : à saisir dans Administration → Témoignages.

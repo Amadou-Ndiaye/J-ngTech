@@ -11,7 +11,7 @@ import { CarteCoursVue } from './cours';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let c = cours();
-    <article class="carte">
+    <article class="boite">
       <div class="vignette">
         <img [ngSrc]="c.image" width="400" height="220" alt="" />
         <span class="etiquette">{{ c.niveau }}</span>
@@ -50,7 +50,8 @@ import { CarteCoursVue } from './cours';
       height: 100%;
     }
 
-    .carte {
+    /* « boite » et non « carte » : la classe globale .carte ajouterait une marge intérieure. */
+    .boite {
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -61,16 +62,23 @@ import { CarteCoursVue } from './cours';
       box-shadow: var(--jt-ombre-carte);
       transition:
         transform 0.2s,
+        border-color 0.2s,
         box-shadow 0.2s;
     }
 
-    .carte:hover {
+    .boite:hover {
       transform: translateY(-4px);
+      border-color: rgb(11 93 59 / 35%);
       box-shadow: 0 18px 40px -20px rgb(7 63 40 / 45%);
     }
 
     .vignette {
       position: relative;
+      overflow: hidden;
+    }
+
+    .boite:hover img {
+      transform: scale(1.03);
     }
 
     img {
@@ -79,6 +87,7 @@ import { CarteCoursVue } from './cours';
       height: auto;
       aspect-ratio: 400 / 220;
       object-fit: cover;
+      transition: transform 0.3s;
     }
 
     .etiquette,
@@ -178,8 +187,9 @@ import { CarteCoursVue } from './cours';
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .carte,
-      .carte:hover {
+      .boite,
+      .boite:hover,
+      .boite:hover img {
         transition: none;
         transform: none;
       }

@@ -33,6 +33,7 @@ use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
+use App\Http\Controllers\MesStatistiquesController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ParcoursController;
 use App\Http\Controllers\QuestionsFrequentesController;
@@ -90,6 +91,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->whereNumber('id')
         ->name('parcours.historique.retirer');
     Route::get('/catalogue', CatalogueController::class)->name('catalogue');
+    Route::get('/moi/statistiques', MesStatistiquesController::class)->name('statistiques.moi');
 
     Route::get('/matieres/{programme}', [MatiereApprenantController::class, 'show'])->name('matiere');
     Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');

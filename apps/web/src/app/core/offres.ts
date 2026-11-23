@@ -46,4 +46,9 @@ export const COMPARAISON: LigneComparaison[] = [
   { element: 'Votre note à chaque quiz', gratuit: true, premium: true },
   { element: 'Corrigé détaillé de chaque question', gratuit: false, premium: true },
   { element: 'Progression et conseils de révision', gratuit: true, premium: true },
+  {
+    element: 'Statistiques détaillées (activité, évolution des notes)',
+    gratuit: false,
+    premium: true,
+  },
 ];

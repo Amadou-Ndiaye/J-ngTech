@@ -1,0 +1,176 @@
+<section class="page page--large">
+  <p><a routerLink="/catalogue">← Mes cours</a></p>
+  <h1>Mes statistiques</h1>
+
+  @if (reserveAuPremium()) {
+    <p>Les statistiques détaillées sont réservées aux abonnés Premium. Elles montrent :</p>
+    <ul>
+      <li>vos chiffres clés : leçons terminées, quiz faits, score moyen, jours d'activité ;</li>
+      <li>votre activité semaine par semaine ;</li>
+      <li>votre avancement dans chaque matière, chapitre par chapitre ;</li>
+      <li>l'évolution de vos notes aux quiz refaits.</li>
+    </ul>
+    <p>
+      Votre progression de base (score et niveau de maîtrise par matière) reste visible dans
+      <a routerLink="/catalogue">Mes cours</a>.
+    </p>
+    <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+  } @else if (statistiques.error()) {
+    <p class="alerte" role="alert">Impossible de charger vos statistiques. Réessayez plus tard.</p>
+  } @else if (donnees(); as s) {
+    <section aria-labelledby="titre-resume">
+      <h2 id="titre-resume" class="visuellement-cache">Chiffres clés</h2>
+      <ul class="chiffres">
+        <li>
+          <strong>{{ s.resume.lecons_terminees }}</strong>
+          <span>{{ s.resume.lecons_terminees > 1 ? 'leçons terminées' : 'leçon terminée' }}</span>
+        </li>
+        <li>
+          <strong>{{ s.resume.quiz_faits }}</strong>
+          <span>
+            {{ s.resume.quiz_faits > 1 ? 'quiz faits' : 'quiz fait' }}
+            ({{ s.resume.essais }} {{ s.resume.essais > 1 ? 'essais' : 'essai' }})
+          </span>
+        </li>
+        <li>
+          <strong>{{ s.resume.score_moyen === null ? '—' : s.resume.score_moyen + ' %' }}</strong>
+          <span>score moyen (dernier essai)</span>
+        </li>
+        <li>
+          <strong>{{ s.resume.jours_actifs_30 }}</strong>
+          <span>{{ s.resume.jours_actifs_30 > 1 ? 'jours' : 'jour' }} d'activité sur 30</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-activite">
+      <h2 id="titre-activite">Activité des 8 dernières semaines</h2>
+      <p class="aide">Leçons terminées et essais de quiz, chaque semaine (du lundi au dimanche).</p>
+      @if (activiteVide()) {
+        <p>Aucune activité sur cette période. Terminez une leçon ou faites un quiz pour commencer.</p>
+      } @else {
+        <ol class="graphique">
+          @for (semaine of semaines(); track semaine.debut; let derniere = $last) {
+            <li class="colonne" [class.colonne--actuelle]="derniere">
+              <span class="visuellement-cache">
+                {{ derniere ? 'Cette semaine' : 'Semaine du ' + semaine.libelle }} :
+                {{ semaine.lecons }} leçon(s) terminée(s), {{ semaine.essais }} essai(s) de quiz.
+              </span>
+              <span class="zone" aria-hidden="true">
+                @if (derniere && semaine.total > 0) {
+                  <span class="valeur">{{ semaine.total }}</span>
+                }
+                <span class="barre" [style.height.%]="semaine.hauteur"></span>
+                <span class="bulle">
+                  {{ semaine.lecons }} leçon(s)<br />{{ semaine.essais }} essai(s)
+                </span>
+              </span>
+              <span class="etiquette" aria-hidden="true">{{ semaine.libelle }}</span>
+            </li>
+          }
+        </ol>
+      }
+      <details>
+        <summary>Voir le tableau</summary>
+        <div class="defilement">
+          <table>
+            <caption class="visuellement-cache">Activité par semaine</caption>
+            <thead>
+              <tr>
+                <th scope="col">Semaine du</th>
+                <th scope="col">Leçons terminées</th>
+                <th scope="col">Essais de quiz</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (semaine of semaines(); track semaine.debut) {
+                <tr>
+                  <th scope="row">{{ jourCourt(semaine.debut) }}</th>
+                  <td>{{ semaine.lecons }}</td>
+                  <td>{{ semaine.essais }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="titre-matieres">
+      <h2 id="titre-matieres">Par matière</h2>
+      <ul class="matieres">
+        @for (m of s.matieres; track m.id) {
+          <li class="carte">
+            <h3>
+              <a [routerLink]="['/matieres', m.id]">{{ m.libelle }}</a>
+            </h3>
+            <p>
+              <span class="badge" [class]="'badge--' + (m.maitrise ?? 'aucune')">
+                {{ libelleMaitrise(m.maitrise) }}
+              </span>
+              @if (m.score !== null) {
+                {{ m.score }} %
+              }
+            </p>
+            <p class="ligne">
+              <span>Leçons terminées : {{ m.lecons_terminees }} / {{ m.nombre_lecons }}</span>
+              <span class="jauge" aria-hidden="true">
+                <span [style.width.%]="pourcentage(m.lecons_terminees, m.nombre_lecons)"></span>
+              </span>
+            </p>
+            <p class="ligne">
+              <span>Quiz faits : {{ m.quiz_faits }} / {{ m.nombre_quiz }}</span>
+              <span class="jauge" aria-hidden="true">
+                <span [style.width.%]="pourcentage(m.quiz_faits, m.nombre_quiz)"></span>
+              </span>
+            </p>
+            <p class="aide">
+              Chapitres : {{ m.chapitres.maitrise }} maîtrisé(s) · {{ m.chapitres.en_cours }} en
+              cours · {{ m.chapitres.a_revoir }} à revoir · {{ m.chapitres.non_commence }} non
+              commencé(s)
+            </p>
+          </li>
+        } @empty {
+          <li>Aucune matière dans votre parcours pour l'instant.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-evolution">
+      <h2 id="titre-evolution">Évolution de vos notes</h2>
+      @if (s.evolution.length === 0) {
+        <p>
+          Refaites un quiz pour voir ici si votre note progresse entre le premier et le dernier
+          essai.
+        </p>
+      } @else {
+        <div class="defilement">
+          <table>
+            <caption class="visuellement-cache">Quiz refaits : premier et dernier essai</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quiz</th>
+                <th scope="col">1er → dernier essai</th>
+                <th scope="col">Évolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of s.evolution; track e.exercice_id) {
+                <tr>
+                  <th scope="row">
+                    <a [routerLink]="['/exercices', e.exercice_id]">{{ e.titre }}</a>
+                    <span class="detail">{{ e.essais }} essais · meilleur : {{ e.meilleur }} %</span>
+                  </th>
+                  <td class="nombres">{{ e.premier }} % → {{ e.dernier }} %</td>
+                  <td class="nombres">{{ ecart(e.premier, e.dernier) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  } @else {
+    <p role="status">Chargement…</p>
+  }
+</section>

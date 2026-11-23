@@ -92,6 +92,13 @@ export const routes: Routes = [
     loadComponent: () => import('./features/apprentissage/exercice').then((m) => m.Exercice),
   },
   {
+    path: 'mes-statistiques',
+    title: 'Mes statistiques – JàngTech',
+    canActivate: [parcoursGuard],
+    loadComponent: () =>
+      import('./features/statistiques/mes-statistiques').then((m) => m.MesStatistiquesPage),
+  },
+  {
     path: 'sujets/:id',
     title: 'Sujet d’examen – JàngTech',
     canActivate: [parcoursGuard],

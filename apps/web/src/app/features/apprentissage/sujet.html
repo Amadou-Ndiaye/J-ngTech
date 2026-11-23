@@ -6,6 +6,7 @@
       <p>{{ e.message }}</p>
       <a i18n="@@sujet.decouvrirPremium" class="bouton" routerLink="/premium">Découvrir le Premium</a>
     } @else {
+      <h1 i18n="@@sujet.contenuIndisponible">Contenu indisponible</h1>
       <p class="alerte" role="alert">{{ e.message }}</p>
     }
   } @else if (sujet(); as s) {

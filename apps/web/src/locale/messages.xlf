@@ -1899,9 +1899,17 @@
         <source>Découvrir le Premium</source>
       </segment>
     </unit>
+    <unit id="exercice.contenuIndisponible">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Contenu indisponible</source>
+      </segment>
+    </unit>
     <unit id="exercice.note">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:21,22</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:22,23</note>
       </notes>
       <segment>
         <source>Votre note : <ph id="0" equiv="INTERPOLATION" disp="{{ r.score }}"/> %</source>
@@ -1909,7 +1917,7 @@
     </unit>
     <unit id="exercice.bonneReponse">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:23,28</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:24,29</note>
       </notes>
       <segment>
         <source> <ph id="0" equiv="INTERPOLATION" disp="{{ r.bonnes }}"/> bonne(s) réponse(s) sur <ph id="1" equiv="INTERPOLATION_1" disp="{{ r.total }}"/> · <pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge&quot; [class]=&quot;&apos;badge--&apos; + (r.maitrise ?? &apos;aucune&apos;)&quot;&gt;" dispEnd="&lt;/span&gt;"> <ph id="3" equiv="INTERPOLATION_2" disp="{{ libelleMaitrise(r.maitrise) }}"/> </pc></source>
@@ -1917,7 +1925,7 @@
     </unit>
     <unit id="exercice.corrigesDetaillesExplicationsSont">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:30,32</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:31,33</note>
       </notes>
       <segment>
         <source> Les corrigés détaillés (explications) sont réservés au <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Premium</pc>. </source>
@@ -1925,7 +1933,7 @@
     </unit>
     <unit id="exercice.dernierScore">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:36,39</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:37,40</note>
       </notes>
       <segment>
         <source>Votre dernier score : <ph id="0" equiv="INTERPOLATION" disp="{{ ex.dernier_score }}"/> %.</source>
@@ -1933,7 +1941,7 @@
     </unit>
     <unit id="exercice.reponse">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:62,63</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:63,64</note>
       </notes>
       <segment>
         <source>Réponse <ph id="0" equiv="INTERPOLATION" disp="{{ n + 1 }}"/> :</source>
@@ -1941,7 +1949,7 @@
     </unit>
     <unit id="exercice.recommencer">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:88,89</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:89,90</note>
       </notes>
       <segment>
         <source>Recommencer</source>
@@ -1949,7 +1957,7 @@
     </unit>
     <unit id="exercice.retourMatiere">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:90,92</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:91,93</note>
       </notes>
       <segment>
         <source> Retour à la matière </source>
@@ -1957,7 +1965,7 @@
     </unit>
     <unit id="exercice.validerMesReponses">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:95,97</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:96,98</note>
       </notes>
       <segment>
         <source> Valider mes réponses </source>
@@ -1965,7 +1973,7 @@
     </unit>
     <unit id="exercice.questionSansReponseCompte">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:98,102</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:99,103</note>
       </notes>
       <segment>
         <source>Une question sans réponse compte comme fausse.</source>
@@ -1973,7 +1981,7 @@
     </unit>
     <unit id="exercice.chargement">
       <notes>
-        <note category="location">src/app/features/apprentissage/exercice.html:103,106</note>
+        <note category="location">src/app/features/apprentissage/exercice.html:104,107</note>
       </notes>
       <segment>
         <source>Chargement…</source>
@@ -2011,9 +2019,17 @@
         <source>Découvrir le Premium</source>
       </segment>
     </unit>
+    <unit id="lecon.contenuIndisponible">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Contenu indisponible</source>
+      </segment>
+    </unit>
     <unit id="lecon.leconTerminee">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:32,34</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:33,35</note>
       </notes>
       <segment>
         <source>✓ Leçon terminée</source>
@@ -2021,7 +2037,7 @@
     </unit>
     <unit id="lecon.jAiTermineCette">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:35,37</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:36,38</note>
       </notes>
       <segment>
         <source> J&apos;ai terminé cette leçon </source>
@@ -2029,7 +2045,7 @@
     </unit>
     <unit id="lecon.leconsChapitre">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:40</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:41</note>
       </notes>
       <segment>
         <source>Leçons du chapitre</source>
@@ -2037,7 +2053,7 @@
     </unit>
     <unit id="lecon.leconPrecedente">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:42,44</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:43,45</note>
       </notes>
       <segment>
         <source>← Leçon précédente</source>
@@ -2045,7 +2061,7 @@
     </unit>
     <unit id="lecon.leconSuivante">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:45,47</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:46,48</note>
       </notes>
       <segment>
         <source>Leçon suivante →</source>
@@ -2053,7 +2069,7 @@
     </unit>
     <unit id="lecon.exercicesChapitre">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:47,50</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:48,51</note>
       </notes>
       <segment>
         <source>Exercices du chapitre →</source>
@@ -2061,7 +2077,7 @@
     </unit>
     <unit id="lecon.chargement">
       <notes>
-        <note category="location">src/app/features/apprentissage/lecon.html:51,54</note>
+        <note category="location">src/app/features/apprentissage/lecon.html:52,55</note>
       </notes>
       <segment>
         <source>Chargement…</source>
@@ -2075,9 +2091,17 @@
         <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
       </segment>
     </unit>
+    <unit id="matiere.contenuIndisponible">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:5,6</note>
+      </notes>
+      <segment>
+        <source>Contenu indisponible</source>
+      </segment>
+    </unit>
     <unit id="matiere.competencesVisees">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:27,28</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:28,29</note>
       </notes>
       <segment>
         <source>Compétences visées</source>
@@ -2085,7 +2109,7 @@
     </unit>
     <unit id="matiere.chapitresCetteMatiereSont">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:33,36</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:34,37</note>
       </notes>
       <segment>
         <source>Les chapitres de cette matière sont en préparation. Revenez bientôt.</source>
@@ -2093,7 +2117,7 @@
     </unit>
     <unit id="matiere.chapitre">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:39,41</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:40,42</note>
       </notes>
       <segment>
         <source> Chapitre <ph id="0" equiv="INTERPOLATION" disp="{{ numero + 1 }}"/> : <ph id="1" equiv="INTERPOLATION_1" disp="{{ chapitre.titre }}"/> </source>
@@ -2101,7 +2125,7 @@
     </unit>
     <unit id="matiere.finCeChapitreVous">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:54,56</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:55,57</note>
       </notes>
       <segment>
         <source>À la fin de ce chapitre, vous saurez :</source>
@@ -2109,7 +2133,7 @@
     </unit>
     <unit id="matiere.lecons">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:64,65</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:65,66</note>
       </notes>
       <segment>
         <source>Leçons</source>
@@ -2117,9 +2141,9 @@
     </unit>
     <unit id="matiere.premium">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:72,74</note>
-        <note category="location">src/app/features/apprentissage/matiere.html:104,106</note>
-        <note category="location">src/app/features/apprentissage/matiere.html:135,137</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:73,75</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:105,107</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:136,138</note>
       </notes>
       <segment>
         <source>Premium</source>
@@ -2127,7 +2151,7 @@
     </unit>
     <unit id="matiere.contientVideo">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:75</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:76</note>
       </notes>
       <segment>
         <source>Contient une vidéo</source>
@@ -2135,7 +2159,7 @@
     </unit>
     <unit id="matiere.video">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:75,77</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:76,78</note>
       </notes>
       <segment>
         <source>▶ Vidéo</source>
@@ -2143,7 +2167,7 @@
     </unit>
     <unit id="matiere.documentsPdf">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:78</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:79</note>
       </notes>
       <segment>
         <source>Documents PDF</source>
@@ -2151,7 +2175,7 @@
     </unit>
     <unit id="matiere.terminee">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:83,84</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:84,85</note>
       </notes>
       <segment>
         <source>Terminée</source>
@@ -2159,7 +2183,7 @@
     </unit>
     <unit id="matiere.commencee">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:85,87</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:86,88</note>
       </notes>
       <segment>
         <source>Commencée</source>
@@ -2167,7 +2191,7 @@
     </unit>
     <unit id="matiere.exercices">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:96,97</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:97,98</note>
       </notes>
       <segment>
         <source>Exercices</source>
@@ -2175,7 +2199,7 @@
     </unit>
     <unit id="matiere.dernierScore">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:107,108</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:108,109</note>
       </notes>
       <segment>
         <source>Dernier score : <ph id="0" equiv="INTERPOLATION" disp="{{ exercice.score }}"/> %</source>
@@ -2183,7 +2207,7 @@
     </unit>
     <unit id="matiere.entrainer">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:121,122</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:122,123</note>
       </notes>
       <segment>
         <source>S&apos;entraîner au <ph id="0" equiv="INTERPOLATION" disp="{{ m.examen }}"/></source>
@@ -2191,7 +2215,7 @@
     </unit>
     <unit id="matiere.sujetsExamenAvecLeur">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:124,126</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:125,127</note>
       </notes>
       <segment>
         <source> Des sujets d&apos;examen avec leur corrigé, réservés aux abonnés Premium. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Découvrir le Premium</pc></source>
@@ -2199,7 +2223,7 @@
     </unit>
     <unit id="matiere.chargement">
       <notes>
-        <note category="location">src/app/features/apprentissage/matiere.html:149,152</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:150,153</note>
       </notes>
       <segment>
         <source>Chargement…</source>
@@ -2270,9 +2294,17 @@
         <source>Découvrir le Premium</source>
       </segment>
     </unit>
+    <unit id="sujet.contenuIndisponible">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Contenu indisponible</source>
+      </segment>
+    </unit>
     <unit id="sujet.entrainement">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:17,18</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:18,19</note>
       </notes>
       <segment>
         <source>Entraînement au <ph id="0" equiv="INTERPOLATION" disp="{{ s.examen }}"/></source>
@@ -2280,7 +2312,7 @@
     </unit>
     <unit id="sujet.duree">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:20,23</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:21,24</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge&quot;&gt;" dispEnd="&lt;/span&gt;">Durée : <ph id="1" equiv="INTERPOLATION" disp="{{ duree(s.duree_minutes) }}"/></pc></source>
@@ -2288,7 +2320,7 @@
     </unit>
     <unit id="sujet.enonce">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:26,27</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:27,28</note>
       </notes>
       <segment>
         <source>Énoncé</source>
@@ -2296,7 +2328,7 @@
     </unit>
     <unit id="sujet.corrige">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:42,43</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:43,44</note>
       </notes>
       <segment>
         <source>Corrigé</source>
@@ -2304,7 +2336,7 @@
     </unit>
     <unit id="sujet.conseilAvecDuree">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:46,47</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:47,48</note>
       </notes>
       <segment>
         <source>Traitez d&apos;abord le sujet seul, en <ph id="0" equiv="INTERPOLATION" disp="{{ duree(s.duree_minutes) }}"/>, puis comparez avec le corrigé.</source>
@@ -2312,7 +2344,7 @@
     </unit>
     <unit id="sujet.conseil">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:51,52</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:52,53</note>
       </notes>
       <segment>
         <source>Traitez d&apos;abord le sujet seul, puis comparez avec le corrigé.</source>
@@ -2320,7 +2352,7 @@
     </unit>
     <unit id="sujet.masquerCorrige">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:62</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:63</note>
       </notes>
       <segment>
         <source>Masquer le corrigé</source>
@@ -2328,7 +2360,7 @@
     </unit>
     <unit id="sujet.voirCorrige">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:62,63</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:63,64</note>
       </notes>
       <segment>
         <source>Voir le corrigé</source>
@@ -2336,7 +2368,7 @@
     </unit>
     <unit id="sujet.corrigeCeSujetN">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:81,84</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:82,85</note>
       </notes>
       <segment>
         <source>Le corrigé de ce sujet n&apos;est pas encore disponible.</source>
@@ -2344,7 +2376,7 @@
     </unit>
     <unit id="sujet.retourSujetsMatiere">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:85,87</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:86,88</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;/matieres&apos;, s.matiere.programme_id]&quot;&gt;" dispEnd="&lt;/a&gt;">← Retour aux sujets de la matière</pc></source>
@@ -2352,7 +2384,7 @@
     </unit>
     <unit id="sujet.chargement">
       <notes>
-        <note category="location">src/app/features/apprentissage/sujet.html:88,91</note>
+        <note category="location">src/app/features/apprentissage/sujet.html:89,92</note>
       </notes>
       <segment>
         <source>Chargement…</source>
@@ -4923,7 +4955,7 @@
     </unit>
     <unit id="carteMonCours.premium">
       <notes>
-        <note category="location">src/app/features/parcours/carte-mon-cours.ts:261</note>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:263</note>
       </notes>
       <segment>
         <source>Premium</source>
@@ -4931,7 +4963,7 @@
     </unit>
     <unit id="carteMonCours.gratuit">
       <notes>
-        <note category="location">src/app/features/parcours/carte-mon-cours.ts:265</note>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:267</note>
       </notes>
       <segment>
         <source>Gratuit</source>
@@ -5043,7 +5075,7 @@
     </unit>
     <unit id="catalogue.nouveauxCours">
       <notes>
-        <note category="location">src/app/features/parcours/catalogue.html:122,123</note>
+        <note category="location">src/app/features/parcours/catalogue.html:124,125</note>
       </notes>
       <segment>
         <source>Nouveaux cours</source>
@@ -5051,7 +5083,7 @@
     </unit>
     <unit id="catalogue.leconsAjouteesCes30">
       <notes>
-        <note category="location">src/app/features/parcours/catalogue.html:123,125</note>
+        <note category="location">src/app/features/parcours/catalogue.html:125,127</note>
       </notes>
       <segment>
         <source>Leçons ajoutées ces 30 derniers jours dans votre parcours.</source>
@@ -5059,7 +5091,7 @@
     </unit>
     <unit id="catalogue.lecon">
       <notes>
-        <note category="location">src/app/features/parcours/catalogue.html:127,131</note>
+        <note category="location">src/app/features/parcours/catalogue.html:129,133</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;/matieres&apos;, matiere.id]&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ matiere.libelle }}"/></pc><pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;precision&quot;&gt;" dispEnd="&lt;/span&gt;"> <ph id="3" equiv="INTERPOLATION_1" disp="{{ matiere.nombre_lecons }}"/> leçon(s) · <ph id="4" equiv="INTERPOLATION_2" disp="{{ libelleMaitrise(matiere.maitrise) }}"/> </pc></source>

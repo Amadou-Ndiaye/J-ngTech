@@ -6,6 +6,7 @@
       <p>{{ e.message }}</p>
       <a i18n="@@lecon.decouvrirPremium" class="bouton" routerLink="/premium">Découvrir le Premium</a>
     } @else {
+      <h1 i18n="@@lecon.contenuIndisponible">Contenu indisponible</h1>
       <p class="alerte" role="alert">{{ e.message }}</p>
     }
   } @else if (lecon(); as l) {

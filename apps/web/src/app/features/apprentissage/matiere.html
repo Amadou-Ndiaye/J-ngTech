@@ -2,6 +2,7 @@
   <p i18n="@@matiere.mesCours"><a routerLink="/catalogue">← Mes cours</a></p>
 
   @if (erreur(); as e) {
+    <h1 i18n="@@matiere.contenuIndisponible">Contenu indisponible</h1>
     <p class="alerte" role="alert">{{ e.message }}</p>
   } @else if (page(); as m) {
     <h1>{{ m.matiere }}</h1>

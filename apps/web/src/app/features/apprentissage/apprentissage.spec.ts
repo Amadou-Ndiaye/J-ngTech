@@ -409,3 +409,25 @@ describe('Sujet', () => {
     expect(element.querySelector('a[href="/premium"]')).not.toBeNull();
   });
 });
+
+describe('Contenu introuvable', () => {
+  const PAGES = [
+    { nom: 'Matière', composant: Matiere, appel: service.matiere },
+    { nom: 'Leçon', composant: Lecon, appel: service.lecon },
+    { nom: 'Exercice', composant: Exercice, appel: service.exercice },
+    { nom: 'Sujet', composant: Sujet, appel: service.sujet },
+  ] as const;
+
+  it.each(PAGES)(
+    '$nom : la page garde un titre et explique le problème',
+    async ({ composant, appel }) => {
+      appel.mockRejectedValue(new HttpErrorResponse({ status: 404 }));
+      const element: HTMLElement = (await afficher(composant as Type<unknown>)).nativeElement;
+
+      expect(element.querySelector('h1')?.textContent?.trim()).toBe('Contenu indisponible');
+      expect(element.querySelector('[role="alert"]')?.textContent?.trim()).toBe(
+        'Ce contenu est introuvable.',
+      );
+    },
+  );
+});

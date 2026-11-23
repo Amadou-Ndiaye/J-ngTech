@@ -21,6 +21,7 @@ const COURS = [
     chapitres: 2,
     lecons: 5,
     exercices: 1,
+    lecons_gratuites: 5,
   },
 ];
 
@@ -57,6 +58,7 @@ describe('Accueil', () => {
   async function afficher(
     chiffres: object | 'erreur' = CHIFFRES,
     temoignages: object[] = [],
+    cours: object = { populaires: COURS, selon_les_apprenants: false, gratuits: [] },
   ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       imports: [Accueil],
@@ -85,7 +87,7 @@ describe('Accueil', () => {
     }
     // La section des cours (composant enfant) lance sa propre requête.
     TestBed.tick();
-    http.expectOne('/api/cours').flush({ data: COURS });
+    http.expectOne('/api/cours').flush({ data: cours });
     http.expectOne('/api/temoignages').flush({ data: temoignages });
     await fixture.whenStable();
     return fixture.nativeElement;
@@ -187,6 +189,40 @@ describe('Accueil', () => {
     expect(carte?.textContent).toContain('5 leçons');
     expect(carte?.textContent).toContain('1 exercice');
     expect(carte?.querySelector('a')?.getAttribute('href')).toBe('/cours/4');
+  });
+
+  it('parle de « Cours populaires » seulement selon les vrais apprenants', async () => {
+    utilisateur.set(null);
+    let page = await afficher();
+    expect(page.querySelector('#titre-cours')?.textContent).toContain(
+      'Des cours pour votre classe',
+    );
+
+    TestBed.resetTestingModule();
+    page = await afficher(CHIFFRES, [], {
+      populaires: COURS,
+      selon_les_apprenants: true,
+      gratuits: [],
+    });
+    expect(page.querySelector('#titre-cours')?.textContent).toContain('Cours populaires');
+  });
+
+  it('liste les cours gratuits en cartes compactes, et cache la section sans cours', async () => {
+    utilisateur.set(null);
+    let page = await afficher();
+    expect(page.querySelector('#titre-gratuits')).toBeNull();
+
+    TestBed.resetTestingModule();
+    page = await afficher(CHIFFRES, [], {
+      populaires: [],
+      selon_les_apprenants: false,
+      gratuits: COURS,
+    });
+    const section = page.querySelector('#titre-gratuits')!.closest('section')!;
+    const carte = section.querySelector('app-carte-cours');
+    expect(carte?.classList).toContain('compacte');
+    expect(carte?.querySelector('.acces')?.textContent).toContain('Gratuit');
+    expect(page.querySelector('#titre-cours')).toBeNull();
   });
 
   it('propose de nous écrire sur WhatsApp', async () => {

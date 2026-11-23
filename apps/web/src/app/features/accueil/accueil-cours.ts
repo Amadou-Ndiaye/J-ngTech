@@ -5,21 +5,38 @@ import { RouterLink } from '@angular/router';
 import { CarteCours } from '../cours/carte-cours';
 import { CoursPublic, versCarte } from '../cours/cours';
 
-/** Section « Nos cours » de l'accueil : les 6 cours les plus fournis, puis lien vers le catalogue. */
+/** Réponse de `GET /api/cours`. */
+interface CoursAccueil {
+  populaires: CoursPublic[];
+  /** Faux tant qu'aucun apprenant n'a ouvert de leçon : on ne parle pas de « populaires ». */
+  selon_les_apprenants: boolean;
+  gratuits: CoursPublic[];
+}
+
+/**
+ * Sections « Cours populaires » (ou « Des cours pour votre classe ») et « Cours gratuits »
+ * de l'accueil. Chaque section reste cachée si elle n'a aucun cours.
+ */
 @Component({
   selector: 'app-accueil-cours',
   imports: [RouterLink, CarteCours],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (cartes().length) {
+    @if (populaires().length) {
       <section id="cours" class="section conteneur" aria-labelledby="titre-cours">
         <header class="section__tete">
-          <p class="surtitre">Nos cours</p>
-          <h2 id="titre-cours">Des cours pour votre classe</h2>
-          <p>Leçons claires, exercices corrigés : commencez gratuitement.</p>
+          @if (selonLesApprenants()) {
+            <p class="surtitre">Les plus suivis</p>
+            <h2 id="titre-cours">Cours populaires</h2>
+            <p>Les cours que les élèves et étudiants de JàngTech suivent le plus.</p>
+          } @else {
+            <p class="surtitre">Nos cours</p>
+            <h2 id="titre-cours">Des cours pour votre classe</h2>
+            <p>Leçons claires, exercices corrigés : commencez gratuitement.</p>
+          }
         </header>
-        <ul class="cours">
-          @for (c of cartes(); track c.id) {
+        <ul class="grille">
+          @for (c of populaires(); track c.id) {
             <li><app-carte-cours [cours]="c" /></li>
           }
         </ul>
@@ -28,13 +45,27 @@ import { CoursPublic, versCarte } from '../cours/cours';
         </p>
       </section>
     }
+
+    @if (gratuits().length) {
+      <section class="section section--teintee" aria-labelledby="titre-gratuits">
+        <div class="conteneur">
+          <header class="section__tete section__tete--gauche">
+            <p class="surtitre">Cours gratuits</p>
+            <h2 id="titre-gratuits">Vous débutez ? Commencez sans payer.</h2>
+            <p>Toutes les leçons de ces cours sont gratuites, sans abonnement.</p>
+          </header>
+          <ul class="liste">
+            @for (c of gratuits(); track c.id) {
+              <li><app-carte-cours [cours]="c" compacte /></li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
   `,
   styles: `
-    .section {
-      padding-bottom: 1rem;
-    }
-
-    .cours {
+    .grille,
+    .liste {
       display: grid;
       gap: 1.25rem;
       margin: 0;
@@ -42,29 +73,44 @@ import { CoursPublic, versCarte } from '../cours/cours';
       list-style: none;
     }
 
+    .liste {
+      gap: 1rem;
+    }
+
+    .section__tete--gauche {
+      margin-inline: 0;
+      text-align: left;
+    }
+
     .tout-voir {
       margin: 2rem 0 0;
       text-align: center;
     }
 
+    /* Colonnes de largeur limitée et centrées : 1 ou 2 cours ne restent pas collés à gauche. */
     @media (min-width: 40rem) {
-      .cours {
-        grid-template-columns: repeat(2, 1fr);
+      .grille {
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 23rem));
+        justify-content: center;
       }
     }
 
     @media (min-width: 60rem) {
-      .cours {
-        grid-template-columns: repeat(3, 1fr);
+      .liste {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   `,
 })
 export class AccueilCours {
-  private readonly cours = httpResource<{ data: CoursPublic[] }>(() => '/api/cours');
-
-  /** Cartes prêtes à afficher ; la section reste cachée s'il n'y a aucun cours. */
-  protected readonly cartes = computed(() =>
-    (this.cours.hasValue() ? this.cours.value().data : []).map(versCarte),
+  private readonly cours = httpResource<{ data: CoursAccueil }>(() => '/api/cours');
+  private readonly donnees = computed(() =>
+    this.cours.hasValue() ? this.cours.value().data : null,
   );
+
+  protected readonly selonLesApprenants = computed(
+    () => this.donnees()?.selon_les_apprenants === true,
+  );
+  protected readonly populaires = computed(() => (this.donnees()?.populaires ?? []).map(versCarte));
+  protected readonly gratuits = computed(() => (this.donnees()?.gratuits ?? []).map(versCarte));
 }

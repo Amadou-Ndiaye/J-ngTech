@@ -89,19 +89,19 @@ et 1440 px (ordinateur). Les captures sont dans `specs/references/xarala/`.
 
 ## Comparaison avec JàngTech (captures du 2026-11-23)
 
-| Point                                | Xarala                                    | JàngTech aujourd'hui                               | Suite                        |
-| ------------------------------------ | ----------------------------------------- | -------------------------------------------------- | ---------------------------- |
-| Image de la carte de cours           | pleine largeur, collée aux bords          | entourée d'une marge blanche (défaut de style)     | **corrigé**                  |
-| Champ de recherche du catalogue      | grand champ arrondi                       | champ brut du navigateur (défaut de style)         | **corrigé**                  |
-| Champ e-mail de l'inscription        | —                                         | même défaut                                        | **corrigé**                  |
-| Survol de la carte                   | monte, ombre, bordure colorée, zoom image | monte et ombre                                     | **bordure et zoom ajoutés**  |
-| Ligne d'infos de la carte            | icônes + texte sur une ligne              | pastilles « 2 chapitres · 3 leçons · 2 exercices » | à garder (lisible)           |
-| Prix ou accès dans la carte          | « Gratuit » en grand, en vert             | badge sur l'image + phrase                         | à renforcer (étape suivante) |
-| Cartes sur téléphone                 | lignes compactes, image à gauche          | grandes cartes empilées                            | à faire (étape suivante)     |
-| Accueil : cours gratuits             | section dédiée                            | absente                                            | à faire (étape suivante)     |
-| Accueil : cours populaires           | grille de formations                      | « Des cours pour votre classe » (3 cours)          | à faire (étape suivante)     |
-| Fiche de cours : appel fixe à droite | encadré qui reste visible                 | non                                                | à étudier                    |
-| Photos réelles                       | oui                                       | illustrations (en attente de vraies photos)        | attente du porteur de projet |
+| Point                                | Xarala                                    | JàngTech aujourd'hui                               | Suite                                 |
+| ------------------------------------ | ----------------------------------------- | -------------------------------------------------- | ------------------------------------- |
+| Image de la carte de cours           | pleine largeur, collée aux bords          | entourée d'une marge blanche (défaut de style)     | **corrigé**                           |
+| Champ de recherche du catalogue      | grand champ arrondi                       | champ brut du navigateur (défaut de style)         | **corrigé**                           |
+| Champ e-mail de l'inscription        | —                                         | même défaut                                        | **corrigé**                           |
+| Survol de la carte                   | monte, ombre, bordure colorée, zoom image | monte et ombre                                     | **bordure et zoom ajoutés**           |
+| Ligne d'infos de la carte            | icônes + texte sur une ligne              | pastilles « 2 chapitres · 3 leçons · 2 exercices » | à garder (lisible)                    |
+| Prix ou accès dans la carte          | « Gratuit » en grand, en vert             | badge sur l'image + phrase                         | à garder (badge + phrase)             |
+| Cartes sur téléphone                 | lignes compactes, image à gauche          | grandes cartes empilées                            | **fait** (lignes compactes)           |
+| Accueil : cours gratuits             | section dédiée                            | absente                                            | **fait**                              |
+| Accueil : cours populaires           | grille de formations                      | « Des cours pour votre classe » (3 cours)          | **fait** (selon les vrais apprenants) |
+| Fiche de cours : appel fixe à droite | encadré qui reste visible                 | non                                                | à étudier                             |
+| Photos réelles                       | oui                                       | illustrations (en attente de vraies photos)        | attente du porteur de projet          |
 
 ## Ce que JàngTech reprend (principes seulement)
 

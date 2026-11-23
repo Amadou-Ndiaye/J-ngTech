@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Programme;
-use Illuminate\Database\Eloquent\Builder;
+use App\Support\CoursPublic;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Vitrine des cours pour la page d'accueil (accessible aux visiteurs).
- * Seuls les cours ayant au moins une leçon publiée sont montrés ;
- * aucun contenu de leçon n'est renvoyé, seulement des titres et des totaux.
+ * Cours mis en avant sur la page d'accueil (accessible aux visiteurs).
+ *
+ * - populaires : les cours suivis par le plus d'apprenants. Tant que personne n'a
+ *   ouvert de leçon, ce sont les cours les plus fournis, et `selon_les_apprenants`
+ *   vaut false : le site ne parle alors pas de « cours populaires ».
+ * - gratuits : les cours dont toutes les leçons publiées sont gratuites.
+ *
+ * Aucun chiffre de fréquentation n'est renvoyé, seulement l'ordre.
  */
 class CoursController extends Controller
 {
@@ -17,28 +21,33 @@ class CoursController extends Controller
 
     public function __invoke(): JsonResponse
     {
-        $publie = fn (Builder $requete) => $requete->where('publie', true);
+        $cours = CoursPublic::tous();
+        $apprenants = CoursPublic::apprenantsParCours();
+        $suivis = $cours->filter(fn (array $c) => ($apprenants[$c['id']] ?? 0) > 0);
+        $selonLesApprenants = $suivis->isNotEmpty();
 
-        $cours = Programme::query()
-            ->with(['matiere', 'niveau.cycle', 'serie'])
-            ->whereHas('lecons', $publie)
-            ->withCount(['chapitres', 'lecons' => $publie, 'exercices' => $publie])
-            ->orderByDesc('lecons_count')
-            ->orderBy('id')
-            ->limit(self::NOMBRE_MAXIMUM)
-            ->get()
-            ->map(fn (Programme $programme) => [
-                'id' => $programme->id,
-                'matiere' => $programme->matiere->libelle,
-                'niveau' => $programme->niveau->libelle,
-                'serie' => $programme->serie?->code,
-                'semestre' => $programme->semestre,
-                'cycle' => $programme->niveau->cycle->code,
-                'chapitres' => $programme->chapitres_count,
-                'lecons' => $programme->lecons_count,
-                'exercices' => $programme->exercices_count,
-            ]);
+        $populaires = ($selonLesApprenants ? $suivis : $cours)
+            ->sortBy([
+                fn (array $a, array $b) => ($apprenants[$b['id']] ?? 0) <=> ($apprenants[$a['id']] ?? 0),
+                fn (array $a, array $b) => $b['lecons'] <=> $a['lecons'],
+                fn (array $a, array $b) => $a['id'] <=> $b['id'],
+            ])
+            ->take(self::NOMBRE_MAXIMUM)
+            ->values();
 
-        return response()->json(['data' => $cours]);
+        $gratuits = $cours
+            ->filter(fn (array $c) => $c['lecons_gratuites'] >= $c['lecons'])
+            ->sortBy([
+                fn (array $a, array $b) => $b['lecons'] <=> $a['lecons'],
+                fn (array $a, array $b) => $a['id'] <=> $b['id'],
+            ])
+            ->take(self::NOMBRE_MAXIMUM)
+            ->values();
+
+        return response()->json(['data' => [
+            'populaires' => $populaires,
+            'selon_les_apprenants' => $selonLesApprenants,
+            'gratuits' => $gratuits,
+        ]]);
     }
 }

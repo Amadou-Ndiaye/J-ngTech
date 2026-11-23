@@ -33,6 +33,12 @@ class Lecon extends Model
         return $this->hasMany(Document::class)->orderBy('ordre')->orderBy('id');
     }
 
+    /** @return HasMany<Image, $this> */
+    public function images(): HasMany
+    {
+        return $this->hasMany(Image::class)->orderBy('id');
+    }
+
     /**
      * Identifiant YouTube (11 caractères) tiré d'un lien, ou null si le lien n'est pas YouTube.
      * Formes acceptées : youtube.com/watch?v=…, youtu.be/…, youtube.com/embed/…, youtube.com/shorts/…

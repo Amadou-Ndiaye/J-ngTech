@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sauvegarde de JàngTech (cahier des charges, 9.A) : base de données + fichiers PDF.
+# Sauvegarde de JàngTech (cahier des charges, 9.A) : base de données + fichiers (PDF et images).
 #
 # À lancer chaque jour par cron, avec l'utilisateur qui possède les sauvegardes :
 #   0 3 * * * /var/www/jangtech/tools/serveur/sauvegarder.sh >> /var/log/jangtech-sauvegarde.log 2>&1
@@ -34,7 +34,7 @@ fichier_base="$DESTINATION/base-$horodatage.sql.gz"
 mysqldump --defaults-extra-file="$OPTIONS_MYSQL" --single-transaction --default-character-set=utf8mb4 "$BASE" | gzip > "$fichier_base.partiel"
 mv "$fichier_base.partiel" "$fichier_base"
 
-# 2. Fichiers PDF (documents des leçons, sujets d'examen) : storage/app/private.
+# 2. Fichiers envoyés depuis l'administration (PDF des leçons et des sujets, images) : storage/app/private.
 fichier_pdf="$DESTINATION/pdf-$horodatage.tar.gz"
 tar -czf "$fichier_pdf.partiel" -C "$DOSSIER_API/storage/app" private
 mv "$fichier_pdf.partiel" "$fichier_pdf"

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Document;
+use App\Models\Image;
 use App\Models\Lecon;
 use App\Models\Lecture;
 use App\Services\AccesContenu;
@@ -36,6 +37,14 @@ class LeconController extends Controller
                 'id' => $document->id,
                 'titre' => $document->titre,
                 'taille' => $document->taille,
+            ])->values(),
+            // Schémas et images : placés dans le texte par le code [[image <id>]].
+            'images' => $lecon->images->map(fn (Image $image) => [
+                'id' => $image->id,
+                'description' => $image->description,
+                'legende' => $image->legende,
+                'largeur' => $image->largeur,
+                'hauteur' => $image->hauteur,
             ])->values(),
             'statut' => $lecon->statut,
             'source' => $lecon->source,

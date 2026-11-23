@@ -139,7 +139,7 @@ export const LECONS: ConfigRessource = {
       cle: 'video_url',
       libelle: 'Vidéo YouTube',
       type: 'texte',
-      aide: 'Collez le lien de la vidéo (publique ou « non répertoriée »), ex. https://www.youtube.com/watch?v=… Les PDF s’ajoutent dans la page « Documents PDF ».',
+      aide: 'Collez le lien de la vidéo (publique ou « non répertoriée »), ex. https://www.youtube.com/watch?v=… Les PDF s’ajoutent dans la page « Documents PDF », les schémas dans la page « Images ».',
     },
     ...CHAMPS_STATUT,
   ],
@@ -265,6 +265,58 @@ export const DOCUMENTS: ConfigRessource = {
       accepte: 'application/pdf,.pdf',
       obligatoire: true,
       aide: 'À la modification, laissez vide pour garder le fichier actuel.',
+    },
+  ],
+};
+
+export const IMAGES: ConfigRessource = {
+  titre: 'Images',
+  singulier: 'image',
+  endpoint: 'images',
+  description:
+    'Schémas et images légers d’une leçon (JPG, PNG ou WebP, 300 Ko au maximum). Pour placer une image, collez son code (ex. [[image 12]]) seul sur une ligne du texte de la leçon ; sinon elle s’affiche à la fin de la leçon.',
+  nomElement: (d) => texte(d, 'description'),
+  colonnes: [
+    { libelle: 'Leçon', valeur: (d) => texte(d, 'lecon') },
+    { libelle: 'Code à coller', valeur: (d) => texte(d, 'code') },
+    { libelle: 'Description', valeur: (d) => texte(d, 'description') },
+    {
+      libelle: 'Taille',
+      valeur: (d) =>
+        `${texte(d, 'largeur')} × ${texte(d, 'hauteur')} px · ${tailleLisible(Number(d['taille'] ?? 0))}`,
+    },
+  ],
+  champs: [
+    {
+      cle: 'lecon_id',
+      libelle: 'Leçon',
+      type: 'choix',
+      obligatoire: true,
+      options: {
+        endpoint: 'lecons',
+        libelle: (l) => `${texte(l, 'chapitre')} · ${texte(l, 'titre')}`,
+      },
+    },
+    {
+      cle: 'description',
+      libelle: 'Description de l’image',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Lue aux élèves qui ne voient pas l’image. Ex. « Triangle ABC rectangle en A, AB = 3 cm, AC = 4 cm ».',
+    },
+    {
+      cle: 'legende',
+      libelle: 'Légende (facultatif)',
+      type: 'texte',
+      aide: 'Affichée sous l’image. Ex. « Figure 1 ».',
+    },
+    {
+      cle: 'fichier',
+      libelle: 'Image',
+      type: 'fichier',
+      accepte: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+      obligatoire: true,
+      aide: 'JPG, PNG ou WebP, 300 Ko au maximum. À la modification, laissez vide pour garder l’image actuelle.',
     },
   ],
 };

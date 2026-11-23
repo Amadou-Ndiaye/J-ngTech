@@ -74,7 +74,7 @@ php artisan optimize                                   # met en cache configurat
 
 > **Ne lancez pas** `php artisan db:seed` tout court en production. Il crée les comptes de démonstration avec le mot de passe `motdepasse1`. Les parcours pilotes (`PiloteSeeder`) sont du contenu de **démonstration** : ne les ajoutez que si vous voulez les montrer.
 
-Droits : l'utilisateur du serveur web (souvent `www-data`) doit pouvoir écrire dans `storage/` et `bootstrap/cache/`. Les PDF envoyés depuis l'administration sont rangés dans `storage/app/private` : ce dossier n'est **jamais** servi directement, l'API vérifie les droits (Premium) avant d'envoyer un fichier.
+Droits : l'utilisateur du serveur web (souvent `www-data`) doit pouvoir écrire dans `storage/` et `bootstrap/cache/`. Les PDF et les images envoyés depuis l'administration sont rangés dans `storage/app/private` : ce dossier n'est **jamais** servi directement, l'API vérifie les droits (Premium) avant d'envoyer un fichier.
 
 Taille des envois : un PDF peut faire jusqu'à 10 Mo, et un sujet d'examen peut en envoyer deux (énoncé et corrigé). Dans `php.ini` (PHP-FPM) :
 
@@ -175,7 +175,7 @@ Ensuite, dans un navigateur :
 
 ## 7. Sauvegardes (cahier des charges, 9.A)
 
-Le script `tools/serveur/sauvegarder.sh` sauvegarde **la base et les fichiers PDF**. Il garde 14 jours de sauvegardes, ne laisse jamais de fichier incomplet en cas d'erreur, et crée des fichiers lisibles seulement par leur propriétaire (ils contiennent des données personnelles).
+Le script `tools/serveur/sauvegarder.sh` sauvegarde **la base et les fichiers envoyés depuis l'administration** (PDF et images des leçons). Il garde 14 jours de sauvegardes, ne laisse jamais de fichier incomplet en cas d'erreur, et crée des fichiers lisibles seulement par leur propriétaire (ils contiennent des données personnelles).
 
 1. Accès à la base, sans mot de passe dans le script : créez `~/.my.cnf` pour l'utilisateur qui fait les sauvegardes, puis `chmod 600 ~/.my.cnf`.
 

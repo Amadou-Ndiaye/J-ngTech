@@ -43,6 +43,7 @@ const LECON: PageLecon = {
   contenu: '## Méthode\n\nOn isole $x$.',
   video_youtube_id: null,
   documents: [],
+  images: [],
   statut: 'demonstration',
   source: null,
   premium: false,
@@ -93,6 +94,25 @@ describe('Leçon', () => {
     expect(element.querySelector('.katex')).not.toBeNull();
     expect(element.textContent).toContain('Contenu de démonstration.');
     expect(element.querySelector('a[href="/lecons/8"]')).not.toBeNull();
+  });
+
+  it('affiche le schéma de la leçon à l’endroit de son code, avec sa description', async () => {
+    service.lecon.mockResolvedValue({
+      ...LECON,
+      contenu: 'Observez la figure.\n\n[[image 5]]\n\nOn en déduit…',
+      images: [
+        { id: 5, description: 'Triangle ABC', legende: 'Figure 1', largeur: 400, hauteur: 300 },
+      ],
+    });
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    const image = element.querySelector<HTMLImageElement>('.contenu-riche figure img');
+    expect(image?.getAttribute('src')).toBe('/api/images/5');
+    expect(image?.getAttribute('alt')).toBe('Triangle ABC');
+    expect(image?.getAttribute('loading')).toBe('lazy');
+    expect(element.querySelector('.contenu-riche figcaption')?.textContent).toBe('Figure 1');
+    const blocs = [...element.querySelectorAll('.contenu-riche > *')].map((e) => e.tagName);
+    expect(blocs).toEqual(['P', 'FIGURE', 'P']);
   });
 
   it("l'apprenant marque la leçon comme terminée", async () => {

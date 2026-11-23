@@ -1,3 +1,4 @@
+import { ImageContenu } from '../../core/contenu/rendu-contenu';
 import { Competence } from '../cours/competences';
 
 /** Données des étapes 4 à 6 telles que renvoyées par l'API. */
@@ -92,6 +93,7 @@ export interface PageLecon {
   contenu: string;
   video_youtube_id: string | null;
   documents: DocumentLecon[];
+  images: ImageContenu[];
   statut: Statut;
   source: string | null;
   premium: boolean;

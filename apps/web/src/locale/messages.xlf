@@ -1647,7 +1647,7 @@
     </unit>
     <unit id="apprentissage.quizCours">
       <notes>
-        <note category="location">src/app/features/apprentissage/apprentissage.ts:148</note>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:150</note>
       </notes>
       <segment>
         <source>Quiz : en cours</source>
@@ -1655,7 +1655,7 @@
     </unit>
     <unit id="apprentissage.aucunQuizFait">
       <notes>
-        <note category="location">src/app/features/apprentissage/apprentissage.ts:156</note>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:158</note>
       </notes>
       <segment>
         <source>Aucun quiz fait</source>
@@ -1663,7 +1663,7 @@
     </unit>
     <unit id="apprentissage.demonstration">
       <notes>
-        <note category="location">src/app/features/apprentissage/apprentissage.ts:160</note>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:162</note>
       </notes>
       <segment>
         <source>Démonstration</source>
@@ -1671,7 +1671,7 @@
     </unit>
     <unit id="apprentissage.relecture">
       <notes>
-        <note category="location">src/app/features/apprentissage/apprentissage.ts:161</note>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:163</note>
       </notes>
       <segment>
         <source>En relecture</source>
@@ -1679,7 +1679,7 @@
     </unit>
     <unit id="apprentissage.valide">
       <notes>
-        <note category="location">src/app/features/apprentissage/apprentissage.ts:162</note>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:164</note>
       </notes>
       <segment>
         <source>Validé</source>

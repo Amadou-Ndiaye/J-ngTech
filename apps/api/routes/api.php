@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DocumentAdminController;
 use App\Http\Controllers\Admin\EtablissementController;
 use App\Http\Controllers\Admin\ExerciceAdminController;
 use App\Http\Controllers\Admin\FiliereController;
+use App\Http\Controllers\Admin\ImageAdminController;
 use App\Http\Controllers\Admin\LeconAdminController;
 use App\Http\Controllers\Admin\MatiereController;
 use App\Http\Controllers\Admin\NiveauController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\FicheCoursController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LeconController;
 use App\Http\Controllers\MatiereController as MatiereApprenantController;
 use App\Http\Controllers\MesStatistiquesController;
@@ -98,6 +100,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');
     Route::post('/lecons/{lecon}/terminee', [LeconController::class, 'terminer'])->name('lecon.terminee');
     Route::get('/documents/{document}', DocumentController::class)->name('document');
+    Route::get('/images/{image}', ImageController::class)->name('image');
     Route::get('/sujets/{sujet}', [SujetController::class, 'show'])->name('sujet');
     Route::get('/sujets/{sujet}/pdf/{piece}', [SujetController::class, 'pdf'])->name('sujet.pdf');
     Route::get('/exercices/{exercice}', [ExerciceController::class, 'show'])->name('exercice');
@@ -127,6 +130,7 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         Route::apiResource('lecons', LeconAdminController::class)->parameters(['lecons' => 'id'])->except('show');
         // Documents PDF : envoi en multipart, donc POST (avec _method=PUT pour une modification).
         Route::apiResource('documents', DocumentAdminController::class)->parameters(['documents' => 'id'])->except('show');
+        Route::apiResource('images', ImageAdminController::class)->parameters(['images' => 'id'])->except('show');
         Route::apiResource('exercices', ExerciceAdminController::class)->parameters(['exercices' => 'id'])->except('show');
         Route::apiResource('questions', QuestionController::class)->parameters(['questions' => 'id'])->except('show');
 

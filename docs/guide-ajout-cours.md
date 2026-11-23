@@ -84,6 +84,24 @@ Menu **Documents PDF** → **Ajouter** : choisir la **leçon**, donner un **titr
 
 L'élève peut **ouvrir** le PDF ou le **télécharger** pour réviser sans connexion. Un PDF est gratuit ou Premium **comme sa leçon**. Une leçon qui a encore des PDF ne peut pas être supprimée : supprimez d'abord ses PDF.
 
+#### Ajouter un schéma ou une image (facultatif)
+
+Pour la géométrie ou les sciences, quand une figure est indispensable.
+
+1. Menu **Images** → **Ajouter** : choisir la **leçon**, écrire une **description** (obligatoire : elle est lue aux élèves qui ne voient pas l'image, ex. « Triangle ABC rectangle en A, AB = 3 cm, AC = 4 cm »), une **légende** si besoin (ex. « Figure 1 »), puis choisir l'**image**.
+2. Formats acceptés : JPG, PNG ou WebP, **300 Ko au maximum** et 2000 pixels de côté au maximum. Pour un schéma, le PNG est le plus net et le plus léger.
+3. La liste affiche le **code** de l'image, par exemple `[[image 12]]`. Collez-le **seul sur une ligne** du texte de la leçon, à l'endroit où l'image doit apparaître :
+
+```text
+Observez la figure ci-dessous.
+
+[[image 12]]
+
+Le côté [BC] est l'hypoténuse.
+```
+
+Une image dont le code n'est pas dans le texte s'affiche à la fin de la leçon. Une image est gratuite ou Premium **comme sa leçon**. Une leçon qui a encore des images ne peut pas être supprimée : supprimez d'abord ses images.
+
 ### Étape 5 — Les exercices et leurs questions
 
 1. Menu **Exercices** → **Ajouter** : choisir le chapitre, donner un titre (ex. « Quiz : les accords »).

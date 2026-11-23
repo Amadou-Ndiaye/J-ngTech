@@ -410,6 +410,28 @@ main::before {
   padding-block: 0.25rem;
 }
 
+/* Schémas et images des leçons : jamais plus larges que l'écran. */
+.figure-lecon {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.figure-lecon img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--jt-bordure);
+  border-radius: var(--jt-rayon);
+  background: var(--jt-blanc);
+}
+
+.figure-lecon figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--couleur-texte-doux);
+}
+
 .encadre {
   display: block;
   margin-block: 1rem;

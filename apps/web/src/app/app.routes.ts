@@ -132,5 +132,9 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    title: $localize`:@@titre.introuvable:Page introuvable – JàngTech`,
+    loadComponent: () => import('./features/introuvable/introuvable').then((m) => m.Introuvable),
+  },
 ];

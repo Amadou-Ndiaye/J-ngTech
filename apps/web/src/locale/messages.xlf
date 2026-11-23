@@ -260,6 +260,14 @@
         <source>Politique de confidentialité – JàngTech</source>
       </segment>
     </unit>
+    <unit id="titre.introuvable">
+      <notes>
+        <note category="location">src/app/app.routes.ts:137</note>
+      </notes>
+      <segment>
+        <source>Page introuvable – JàngTech</source>
+      </segment>
+    </unit>
     <unit id="erreursApi.tropTentativesReessayezDans">
       <notes>
         <note category="location">src/app/core/api/erreurs-api.ts:30</note>
@@ -4206,6 +4214,46 @@
       </notes>
       <segment>
         <source> Écrivez-nous : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;lienWhatsapp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">poser une question sur WhatsApp</pc>. Voir aussi la page <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="introuvable.titre">
+      <notes>
+        <note category="location">src/app/features/introuvable/introuvable.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>Page introuvable</source>
+      </segment>
+    </unit>
+    <unit id="introuvable.explication">
+      <notes>
+        <note category="location">src/app/features/introuvable/introuvable.ts:16,19</note>
+      </notes>
+      <segment>
+        <source> Cette page n&apos;existe pas ou a été déplacée. Vérifiez l&apos;adresse, ou reprenez depuis l&apos;une des pages ci-dessous. </source>
+      </segment>
+    </unit>
+    <unit id="introuvable.accueil">
+      <notes>
+        <note category="location">src/app/features/introuvable/introuvable.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>Retour à l&apos;accueil</source>
+      </segment>
+    </unit>
+    <unit id="introuvable.cours">
+      <notes>
+        <note category="location">src/app/features/introuvable/introuvable.ts:22,24</note>
+      </notes>
+      <segment>
+        <source> Voir les cours </source>
+      </segment>
+    </unit>
+    <unit id="introuvable.aide">
+      <notes>
+        <note category="location">src/app/features/introuvable/introuvable.ts:26,29</note>
+      </notes>
+      <segment>
+        <source> Besoin d&apos;aide ? Consultez les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/questions-frequentes&quot;&gt;" dispEnd="&lt;/a&gt;">questions fréquentes</pc>. </source>
       </segment>
     </unit>
     <unit id="conditionsUtilisation.brouillonARelire">

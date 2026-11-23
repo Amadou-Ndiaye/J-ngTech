@@ -61,7 +61,7 @@ describe('Premium', () => {
     expect(page.querySelectorAll('tbody th[scope="row"]').length).toBe(lignes.length);
   });
 
-  it('affiche le prix mensuel de chaque cycle, sans inventer le prix annuel', async () => {
+  it('affiche le prix mensuel et annuel de chaque cycle', async () => {
     const page = await afficher(null);
     const [mensuelle, annuelle] = [...page.querySelectorAll('app-carte-abonnement')];
 
@@ -75,16 +75,18 @@ describe('Premium', () => {
       'Lycée : 2 500 FCFA / mois',
       'Université : 2 500 FCFA / mois',
     ]);
-    expect(annuelle.querySelector('.prix')?.textContent?.trim()).toBe('Prix bientôt disponible');
-    expect(annuelle.querySelector('.tarifs')).toBeNull();
+    const annuelles = [...annuelle.querySelectorAll('.tarifs dd')].map((d) =>
+      d.textContent?.trim(),
+    );
+    expect(annuelles).toEqual(['15 000 FCFA / an', '25 000 FCFA / an', '25 000 FCFA / an']);
   });
 
   it('formate les prix, et ne montre « Dès … » que si un prix mensuel est fixé', () => {
-    TARIFS.moyen.annuelle = 15000;
+    TARIFS.superieur.annuelle = null;
 
     expect(lignesPrix('annuelle')).toEqual([
       { cycle: 'Collège', prix: '15 000 FCFA / an' },
-      { cycle: 'Lycée', prix: 'Prix bientôt disponible' },
+      { cycle: 'Lycée', prix: '25 000 FCFA / an' },
       { cycle: 'Université', prix: 'Prix bientôt disponible' },
     ]);
     expect(prixDeDepart()).toBe('Dès 1 500 FCFA / mois');

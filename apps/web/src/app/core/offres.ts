@@ -2,14 +2,14 @@
  * Offres Gratuit et Premium (cahier des charges, section 7).
  *
  * PRIX du Premium, en FCFA, selon le cycle de l'élève. Décision du porteur de projet
- * (23/11/2026) : collège 1 500 FCFA par mois ; lycée et université 2 500 FCFA par mois.
- * Prix annuel pas encore fixé. Tant qu'un prix vaut null, le site affiche
- * « Prix bientôt disponible ». Pour le fixer, remplacer null par le montant, ex. annuelle: 15000.
+ * (23/11/2026) : collège 1 500 FCFA par mois ou 15 000 FCFA par an ; lycée et université
+ * 2 500 FCFA par mois ou 25 000 FCFA par an. Un prix à null s'afficherait
+ * « Prix bientôt disponible » (aucun prix inventé).
  */
 export const TARIFS: Record<CycleTarif, Record<Formule, number | null>> = {
-  moyen: { mensuelle: 1500, annuelle: null },
-  secondaire: { mensuelle: 2500, annuelle: null },
-  superieur: { mensuelle: 2500, annuelle: null },
+  moyen: { mensuelle: 1500, annuelle: 15000 },
+  secondaire: { mensuelle: 2500, annuelle: 25000 },
+  superieur: { mensuelle: 2500, annuelle: 25000 },
 };
 
 export type Formule = 'mensuelle' | 'annuelle';

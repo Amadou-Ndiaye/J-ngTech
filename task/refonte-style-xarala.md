@@ -10,7 +10,7 @@ expérience, de https://www.xarala.co/ — sans copier logo, textes, images ni �
 ## Règles
 
 - Chaque étape : explication → code → tests → vérification avec le porteur de projet → commit.
-- Ne rien inventer : ni prix (le prix du Premium n'est pas fixé), ni témoignages, ni chiffres.
+- Ne rien inventer : ni prix (seuls ceux fixés par le porteur de projet), ni témoignages, ni chiffres.
 - Aucun témoignage inventé : la section de l’accueil n’apparaît qu’avec de vrais témoignages publiés depuis l’administration (accords obligatoires).
 
 ## Étapes
@@ -38,5 +38,5 @@ Pages publiques : /cours (catalogue), /cours/:id (fiche), /college, /lycee, /uni
 
 - La suite du cahier des charges n'a jamais été reçue : remplacée par `specs/proposition-suite-refonte.md` (validée le 22/11).
 - Les photos : des photos libres (Unsplash) sont en place depuis le 23/11 ; à remplacer par les vôtres quand vous voulez (`docs/photos.md`).
-- Le prix du Premium : mensuel fixé le 23/11 (collège 1 500 FCFA, lycée et université 2 500 FCFA) ; prix annuel encore à fixer.
+- Le prix du Premium : fixé le 23/11 (collège 1 500 FCFA / mois ou 15 000 FCFA / an ; lycée et université 2 500 FCFA / mois ou 25 000 FCFA / an).
 - Les vrais témoignages (avec accord, et accord parental pour un mineur) : à saisir dans Administration → Témoignages.

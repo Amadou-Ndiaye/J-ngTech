@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="fr">
+  <file id="ngi18n" original="ng.template">
+    <unit id="cadre.allerAuContenu">
+      <notes>
+        <note category="location">src/app/app.html:1,4</note>
+      </notes>
+      <segment>
+        <source>Aller au contenu</source>
+      </segment>
+    </unit>
+    <unit id="cadre.logoAccueil">
+      <notes>
+        <note category="location">src/app/app.html:8,9</note>
+      </notes>
+      <segment>
+        <source>JàngTech, accueil</source>
+      </segment>
+    </unit>
+    <unit id="cadre.fermerMenu">
+      <notes>
+        <note category="location">src/app/app.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Fermer le menu</source>
+      </segment>
+    </unit>
+    <unit id="cadre.ouvrirMenu">
+      <notes>
+        <note category="location">src/app/app.html:29,31</note>
+      </notes>
+      <segment>
+        <source>Ouvrir le menu</source>
+      </segment>
+    </unit>
+    <unit id="cadre.navigationPrincipale">
+      <notes>
+        <note category="location">src/app/app.html:44,45</note>
+      </notes>
+      <segment>
+        <source>Navigation principale</source>
+      </segment>
+    </unit>
+    <unit id="cadre.tableauDeBord">
+      <notes>
+        <note category="location">src/app/app.html:75,76</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:49,50</note>
+      </notes>
+      <segment>
+        <source>Tableau de bord</source>
+      </segment>
+    </unit>
+    <unit id="cadre.mesCours">
+      <notes>
+        <note category="location">src/app/app.html:77,78</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:51,52</note>
+      </notes>
+      <segment>
+        <source>Mes cours</source>
+      </segment>
+    </unit>
+    <unit id="cadre.monCompte">
+      <notes>
+        <note category="location">src/app/app.html:86,88</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:54,56</note>
+      </notes>
+      <segment>
+        <source>Mon compte</source>
+      </segment>
+    </unit>
+    <unit id="cadre.seDeconnecter">
+      <notes>
+        <note category="location">src/app/app.html:95,96</note>
+      </notes>
+      <segment>
+        <source> Se déconnecter </source>
+      </segment>
+    </unit>
+    <unit id="cadre.connexion">
+      <notes>
+        <note category="location">src/app/app.html:105,107</note>
+      </notes>
+      <segment>
+        <source> Connexion </source>
+      </segment>
+    </unit>
+    <unit id="cadre.inscription">
+      <notes>
+        <note category="location">src/app/app.html:108,111</note>
+      </notes>
+      <segment>
+        <source>Inscription</source>
+      </segment>
+    </unit>
+    <unit id="titre.accueil">
+      <notes>
+        <note category="location">src/app/app.routes.ts:9</note>
+      </notes>
+      <segment>
+        <source>JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.catalogueCours">
+      <notes>
+        <note category="location">src/app/app.routes.ts:14</note>
+      </notes>
+      <segment>
+        <source>Catalogue des cours – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.cours">
+      <notes>
+        <note category="location">src/app/app.routes.ts:19</note>
+      </notes>
+      <segment>
+        <source>Cours – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.college">
+      <notes>
+        <note category="location">src/app/app.routes.ts:24</note>
+      </notes>
+      <segment>
+        <source>Collège – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.lycee">
+      <notes>
+        <note category="location">src/app/app.routes.ts:30</note>
+      </notes>
+      <segment>
+        <source>Lycée – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.universite">
+      <notes>
+        <note category="location">src/app/app.routes.ts:36</note>
+      </notes>
+      <segment>
+        <source>Université – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.aPropos">
+      <notes>
+        <note category="location">src/app/app.routes.ts:42</note>
+      </notes>
+      <segment>
+        <source>À propos – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.inscription">
+      <notes>
+        <note category="location">src/app/app.routes.ts:47</note>
+      </notes>
+      <segment>
+        <source>Créer un compte – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.connexion">
+      <notes>
+        <note category="location">src/app/app.routes.ts:54</note>
+      </notes>
+      <segment>
+        <source>Se connecter – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.monCompte">
+      <notes>
+        <note category="location">src/app/app.routes.ts:60</note>
+      </notes>
+      <segment>
+        <source>Mon compte – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.monParcours">
+      <notes>
+        <note category="location">src/app/app.routes.ts:66</note>
+      </notes>
+      <segment>
+        <source>Mon parcours – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.mesCours">
+      <notes>
+        <note category="location">src/app/app.routes.ts:72</note>
+      </notes>
+      <segment>
+        <source>Mes cours – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.matiere">
+      <notes>
+        <note category="location">src/app/app.routes.ts:78</note>
+      </notes>
+      <segment>
+        <source>Matière – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.lecon">
+      <notes>
+        <note category="location">src/app/app.routes.ts:84</note>
+      </notes>
+      <segment>
+        <source>Leçon – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.exercice">
+      <notes>
+        <note category="location">src/app/app.routes.ts:90</note>
+      </notes>
+      <segment>
+        <source>Exercice – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.mesStatistiques">
+      <notes>
+        <note category="location">src/app/app.routes.ts:96</note>
+      </notes>
+      <segment>
+        <source>Mes statistiques – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.sujet">
+      <notes>
+        <note category="location">src/app/app.routes.ts:103</note>
+      </notes>
+      <segment>
+        <source>Sujet d’examen – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.questionsFrequentes">
+      <notes>
+        <note category="location">src/app/app.routes.ts:109</note>
+      </notes>
+      <segment>
+        <source>Questions fréquentes – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.premium">
+      <notes>
+        <note category="location">src/app/app.routes.ts:115</note>
+      </notes>
+      <segment>
+        <source>Gratuit et Premium – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.conditions">
+      <notes>
+        <note category="location">src/app/app.routes.ts:121</note>
+      </notes>
+      <segment>
+        <source>Conditions d&apos;utilisation – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="titre.confidentialite">
+      <notes>
+        <note category="location">src/app/app.routes.ts:127</note>
+      </notes>
+      <segment>
+        <source>Politique de confidentialité – JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="cadre.slogan">
+      <notes>
+        <note category="location">src/app/core/layout/logo.ts:21,23</note>
+      </notes>
+      <segment>
+        <source>Apprendre, progresser et réussir.</source>
+      </segment>
+    </unit>
+    <unit id="pied.presentation">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:20,22</note>
+      </notes>
+      <segment>
+        <source> La plateforme d&apos;apprentissage des collégiens, lycéens et étudiants du Sénégal. </source>
+      </segment>
+    </unit>
+    <unit id="pied.whatsapp">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:23,24</note>
+      </notes>
+      <segment>
+        <source>Écrire sur WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="commun.nouvelOnglet">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:24,26</note>
+      </notes>
+      <segment>
+        <source>(nouvel onglet)</source>
+      </segment>
+    </unit>
+    <unit id="pied.apprendre">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:28</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>Apprendre</source>
+      </segment>
+    </unit>
+    <unit id="pied.gratuitPremium">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:41,44</note>
+      </notes>
+      <segment>
+        <source>Gratuit et Premium</source>
+      </segment>
+    </unit>
+    <unit id="pied.monEspace">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:44</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:45,46</note>
+      </notes>
+      <segment>
+        <source>Mon espace</source>
+      </segment>
+    </unit>
+    <unit id="pied.creerCompte">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:56,57</note>
+      </notes>
+      <segment>
+        <source>Créer un compte</source>
+      </segment>
+    </unit>
+    <unit id="pied.seConnecter">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:57,59</note>
+      </notes>
+      <segment>
+        <source>Se connecter</source>
+      </segment>
+    </unit>
+    <unit id="pied.informations">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:61</note>
+        <note category="location">src/app/core/layout/pied-de-page.ts:62,63</note>
+      </notes>
+      <segment>
+        <source>Informations</source>
+      </segment>
+    </unit>
+    <unit id="pied.questionsFrequentes">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:64,66</note>
+      </notes>
+      <segment>
+        <source>Questions fréquentes</source>
+      </segment>
+    </unit>
+    <unit id="pied.conditions">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:67,69</note>
+      </notes>
+      <segment>
+        <source>Conditions d&apos;utilisation</source>
+      </segment>
+    </unit>
+    <unit id="pied.confidentialite">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:70,73</note>
+      </notes>
+      <segment>
+        <source>Politique de confidentialité</source>
+      </segment>
+    </unit>
+    <unit id="pied.copyright">
+      <notes>
+        <note category="location">src/app/core/layout/pied-de-page.ts:76,78</note>
+      </notes>
+      <segment>
+        <source>© JàngTech · Un projet Minka-Tech</source>
+      </segment>
+    </unit>
+    <unit id="menu.accueil">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:31</note>
+      </notes>
+      <segment>
+        <source>Accueil</source>
+      </segment>
+    </unit>
+    <unit id="menu.college">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:32</note>
+      </notes>
+      <segment>
+        <source>Collège</source>
+      </segment>
+    </unit>
+    <unit id="menu.lycee">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:33</note>
+      </notes>
+      <segment>
+        <source>Lycée</source>
+      </segment>
+    </unit>
+    <unit id="menu.universite">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:34</note>
+      </notes>
+      <segment>
+        <source>Université</source>
+      </segment>
+    </unit>
+    <unit id="menu.catalogue">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:35</note>
+      </notes>
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="menu.aPropos">
+      <notes>
+        <note category="location">src/app/core/navigation.ts:36</note>
+      </notes>
+      <segment>
+        <source>À propos</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

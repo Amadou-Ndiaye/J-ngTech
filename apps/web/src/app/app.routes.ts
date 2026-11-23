@@ -6,125 +6,125 @@ import { adminGuard, connecteGuard, parcoursGuard, visiteurGuard } from './core/
 export const routes: Routes = [
   {
     path: '',
-    title: 'JàngTech',
+    title: $localize`:@@titre.accueil:JàngTech`,
     loadComponent: () => import('./features/accueil/accueil').then((m) => m.Accueil),
   },
   {
     path: 'cours',
-    title: 'Catalogue des cours – JàngTech',
+    title: $localize`:@@titre.catalogueCours:Catalogue des cours – JàngTech`,
     loadComponent: () => import('./features/cours/catalogue-cours').then((m) => m.CatalogueCours),
   },
   {
     path: 'cours/:id',
-    title: 'Cours – JàngTech',
+    title: $localize`:@@titre.cours:Cours – JàngTech`,
     loadComponent: () => import('./features/cours/fiche-cours').then((m) => m.FicheCours),
   },
   {
     path: 'college',
-    title: 'Collège – JàngTech',
+    title: $localize`:@@titre.college:Collège – JàngTech`,
     data: { slug: 'college' },
     loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
   },
   {
     path: 'lycee',
-    title: 'Lycée – JàngTech',
+    title: $localize`:@@titre.lycee:Lycée – JàngTech`,
     data: { slug: 'lycee' },
     loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
   },
   {
     path: 'universite',
-    title: 'Université – JàngTech',
+    title: $localize`:@@titre.universite:Université – JàngTech`,
     data: { slug: 'universite' },
     loadComponent: () => import('./features/cours/page-parcours').then((m) => m.PageParcours),
   },
   {
     path: 'a-propos',
-    title: 'À propos – JàngTech',
+    title: $localize`:@@titre.aPropos:À propos – JàngTech`,
     loadComponent: () => import('./features/a-propos/a-propos').then((m) => m.APropos),
   },
   {
     path: 'inscription',
-    title: 'Créer un compte – JàngTech',
+    title: $localize`:@@titre.inscription:Créer un compte – JàngTech`,
     canActivate: [visiteurGuard],
     loadComponent: () =>
       import('./features/auth/inscription/inscription').then((m) => m.Inscription),
   },
   {
     path: 'connexion',
-    title: 'Se connecter – JàngTech',
+    title: $localize`:@@titre.connexion:Se connecter – JàngTech`,
     canActivate: [visiteurGuard],
     loadComponent: () => import('./features/auth/connexion/connexion').then((m) => m.Connexion),
   },
   {
     path: 'mon-compte',
-    title: 'Mon compte – JàngTech',
+    title: $localize`:@@titre.monCompte:Mon compte – JàngTech`,
     canActivate: [connecteGuard],
     loadComponent: () => import('./features/compte/mon-compte').then((m) => m.MonCompte),
   },
   {
     path: 'mon-parcours',
-    title: 'Mon parcours – JàngTech',
+    title: $localize`:@@titre.monParcours:Mon parcours – JàngTech`,
     canActivate: [connecteGuard],
     loadComponent: () => import('./features/parcours/mon-parcours').then((m) => m.MonParcours),
   },
   {
     path: 'catalogue',
-    title: 'Mes cours – JàngTech',
+    title: $localize`:@@titre.mesCours:Mes cours – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/parcours/catalogue').then((m) => m.Catalogue),
   },
   {
     path: 'matieres/:id',
-    title: 'Matière – JàngTech',
+    title: $localize`:@@titre.matiere:Matière – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/apprentissage/matiere').then((m) => m.Matiere),
   },
   {
     path: 'lecons/:id',
-    title: 'Leçon – JàngTech',
+    title: $localize`:@@titre.lecon:Leçon – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/apprentissage/lecon').then((m) => m.Lecon),
   },
   {
     path: 'exercices/:id',
-    title: 'Exercice – JàngTech',
+    title: $localize`:@@titre.exercice:Exercice – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/apprentissage/exercice').then((m) => m.Exercice),
   },
   {
     path: 'mes-statistiques',
-    title: 'Mes statistiques – JàngTech',
+    title: $localize`:@@titre.mesStatistiques:Mes statistiques – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () =>
       import('./features/statistiques/mes-statistiques').then((m) => m.MesStatistiquesPage),
   },
   {
     path: 'sujets/:id',
-    title: 'Sujet d’examen – JàngTech',
+    title: $localize`:@@titre.sujet:Sujet d’examen – JàngTech`,
     canActivate: [parcoursGuard],
     loadComponent: () => import('./features/apprentissage/sujet').then((m) => m.Sujet),
   },
   {
     path: 'questions-frequentes',
-    title: 'Questions fréquentes – JàngTech',
+    title: $localize`:@@titre.questionsFrequentes:Questions fréquentes – JàngTech`,
     loadComponent: () =>
       import('./features/faq/questions-frequentes').then((m) => m.QuestionsFrequentes),
   },
   {
     path: 'premium',
-    title: 'Gratuit et Premium – JàngTech',
+    title: $localize`:@@titre.premium:Gratuit et Premium – JàngTech`,
     // Page publique : un visiteur peut comparer les offres avant de créer son compte.
     loadComponent: () => import('./features/premium/premium').then((m) => m.Premium),
   },
   {
     path: 'conditions-utilisation',
-    title: "Conditions d'utilisation – JàngTech",
+    title: $localize`:@@titre.conditions:Conditions d'utilisation – JàngTech`,
     loadComponent: () =>
       import('./features/legal/conditions-utilisation').then((m) => m.ConditionsUtilisation),
   },
   {
     path: 'confidentialite',
-    title: 'Politique de confidentialité – JàngTech',
+    title: $localize`:@@titre.confidentialite:Politique de confidentialité – JàngTech`,
     loadComponent: () => import('./features/legal/confidentialite').then((m) => m.Confidentialite),
   },
   {

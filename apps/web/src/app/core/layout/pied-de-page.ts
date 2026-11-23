@@ -16,15 +16,17 @@ import { Logo } from './logo';
       <div class="conteneur pied__grille">
         <div class="pied__marque">
           <app-logo class="pied__logo" [slogan]="true" [clair]="true" />
-          <p>La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal.</p>
+          <p i18n="@@pied.presentation">
+            La plateforme d'apprentissage des collégiens, lycéens et étudiants du Sénégal.
+          </p>
           <a class="pied__whatsapp" [href]="contact.whatsappLien" target="_blank" rel="noopener">
-            Écrire sur WhatsApp
-            <span class="visuellement-cache">(nouvel onglet)</span>
+            <ng-container i18n="@@pied.whatsapp">Écrire sur WhatsApp</ng-container>
+            <span class="visuellement-cache" i18n="@@commun.nouvelOnglet">(nouvel onglet)</span>
           </a>
         </div>
 
-        <nav aria-label="Apprendre">
-          <h2>Apprendre</h2>
+        <nav aria-label="Apprendre" i18n-aria-label="@@pied.apprendre">
+          <h2 i18n="@@pied.apprendre">Apprendre</h2>
           @for (lien of liens; track lien.libelle) {
             @if (lien.chemin !== '/' || lien.fragment) {
               <a
@@ -36,32 +38,42 @@ import { Logo } from './logo';
               </a>
             }
           }
-          <a routerLink="/premium">Gratuit et Premium</a>
+          <a routerLink="/premium" i18n="@@pied.gratuitPremium">Gratuit et Premium</a>
         </nav>
 
-        <nav aria-label="Mon espace">
-          <h2>Mon espace</h2>
+        <nav aria-label="Mon espace" i18n-aria-label="@@pied.monEspace">
+          <h2 i18n="@@pied.monEspace">Mon espace</h2>
           @if (auth.estConnecte()) {
             <a [routerLink]="auth.pageDArrivee()">
-              {{ auth.estAdmin() ? 'Tableau de bord' : 'Mes cours' }}
+              @if (auth.estAdmin()) {
+                <ng-container i18n="@@cadre.tableauDeBord">Tableau de bord</ng-container>
+              } @else {
+                <ng-container i18n="@@cadre.mesCours">Mes cours</ng-container>
+              }
             </a>
-            <a routerLink="/mon-compte">Mon compte</a>
+            <a routerLink="/mon-compte" i18n="@@cadre.monCompte">Mon compte</a>
           } @else {
-            <a routerLink="/inscription">Créer un compte</a>
-            <a routerLink="/connexion">Se connecter</a>
+            <a routerLink="/inscription" i18n="@@pied.creerCompte">Créer un compte</a>
+            <a routerLink="/connexion" i18n="@@pied.seConnecter">Se connecter</a>
           }
         </nav>
 
-        <nav aria-label="Informations">
-          <h2>Informations</h2>
-          <a routerLink="/questions-frequentes">Questions fréquentes</a>
-          <a routerLink="/conditions-utilisation">Conditions d'utilisation</a>
-          <a routerLink="/confidentialite">Politique de confidentialité</a>
+        <nav aria-label="Informations" i18n-aria-label="@@pied.informations">
+          <h2 i18n="@@pied.informations">Informations</h2>
+          <a routerLink="/questions-frequentes" i18n="@@pied.questionsFrequentes"
+            >Questions fréquentes</a
+          >
+          <a routerLink="/conditions-utilisation" i18n="@@pied.conditions"
+            >Conditions d'utilisation</a
+          >
+          <a routerLink="/confidentialite" i18n="@@pied.confidentialite"
+            >Politique de confidentialité</a
+          >
         </nav>
       </div>
 
       <div class="conteneur pied__bas">
-        <p>© JàngTech · Un projet Minka-Tech</p>
+        <p i18n="@@pied.copyright">© JàngTech · Un projet Minka-Tech</p>
       </div>
     </footer>
   `,

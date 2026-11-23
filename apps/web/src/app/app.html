@@ -1,8 +1,13 @@
-<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<a class="lien-evitement" href="#contenu" i18n="@@cadre.allerAuContenu">Aller au contenu</a>
 
 <header class="entete">
   <div class="entete__barre">
-    <a class="logo" routerLink="/" aria-label="JàngTech, accueil">
+    <a
+      class="logo"
+      routerLink="/"
+      aria-label="JàngTech, accueil"
+      i18n-aria-label="@@cadre.logoAccueil"
+    >
       <app-logo />
     </a>
 
@@ -18,7 +23,11 @@
       (click)="basculerMenu()"
     >
       <span class="visuellement-cache">
-        {{ menuOuvert() ? 'Fermer le menu' : 'Ouvrir le menu' }}
+        @if (menuOuvert()) {
+          <ng-container i18n="@@cadre.fermerMenu">Fermer le menu</ng-container>
+        } @else {
+          <ng-container i18n="@@cadre.ouvrirMenu">Ouvrir le menu</ng-container>
+        }
       </span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         @if (menuOuvert()) {
@@ -33,6 +42,7 @@
       id="menu-principal"
       class="menu"
       aria-label="Navigation principale"
+      i18n-aria-label="@@cadre.navigationPrincipale"
       [class.menu--ouvert]="menuOuvert()"
       (click)="fermerSiLien($event)"
     >
@@ -61,21 +71,26 @@
             routerLinkActive="actif"
             ariaCurrentWhenActive="page"
           >
-            {{ auth.estAdmin() ? 'Tableau de bord' : 'Mes cours' }}
+            @if (auth.estAdmin()) {
+              <ng-container i18n="@@cadre.tableauDeBord">Tableau de bord</ng-container>
+            } @else {
+              <ng-container i18n="@@cadre.mesCours">Mes cours</ng-container>
+            }
           </a>
           <a
             class="lien-connexion"
             routerLink="/mon-compte"
             routerLinkActive="actif"
             ariaCurrentWhenActive="page"
+            i18n="@@cadre.monCompte"
+            >Mon compte</a
           >
-            Mon compte
-          </a>
           <button
             type="button"
             class="lien-connexion bouton-deconnexion"
             [disabled]="deconnexionEnCours()"
             (click)="seDeconnecter()"
+            i18n="@@cadre.seDeconnecter"
           >
             Se déconnecter
           </button>
@@ -85,10 +100,13 @@
             routerLink="/connexion"
             routerLinkActive="actif"
             ariaCurrentWhenActive="page"
+            i18n="@@cadre.connexion"
           >
             Connexion
           </a>
-          <a class="bouton bouton--inscription" routerLink="/inscription">Inscription</a>
+          <a class="bouton bouton--inscription" routerLink="/inscription" i18n="@@cadre.inscription"
+            >Inscription</a
+          >
         }
       </div>
     </nav>

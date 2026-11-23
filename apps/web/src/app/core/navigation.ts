@@ -28,10 +28,10 @@ const AVEC_PARAMETRES: IsActiveMatchOptions = {
 };
 
 export const LIENS_MENU: readonly LienMenu[] = [
-  { libelle: 'Accueil', chemin: '/', actif: EXACT },
-  { libelle: 'Collège', chemin: '/college', actif: EXACT },
-  { libelle: 'Lycée', chemin: '/lycee', actif: EXACT },
-  { libelle: 'Université', chemin: '/universite', actif: EXACT },
-  { libelle: 'Catalogue', chemin: '/cours', actif: AVEC_PARAMETRES },
-  { libelle: 'À propos', chemin: '/a-propos', actif: AVEC_PARAMETRES },
+  { libelle: $localize`:@@menu.accueil:Accueil`, chemin: '/', actif: EXACT },
+  { libelle: $localize`:@@menu.college:Collège`, chemin: '/college', actif: EXACT },
+  { libelle: $localize`:@@menu.lycee:Lycée`, chemin: '/lycee', actif: EXACT },
+  { libelle: $localize`:@@menu.universite:Université`, chemin: '/universite', actif: EXACT },
+  { libelle: $localize`:@@menu.catalogue:Catalogue`, chemin: '/cours', actif: AVEC_PARAMETRES },
+  { libelle: $localize`:@@menu.aPropos:À propos`, chemin: '/a-propos', actif: AVEC_PARAMETRES },
 ];

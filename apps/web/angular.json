@@ -16,6 +16,9 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": "fr"
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -36,7 +39,8 @@
                 "bundleName": "katex",
                 "inject": false
               }
-            ]
+            ],
+            "polyfills": ["@angular/localize/init"]
           },
           "configurations": {
             "production": {
@@ -81,6 +85,14 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "runnerConfig": "vitest.config.mts"
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "web:build",
+            "outputPath": "src/locale",
+            "format": "xlf2"
           }
         }
       }

@@ -18,7 +18,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     <span class="texte">
       <span class="nom">Jàng<span class="accent">Tech</span></span>
       @if (slogan()) {
-        <span class="slogan">Apprendre, progresser et réussir.</span>
+        <span class="slogan" i18n="@@cadre.slogan">Apprendre, progresser et réussir.</span>
       }
     </span>
   `,

@@ -52,3 +52,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Internationalisation
+
+- The UI stays in French, but every new user-facing text must be marked for translation: `i18n="@@zone.nom"` in templates (and `i18n-<attribut>` for attributes), `` $localize`:@@zone.nom:Texte` `` in TypeScript. No ternaries between two texts. Then run `pnpm --filter @minka/web i18n:extraire`. See `specs/internationalisation.md`.

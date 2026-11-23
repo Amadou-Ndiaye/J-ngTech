@@ -4208,68 +4208,348 @@
         <source> Écrivez-nous : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;lienWhatsapp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">poser une question sur WhatsApp</pc>. Voir aussi la page <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.brouillonCoursRedactionCe">
+    <unit id="conditionsUtilisation.brouillonARelire">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:16,19</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:20,23</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Brouillon – en cours de rédaction.</pc> Ce texte n&apos;est pas encore définitif. </source>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Brouillon – à faire relire avant le lancement.</pc> Ce texte décrit le fonctionnement actuel de JàngTech. Il n&apos;a pas encore été validé par un juriste. Les points encore inconnus sont listés à la fin, dans « À compléter avant le lancement ». </source>
       </segment>
     </unit>
     <unit id="conditionsUtilisation.conditionsUtilisationJangtech">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:20,23</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:26,28</note>
       </notes>
       <segment>
         <source> Conditions d&apos;utilisation de JàngTech </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.conditionsUtilisationPolitiqueConfidentialite">
+    <unit id="conditionsUtilisation.introduction">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:24,28</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:29,34</note>
       </notes>
       <segment>
-        <source> Les conditions d&apos;utilisation et la politique de confidentialité de JàngTech sont en cours de rédaction. Elles préciseront notamment : </source>
+        <source> Ces conditions expliquent comment utiliser JàngTech. En créant votre compte, vous les acceptez. Elles sont écrites en français simple : si une phrase n&apos;est pas claire, écrivez-nous. </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.donneesPersonnellesCollecteesLeur">
+    <unit id="conditionsUtilisation.service">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:29,31</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:34,35</note>
       </notes>
       <segment>
-        <source> les données personnelles collectées et leur utilisation ; </source>
+        <source>Le service</source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.reglesApplicablesApprenantsMineurs">
+    <unit id="conditionsUtilisation.serviceDescription">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:32,34</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:36,40</note>
       </notes>
       <segment>
-        <source> les règles applicables aux apprenants mineurs ; </source>
+        <source> JàngTech est une plateforme pour apprendre et réviser seul, du collège à l&apos;université : leçons, exercices et quiz corrigés, suivi de votre progression et conseils de révision, selon votre parcours (niveau, série ou filière). </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.fonctionnementOffresGratuitePremium">
+    <unit id="conditionsUtilisation.serviceApprenants">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:35,37</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:41,45</note>
       </notes>
       <segment>
-        <source> le fonctionnement des offres gratuite et Premium ; </source>
+        <source> Tous les comptes sont des comptes d&apos;élèves ou d&apos;étudiants. Il n&apos;y a pas de compte parent, enseignant ou établissement. </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.droitsConsulterCorrigerSupprimer">
+    <unit id="conditionsUtilisation.compte">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:38,41</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:45,47</note>
       </notes>
       <segment>
-        <source> vos droits : consulter, corriger et supprimer vos données. </source>
+        <source>Votre compte</source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.premierBrouillonPolitiqueConfidentialite">
+    <unit id="conditionsUtilisation.comptePersonnel">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:42,45</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:48,50</note>
       </notes>
       <segment>
-        <source> Un premier brouillon de la <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/confidentialite&quot;&gt;" dispEnd="&lt;/a&gt;">politique de confidentialité</pc> est déjà disponible. </source>
+        <source> Un compte est personnel : il correspond à une seule personne. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.compteConnexion">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:51,54</note>
+      </notes>
+      <segment>
+        <source> Vous vous connectez avec votre numéro de téléphone ou votre adresse e-mail, et un mot de passe. Gardez ce mot de passe pour vous. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.compteInformationsExactes">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:55,58</note>
+      </notes>
+      <segment>
+        <source> Donnez des informations exactes. Vous pouvez les corriger à tout moment dans <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/mon-compte&quot;&gt;" dispEnd="&lt;/a&gt;">Mon compte</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.compteMotDePasseOublie">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:59,62</note>
+      </notes>
+      <segment>
+        <source> Mot de passe oublié : écrivez-nous sur WhatsApp ; après vérification, nous vous donnons un nouveau mot de passe. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.compteSuppression">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:63,68</note>
+      </notes>
+      <segment>
+        <source> Vous pouvez supprimer votre compte vous-même, à tout moment, depuis Mon compte, en confirmant avec votre mot de passe. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.mineurs">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:68,69</note>
+      </notes>
+      <segment>
+        <source>Élèves mineurs</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.mineursAccord">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:70,75</note>
+      </notes>
+      <segment>
+        <source> À l&apos;inscription, vous indiquez si vous avez moins de 18 ans. Dans ce cas, vous donnez le numéro de téléphone d&apos;un parent ou tuteur et vous confirmez qu&apos;il est d&apos;accord. Le parent n&apos;a pas de compte et n&apos;agit pas sur le site. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.gratuitPremium">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:75,77</note>
+      </notes>
+      <segment>
+        <source>Gratuit et Premium</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.gratuit">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:78,82</note>
+      </notes>
+      <segment>
+        <source> La version gratuite ne s&apos;arrête jamais. Elle ouvre le plan complet de vos matières, les premières leçons et une partie des exercices de chaque chapitre, votre note à chaque quiz et votre progression. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.premium">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:83,86</note>
+      </notes>
+      <segment>
+        <source> Le Premium ouvre toutes les leçons et tous les exercices de votre parcours, avec le corrigé détaillé, les sujets d&apos;entraînement aux examens et les statistiques détaillées. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.prix">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:87,91</note>
+      </notes>
+      <segment>
+        <source> Les prix dépendent de votre cycle (collège, lycée ou université) et de la formule (mensuelle ou annuelle). Ils sont affichés sur la page <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.paiement">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:92,96</note>
+      </notes>
+      <segment>
+        <source> Vous payez par mobile money (Wave, Orange Money…) après nous avoir écrit sur WhatsApp. Une fois le paiement reçu, l&apos;équipe JàngTech active votre Premium, avec une date de début et une date de fin. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.finPremium">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:97,101</note>
+      </notes>
+      <segment>
+        <source> Le Premium s&apos;arrête automatiquement à la date de fin : pas de renouvellement automatique ni de prélèvement. Vous êtes prévenu sur le site 7 jours avant. Ensuite, votre compte repasse en version gratuite et vous gardez votre progression. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contenus">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:103,105</note>
+      </notes>
+      <segment>
+        <source>Les contenus</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contenusStatut">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:106,109</note>
+      </notes>
+      <segment>
+        <source> Chaque leçon et chaque exercice indique son statut : « démonstration » (pas encore vérifié par un enseignant), « en relecture » ou « validé ». </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contenusErreurs">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:110,114</note>
+      </notes>
+      <segment>
+        <source> Malgré nos vérifications, un contenu peut contenir une erreur : signalez-la-nous sur WhatsApp. JàngTech aide à réviser ; il ne remplace ni votre enseignant ni le programme officiel. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contenusVideos">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:115,120</note>
+      </notes>
+      <segment>
+        <source> Les vidéos sont hébergées sur YouTube et ne se chargent que si vous appuyez sur « Regarder la vidéo ». Les règles de YouTube s&apos;appliquent alors à la vidéo. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.regles">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:120,121</note>
+      </notes>
+      <segment>
+        <source>Règles d&apos;utilisation</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.reglesIntro">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:121,123</note>
+      </notes>
+      <segment>
+        <source>En utilisant JàngTech, vous vous engagez à :</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.reglePartage">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:124,126</note>
+      </notes>
+      <segment>
+        <source> ne pas prêter votre compte ni partager votre mot de passe ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.regleAcces">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:127,130</note>
+      </notes>
+      <segment>
+        <source> ne pas essayer d&apos;accéder aux données d&apos;un autre élève, ni aux contenus Premium sans abonnement ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.regleDiffusion">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:131,136</note>
+      </notes>
+      <segment>
+        <source> ne pas recopier ni diffuser les leçons, exercices, corrigés et PDF en dehors de votre usage personnel, sans l&apos;accord de JàngTech. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.donnees">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:136,137</note>
+      </notes>
+      <segment>
+        <source>Vos données personnelles</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.donneesRenvoi">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:138,141</note>
+      </notes>
+      <segment>
+        <source> Les données que nous gardons, pourquoi, et vos droits sont expliqués dans la <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/confidentialite&quot;&gt;" dispEnd="&lt;/a&gt;">politique de confidentialité</pc>. Nous ne vendons pas vos données et il n&apos;y a pas de publicité ciblée. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.disponibilite">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:143,144</note>
+      </notes>
+      <segment>
+        <source>Disponibilité du site</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.disponibiliteTexte">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:145,150</note>
+      </notes>
+      <segment>
+        <source> Le site peut être momentanément indisponible, par exemple pendant une mise à jour. Si la connexion coupe pendant un quiz, vos réponses sont gardées sur votre téléphone pour être envoyées plus tard. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contact">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:150,151</note>
+      </notes>
+      <segment>
+        <source>Nous contacter</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.contactTexte">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:152,156</note>
+      </notes>
+      <segment>
+        <source> Pour une question, un paiement ou une erreur dans un contenu : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;lienWhatsapp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">écrivez-nous sur WhatsApp</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleter">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:156,158</note>
+      </notes>
+      <segment>
+        <source>À compléter avant le lancement</source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterEditeur">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:159,161</note>
+      </notes>
+      <segment>
+        <source> qui édite JàngTech : nom, statut juridique, adresse et contact du responsable ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterRemboursement">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:162,164</note>
+      </notes>
+      <segment>
+        <source> s&apos;il est possible d&apos;être remboursé, et dans quels cas ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterChangementCycle">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:165,168</note>
+      </notes>
+      <segment>
+        <source> ce qui se passe quand un élève change de cycle pendant son Premium (le prix n&apos;est pas le même au collège) ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterNonRespect">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:169,171</note>
+      </notes>
+      <segment>
+        <source> ce que JàngTech peut faire si les règles d&apos;utilisation ne sont pas respectées ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterContenus">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:172,174</note>
+      </notes>
+      <segment>
+        <source> à qui appartiennent les contenus (leçons, exercices, corrigés) ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterModification">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:175,178</note>
+      </notes>
+      <segment>
+        <source> comment les élèves sont prévenus quand ces conditions changent, et la date d&apos;entrée en vigueur ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.aCompleterDroit">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:179,183</note>
+      </notes>
+      <segment>
+        <source> le droit applicable et le tribunal compétent en cas de litige. </source>
       </segment>
     </unit>
     <unit id="confidentialite.brouillonFaireRelireAvant">

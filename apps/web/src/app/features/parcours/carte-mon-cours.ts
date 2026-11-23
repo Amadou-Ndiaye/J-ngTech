@@ -17,7 +17,7 @@ import { LIBELLES } from '../../core/i18n/libelles';
     @let c = cours();
     <article class="boite">
       <div class="vignette">
-        <img [ngSrc]="image()" width="400" height="220" alt="" />
+        <img [ngSrc]="image()" width="400" height="220" alt="" [priority]="prioritaire()" />
         <span class="acces" [class.acces--premium]="acces() !== 'Gratuit'">{{ acces() }}</span>
         @if (c.nouveau) {
           <span i18n="@@carteMonCours.nouveau" class="nouveau">Nouveau</span>
@@ -254,6 +254,8 @@ export class CarteMonCours {
   readonly precision = input<string>('');
   /** L'élève a le Premium (tout est ouvert). */
   readonly premiumActif = input(false);
+  /** Première carte visible : sa photo est chargée en priorité (affichage plus rapide). */
+  readonly prioritaire = input(false);
 
   /** Badge : « Premium » si l'élève l'a, sinon « Gratuit » ou « Gratuit + Premium ». */
   protected readonly acces = computed(() => {

@@ -292,4 +292,20 @@ describe('Catalogue (Mes cours)', () => {
     expect(element.querySelector('.ue')).toBeNull();
     expect(element.querySelectorAll('app-carte-mon-cours').length).toBe(1);
   });
+
+  it('charge en priorité la photo de la première carte seulement', async () => {
+    const element = await afficher(
+      donnees({
+        matieres: [
+          matiere({ id: 1, libelle: 'Algèbre', ue: ue(1, 'UE1', 'Maths', 1) }),
+          matiere({ id: 2, libelle: 'Analyse', ue: ue(1, 'UE1', 'Maths', 1) }),
+          matiere({ id: 3, libelle: 'Anglais' }),
+        ],
+      }),
+    );
+
+    const photos = [...element.querySelectorAll('app-carte-mon-cours img')];
+    expect(photos.map((i) => i.getAttribute('fetchpriority'))).toEqual(['high', 'auto', 'auto']);
+    expect(photos.map((i) => i.getAttribute('loading'))).toEqual(['eager', 'lazy', 'lazy']);
+  });
 });

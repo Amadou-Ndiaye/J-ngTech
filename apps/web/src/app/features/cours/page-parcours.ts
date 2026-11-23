@@ -7,6 +7,7 @@ import { CONTACT } from '../../core/contact';
 import { CarteCours } from './carte-cours';
 import { CoursPublic, versCarte } from './cours';
 import { PARCOURS, Parcours } from './parcours';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /**
  * Page d'un parcours : /college, /lycee ou /universite.
@@ -21,6 +22,7 @@ import { PARCOURS, Parcours } from './parcours';
   styleUrl: './page-parcours.scss',
 })
 export class PageParcours {
+  protected readonly libelle = LIBELLES;
   readonly slug = input.required<Parcours['slug']>();
 
   protected readonly auth = inject(AuthService);

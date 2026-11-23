@@ -45,6 +45,14 @@ export class Sujet {
     });
   }
 
+  protected titreEnonce(titre: string): string {
+    return $localize`:@@sujet.titreEnonce:Énoncé : ${titre}:titre:`;
+  }
+
+  protected titreCorrige(titre: string): string {
+    return $localize`:@@sujet.titreCorrige:Corrigé : ${titre}:titre:`;
+  }
+
   protected basculerCorrige(): void {
     this.corrigeVisible.update((visible) => !visible);
   }

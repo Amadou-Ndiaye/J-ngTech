@@ -13,7 +13,15 @@ export function lireErreurContenu(erreur: unknown): ErreurContenu {
     return { premium: true, message: erreur.error.message };
   }
   if (erreur instanceof HttpErrorResponse && erreur.status === 404) {
-    return { premium: false, message: 'Ce contenu est introuvable.' };
+    return {
+      premium: false,
+      message: $localize`:@@erreurContenu.ceContenuEstIntrouvable:Ce contenu est introuvable.`,
+    };
   }
-  return { premium: false, message: lireErreursApi(erreur).general ?? 'Une erreur est survenue.' };
+  return {
+    premium: false,
+    message:
+      lireErreursApi(erreur).general ??
+      $localize`:@@erreurContenu.erreurEstSurvenue:Une erreur est survenue.`,
+  };
 }

@@ -26,13 +26,17 @@ interface CoursAccueil {
       <section id="cours" class="section conteneur" aria-labelledby="titre-cours">
         <header class="section__tete">
           @if (selonLesApprenants()) {
-            <p class="surtitre">Les plus suivis</p>
-            <h2 id="titre-cours">Cours populaires</h2>
-            <p>Les cours que les élèves et étudiants de JàngTech suivent le plus.</p>
+            <p i18n="@@accueilCours.plusSuivis" class="surtitre">Les plus suivis</p>
+            <h2 i18n="@@accueilCours.coursPopulaires" id="titre-cours">Cours populaires</h2>
+            <p i18n="@@accueilCours.coursElevesEtudiantsJangtech">
+              Les cours que les élèves et étudiants de JàngTech suivent le plus.
+            </p>
           } @else {
-            <p class="surtitre">Nos cours</p>
-            <h2 id="titre-cours">Des cours pour votre classe</h2>
-            <p>Leçons claires, exercices corrigés : commencez gratuitement.</p>
+            <p i18n="@@accueilCours.nosCours" class="surtitre">Nos cours</p>
+            <h2 i18n="@@accueilCours.coursClasse" id="titre-cours">Des cours pour votre classe</h2>
+            <p i18n="@@accueilCours.leconsClairesExercicesCorriges">
+              Leçons claires, exercices corrigés : commencez gratuitement.
+            </p>
           }
         </header>
         <ul class="grille">
@@ -40,7 +44,7 @@ interface CoursAccueil {
             <li><app-carte-cours [cours]="c" /></li>
           }
         </ul>
-        <p class="tout-voir">
+        <p i18n="@@accueilCours.voirToutCatalogue" class="tout-voir">
           <a class="bouton bouton--secondaire" routerLink="/cours">Voir tout le catalogue</a>
         </p>
       </section>
@@ -50,9 +54,13 @@ interface CoursAccueil {
       <section class="section section--teintee" aria-labelledby="titre-gratuits">
         <div class="conteneur">
           <header class="section__tete section__tete--gauche">
-            <p class="surtitre">Cours gratuits</p>
-            <h2 id="titre-gratuits">Vous débutez ? Commencez sans payer.</h2>
-            <p>Toutes les leçons de ces cours sont gratuites, sans abonnement.</p>
+            <p i18n="@@accueilCours.coursGratuits" class="surtitre">Cours gratuits</p>
+            <h2 i18n="@@accueilCours.vousDebutezCommencezSans" id="titre-gratuits">
+              Vous débutez ? Commencez sans payer.
+            </h2>
+            <p i18n="@@accueilCours.toutesLeconsCesCours">
+              Toutes les leçons de ces cours sont gratuites, sans abonnement.
+            </p>
           </header>
           <ul class="liste">
             @for (c of gratuits(); track c.id) {

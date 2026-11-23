@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 import { tailleLisible } from '../../core/format/taille';
 import { DocumentLecon } from './apprentissage';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /** Carte d'un document PDF : icône, titre, taille, puis « Ouvrir » et « Télécharger ». */
 @Component({
@@ -15,25 +16,25 @@ import { DocumentLecon } from './apprentissage';
           <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
           <path d="M14 3v5h5" />
         </svg>
-        <span>PDF</span>
+        <span i18n="@@cartePdf.pdf">PDF</span>
       </div>
       <div class="corps">
         <h3>{{ d.titre }}</h3>
-        <p class="aide">(PDF, {{ taille() }})</p>
-        <p class="actions">
+        <p i18n="@@cartePdf.pdf2" class="aide">(PDF, {{ taille() }})</p>
+        <p i18n="@@cartePdf.ouvrirTelecharger" class="actions">
           <a
             class="action"
             [href]="adresse()"
             target="_blank"
             rel="noopener"
-            [attr.aria-label]="'Ouvrir ' + d.titre + ' (nouvel onglet)'"
+            [attr.aria-label]="libelle.ouvrirPdf(d.titre)"
             >Ouvrir</a
           >
           <a
             class="action action--pleine"
             [href]="adresse() + '?telecharger=1'"
             download
-            [attr.aria-label]="'Télécharger ' + d.titre"
+            [attr.aria-label]="libelle.telechargerPdf(d.titre)"
             >Télécharger</a
           >
         </p>
@@ -142,6 +143,7 @@ import { DocumentLecon } from './apprentissage';
   `,
 })
 export class CartePdf {
+  protected readonly libelle = LIBELLES;
   readonly document = input.required<DocumentLecon>();
   /** Adresse du PDF ; par défaut, celle d'un document de leçon. */
   readonly lien = input<string>();

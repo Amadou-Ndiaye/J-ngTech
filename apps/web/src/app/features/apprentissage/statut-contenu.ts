@@ -12,19 +12,25 @@ import { Statut } from './apprentissage';
   template: `
     @switch (statut()) {
       @case ('demonstration') {
-        <p class="statut-contenu statut-contenu--demo">
+        <p
+          i18n="@@statutContenu.contenuDemonstrationIlN"
+          class="statut-contenu statut-contenu--demo"
+        >
           <strong>Contenu de démonstration.</strong> Il n'a pas encore été vérifié par un enseignant
           et ne remplace pas votre cours.
         </p>
       }
       @case ('relecture') {
-        <p class="statut-contenu statut-contenu--demo">
+        <p
+          i18n="@@statutContenu.contenuCoursRelectureEnseignant"
+          class="statut-contenu statut-contenu--demo"
+        >
           <strong>Contenu en cours de relecture</strong> par un enseignant.
         </p>
       }
       @case ('valide') {
         <p class="statut-contenu statut-contenu--valide">
-          <strong>Contenu validé.</strong>
+          <strong i18n="@@statutContenu.contenuValide">Contenu validé.</strong>
           @if (source()) {
             Source : {{ source() }}
           }

@@ -36,7 +36,10 @@ export class MesStatistiquesPage {
       ...s,
       total: s.lecons + s.essais,
       hauteur: ((s.lecons + s.essais) / max) * 100,
-      libelle: index === semaines.length - 1 ? 'Cette semaine' : jourCourt(s.debut),
+      libelle:
+        index === semaines.length - 1
+          ? $localize`:@@mesStatistiques.cetteSemaine:Cette semaine`
+          : jourCourt(s.debut),
     }));
   });
 

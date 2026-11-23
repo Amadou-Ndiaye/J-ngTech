@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Parcours } from './parcours';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /** Carte d'un cycle éducatif (collège, lycée, université) : image, classes, examen, lien. */
 @Component({
@@ -20,13 +21,13 @@ import { Parcours } from './parcours';
         <p class="cycle">{{ p.cycle }}</p>
         <h3>{{ p.nom }}</h3>
         <p>{{ p.description }}</p>
-        <ul class="classes" [attr.aria-label]="'Classes : ' + p.cycle">
+        <ul class="classes" [attr.aria-label]="libelle.classesDuCycle(p.cycle)">
           @for (classe of p.classes; track classe) {
             <li>{{ classe }}</li>
           }
         </ul>
         <p class="examen">{{ p.examen }}</p>
-        <a [routerLink]="'/' + p.slug" [attr.aria-label]="'Découvrir le parcours : ' + p.cycle">
+        <a [routerLink]="'/' + p.slug" [attr.aria-label]="libelle.decouvrirParcours(p.cycle)">
           Découvrir le parcours
           <svg class="ico ico--petite" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
@@ -152,5 +153,6 @@ import { Parcours } from './parcours';
   `,
 })
 export class CarteCycle {
+  protected readonly libelle = LIBELLES;
   readonly parcours = input.required<Parcours>();
 }

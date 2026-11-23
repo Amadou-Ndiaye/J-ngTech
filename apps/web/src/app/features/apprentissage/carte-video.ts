@@ -34,16 +34,16 @@ export function idYoutubeValide(id: string | null | undefined): id is string {
               <span class="lecture" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
               </span>
-              <span class="lancer__texte">Regarder la vidéo</span>
+              <span i18n="@@carteVideo.regarderVideo" class="lancer__texte">Regarder la vidéo</span>
               <span class="visuellement-cache"> : {{ titre() }}</span>
             </button>
           }
         </div>
         <div class="corps">
-          <p class="type">Vidéo</p>
+          <p i18n="@@carteVideo.video" class="type">Vidéo</p>
           <h3>{{ titre() }}</h3>
           @if (!ouverte()) {
-            <p class="aide">
+            <p i18n="@@carteVideo.videoUtiliseDonneesMobiles" class="aide">
               La vidéo utilise vos données mobiles : préférez le Wi-Fi si possible.
             </p>
           }
@@ -158,7 +158,7 @@ export function idYoutubeValide(id: string | null | undefined): id is string {
 })
 export class CarteVideo {
   readonly youtubeId = input.required<string | null>();
-  readonly titre = input('Vidéo de la leçon');
+  readonly titre = input($localize`:@@carteVideo.videoLecon:Vidéo de la leçon`);
 
   private readonly sanitizer = inject(DomSanitizer);
 

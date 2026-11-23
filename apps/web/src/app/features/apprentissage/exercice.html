@@ -1,10 +1,10 @@
 <article class="page">
   @if (erreur(); as e) {
-    <p><a routerLink="/catalogue">← Mes cours</a></p>
+    <p i18n="@@exercice.mesCours"><a routerLink="/catalogue">← Mes cours</a></p>
     @if (e.premium) {
-      <h1>Exercice réservé au Premium</h1>
+      <h1 i18n="@@exercice.exerciceReservePremium">Exercice réservé au Premium</h1>
       <p>{{ e.message }}</p>
-      <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+      <a i18n="@@exercice.decouvrirPremium" class="bouton" routerLink="/premium">Découvrir le Premium</a>
     } @else {
       <p class="alerte" role="alert">{{ e.message }}</p>
     }
@@ -18,22 +18,22 @@
 
     @if (resultat(); as r) {
       <section class="carte resultat" aria-labelledby="titre-resultat">
-        <h2 id="titre-resultat" tabindex="-1">Votre note : {{ r.score }} %</h2>
-        <p>
+        <h2 i18n="@@exercice.note" id="titre-resultat" tabindex="-1">Votre note : {{ r.score }} %</h2>
+        <p i18n="@@exercice.bonneReponse">
           {{ r.bonnes }} bonne(s) réponse(s) sur {{ r.total }} ·
           <span class="badge" [class]="'badge--' + (r.maitrise ?? 'aucune')">
             {{ libelleMaitrise(r.maitrise) }}
           </span>
         </p>
         @if (!r.corriges_detailles) {
-          <p class="aide">
+          <p i18n="@@exercice.corrigesDetaillesExplicationsSont" class="aide">
             Les corrigés détaillés (explications) sont réservés au
             <a routerLink="/premium">Premium</a>.
           </p>
         }
       </section>
     } @else if (ex.dernier_score !== null) {
-      <p class="aide">Votre dernier score : {{ ex.dernier_score }} %.</p>
+      <p i18n="@@exercice.dernierScore" class="aide">Votre dernier score : {{ ex.dernier_score }} %.</p>
     }
 
     <form (submit)="$event.preventDefault(); envoyer()">
@@ -59,7 +59,7 @@
                 (change)="choisir(question, n + 1)"
               />
               <!-- Nom lisible même quand le choix n'est qu'une formule (KaTeX). -->
-              <span class="visuellement-cache">Réponse {{ n + 1 }} :</span>
+              <span i18n="@@exercice.reponse" class="visuellement-cache">Réponse {{ n + 1 }} :</span>
               <app-contenu-riche [texte]="choix" />
             </label>
           }
@@ -85,21 +85,21 @@
 
       @if (resultat()) {
         <div class="actions-lecon">
-          <button class="bouton" type="button" (click)="recommencer()">Recommencer</button>
-          <a class="bouton bouton--secondaire" [routerLink]="['/matieres', ex.matiere.programme_id]">
+          <button i18n="@@exercice.recommencer" class="bouton" type="button" (click)="recommencer()">Recommencer</button>
+          <a i18n="@@exercice.retourMatiere" class="bouton bouton--secondaire" [routerLink]="['/matieres', ex.matiere.programme_id]">
             Retour à la matière
           </a>
         </div>
       } @else {
-        <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+        <button i18n="@@exercice.validerMesReponses" class="bouton" type="submit" [disabled]="envoiEnCours()">
           Valider mes réponses
         </button>
         @if (!toutRepondu()) {
-          <p class="aide">Une question sans réponse compte comme fausse.</p>
+          <p i18n="@@exercice.questionSansReponseCompte" class="aide">Une question sans réponse compte comme fausse.</p>
         }
       }
     </form>
   } @else {
-    <p role="status">Chargement…</p>
+    <p i18n="@@exercice.chargement" role="status">Chargement…</p>
   }
 </article>

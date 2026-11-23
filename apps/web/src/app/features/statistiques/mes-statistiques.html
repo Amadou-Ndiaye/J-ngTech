@@ -1,35 +1,35 @@
 <section class="page page--large">
-  <p><a routerLink="/catalogue">← Mes cours</a></p>
-  <h1>Mes statistiques</h1>
+  <p i18n="@@mesStatistiques.mesCours"><a routerLink="/catalogue">← Mes cours</a></p>
+  <h1 i18n="@@mesStatistiques.mesStatistiques">Mes statistiques</h1>
 
   @if (reserveAuPremium()) {
-    <p>Les statistiques détaillées sont réservées aux abonnés Premium. Elles montrent :</p>
+    <p i18n="@@mesStatistiques.statistiquesDetailleesSontReservees">Les statistiques détaillées sont réservées aux abonnés Premium. Elles montrent :</p>
     <ul>
-      <li>vos chiffres clés : leçons terminées, quiz faits, score moyen, jours d'activité ;</li>
-      <li>votre activité semaine par semaine ;</li>
-      <li>votre avancement dans chaque matière, chapitre par chapitre ;</li>
-      <li>l'évolution de vos notes aux quiz refaits.</li>
+      <li i18n="@@mesStatistiques.chiffresClesLeconsTerminees">vos chiffres clés : leçons terminées, quiz faits, score moyen, jours d'activité ;</li>
+      <li i18n="@@mesStatistiques.activiteSemaineSemaine">votre activité semaine par semaine ;</li>
+      <li i18n="@@mesStatistiques.avancementDansChaqueMatiere">votre avancement dans chaque matière, chapitre par chapitre ;</li>
+      <li i18n="@@mesStatistiques.evolutionNotesQuizRefaits">l'évolution de vos notes aux quiz refaits.</li>
     </ul>
-    <p>
+    <p i18n="@@mesStatistiques.progressionBaseScoreNiveau">
       Votre progression de base (score et niveau de maîtrise par matière) reste visible dans
       <a routerLink="/catalogue">Mes cours</a>.
     </p>
-    <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+    <a i18n="@@mesStatistiques.decouvrirPremium" class="bouton" routerLink="/premium">Découvrir le Premium</a>
   } @else if (statistiques.error()) {
-    <p class="alerte" role="alert">Impossible de charger vos statistiques. Réessayez plus tard.</p>
+    <p i18n="@@mesStatistiques.impossibleChargerStatistiquesReessayez" class="alerte" role="alert">Impossible de charger vos statistiques. Réessayez plus tard.</p>
   } @else if (donnees(); as s) {
     <section aria-labelledby="titre-resume">
-      <h2 id="titre-resume" class="visuellement-cache">Chiffres clés</h2>
+      <h2 i18n="@@mesStatistiques.chiffresCles" id="titre-resume" class="visuellement-cache">Chiffres clés</h2>
       <ul class="chiffres">
         <li>
           <strong>{{ s.resume.lecons_terminees }}</strong>
-          <span>{{ s.resume.lecons_terminees > 1 ? 'leçons terminées' : 'leçon terminée' }}</span>
+          <span>@if (s.resume.lecons_terminees > 1) {<ng-container i18n="@@mesStatistiques.leconsTerminees">leçons terminées</ng-container>} @else {<ng-container i18n="@@mesStatistiques.leconTerminee">leçon terminée</ng-container>}</span>
         </li>
         <li>
           <strong>{{ s.resume.quiz_faits }}</strong>
           <span>
-            {{ s.resume.quiz_faits > 1 ? 'quiz faits' : 'quiz fait' }}
-            ({{ s.resume.essais }} {{ s.resume.essais > 1 ? 'essais' : 'essai' }})
+            @if (s.resume.quiz_faits > 1) {<ng-container i18n="@@mesStatistiques.quizFaits">quiz faits</ng-container>} @else {<ng-container i18n="@@mesStatistiques.quizFait">quiz fait</ng-container>}
+            ({{ s.resume.essais }} @if (s.resume.essais > 1) {<ng-container i18n="@@mesStatistiques.essais">essais</ng-container>} @else {<ng-container i18n="@@mesStatistiques.essai">essai</ng-container>})
           </span>
         </li>
         <li>
@@ -38,30 +38,39 @@
         </li>
         <li>
           <strong>{{ s.resume.jours_actifs_30 }}</strong>
-          <span>{{ s.resume.jours_actifs_30 > 1 ? 'jours' : 'jour' }} d'activité sur 30</span>
+          <span>@if (s.resume.jours_actifs_30 > 1) {<ng-container i18n="@@mesStatistiques.jours">jours</ng-container>} @else {<ng-container i18n="@@mesStatistiques.jour">jour</ng-container>} d'activité sur 30</span>
         </li>
       </ul>
     </section>
 
     <section class="carte" aria-labelledby="titre-activite">
-      <h2 id="titre-activite">Activité des 8 dernières semaines</h2>
-      <p class="aide">Leçons terminées et essais de quiz, chaque semaine (du lundi au dimanche).</p>
+      <h2 i18n="@@mesStatistiques.activite8DernieresSemaines" id="titre-activite">Activité des 8 dernières semaines</h2>
+      <p i18n="@@mesStatistiques.leconsTermineesEssaisQuiz" class="aide">Leçons terminées et essais de quiz, chaque semaine (du lundi au dimanche).</p>
       @if (activiteVide()) {
-        <p>Aucune activité sur cette période. Terminez une leçon ou faites un quiz pour commencer.</p>
+        <p i18n="@@mesStatistiques.aucuneActiviteCettePeriode">Aucune activité sur cette période. Terminez une leçon ou faites un quiz pour commencer.</p>
       } @else {
         <ol class="graphique">
           @for (semaine of semaines(); track semaine.debut; let derniere = $last) {
             <li class="colonne" [class.colonne--actuelle]="derniere">
               <span class="visuellement-cache">
-                {{ derniere ? 'Cette semaine' : 'Semaine du ' + semaine.libelle }} :
-                {{ semaine.lecons }} leçon(s) terminée(s), {{ semaine.essais }} essai(s) de quiz.
+                @if (derniere) {
+                  <ng-container i18n="@@mesStatistiques.detailCetteSemaine"
+                    >Cette semaine : {{ semaine.lecons }} leçon(s) terminée(s),
+                    {{ semaine.essais }} essai(s) de quiz.</ng-container
+                  >
+                } @else {
+                  <ng-container i18n="@@mesStatistiques.detailSemaine"
+                    >Semaine du {{ semaine.libelle }} : {{ semaine.lecons }} leçon(s) terminée(s),
+                    {{ semaine.essais }} essai(s) de quiz.</ng-container
+                  >
+                }
               </span>
               <span class="zone" aria-hidden="true">
                 @if (derniere && semaine.total > 0) {
                   <span class="valeur">{{ semaine.total }}</span>
                 }
                 <span class="barre" [style.height.%]="semaine.hauteur"></span>
-                <span class="bulle">
+                <span i18n="@@mesStatistiques.leconEssai" class="bulle">
                   {{ semaine.lecons }} leçon(s)<br />{{ semaine.essais }} essai(s)
                 </span>
               </span>
@@ -71,15 +80,15 @@
         </ol>
       }
       <details>
-        <summary>Voir le tableau</summary>
+        <summary i18n="@@mesStatistiques.voirTableau">Voir le tableau</summary>
         <div class="defilement">
           <table>
-            <caption class="visuellement-cache">Activité par semaine</caption>
+            <caption i18n="@@mesStatistiques.activiteSemaine" class="visuellement-cache">Activité par semaine</caption>
             <thead>
               <tr>
-                <th scope="col">Semaine du</th>
-                <th scope="col">Leçons terminées</th>
-                <th scope="col">Essais de quiz</th>
+                <th i18n="@@mesStatistiques.semaine" scope="col">Semaine du</th>
+                <th i18n="@@mesStatistiques.colonneLecons" scope="col">Leçons terminées</th>
+                <th i18n="@@mesStatistiques.essaisQuiz" scope="col">Essais de quiz</th>
               </tr>
             </thead>
             <tbody>
@@ -97,7 +106,7 @@
     </section>
 
     <section aria-labelledby="titre-matieres">
-      <h2 id="titre-matieres">Par matière</h2>
+      <h2 i18n="@@mesStatistiques.matiere" id="titre-matieres">Par matière</h2>
       <ul class="matieres">
         @for (m of s.matieres; track m.id) {
           <li class="carte">
@@ -112,52 +121,52 @@
                 {{ m.score }} %
               }
             </p>
-            <p class="ligne">
+            <p i18n="@@mesStatistiques.leconsTerminees2" class="ligne">
               <span>Leçons terminées : {{ m.lecons_terminees }} / {{ m.nombre_lecons }}</span>
               <span class="jauge" aria-hidden="true">
                 <span [style.width.%]="pourcentage(m.lecons_terminees, m.nombre_lecons)"></span>
               </span>
             </p>
-            <p class="ligne">
+            <p i18n="@@mesStatistiques.ligneQuiz" class="ligne">
               <span>Quiz faits : {{ m.quiz_faits }} / {{ m.nombre_quiz }}</span>
               <span class="jauge" aria-hidden="true">
                 <span [style.width.%]="pourcentage(m.quiz_faits, m.nombre_quiz)"></span>
               </span>
             </p>
-            <p class="aide">
+            <p i18n="@@mesStatistiques.chapitresMaitriseCoursRevoir" class="aide">
               Chapitres : {{ m.chapitres.maitrise }} maîtrisé(s) · {{ m.chapitres.en_cours }} en
               cours · {{ m.chapitres.a_revoir }} à revoir · {{ m.chapitres.non_commence }} non
               commencé(s)
             </p>
           </li>
         } @empty {
-          <li>Aucune matière dans votre parcours pour l'instant.</li>
+          <li i18n="@@mesStatistiques.aucuneMatiereDansParcours">Aucune matière dans votre parcours pour l'instant.</li>
         }
       </ul>
     </section>
 
     <section class="carte" aria-labelledby="titre-evolution">
-      <h2 id="titre-evolution">Évolution de vos notes</h2>
+      <h2 i18n="@@mesStatistiques.evolutionNotes" id="titre-evolution">Évolution de vos notes</h2>
       @if (s.evolution.length === 0) {
-        <p>
+        <p i18n="@@mesStatistiques.refaitesQuizVoirIci">
           Refaites un quiz pour voir ici si votre note progresse entre le premier et le dernier
           essai.
         </p>
       } @else {
         <div class="defilement">
           <table>
-            <caption class="visuellement-cache">Quiz refaits : premier et dernier essai</caption>
+            <caption i18n="@@mesStatistiques.quizRefaitsPremierDernier" class="visuellement-cache">Quiz refaits : premier et dernier essai</caption>
             <thead>
               <tr>
-                <th scope="col">Quiz</th>
-                <th scope="col">1er → dernier essai</th>
-                <th scope="col">Évolution</th>
+                <th i18n="@@mesStatistiques.quiz" scope="col">Quiz</th>
+                <th i18n="@@mesStatistiques.1erDernierEssai" scope="col">1er → dernier essai</th>
+                <th i18n="@@mesStatistiques.evolution" scope="col">Évolution</th>
               </tr>
             </thead>
             <tbody>
               @for (e of s.evolution; track e.exercice_id) {
                 <tr>
-                  <th scope="row">
+                  <th i18n="@@mesStatistiques.essaisMeilleur" scope="row">
                     <a [routerLink]="['/exercices', e.exercice_id]">{{ e.titre }}</a>
                     <span class="detail">{{ e.essais }} essais · meilleur : {{ e.meilleur }} %</span>
                   </th>
@@ -171,6 +180,6 @@
       }
     </section>
   } @else {
-    <p role="status">Chargement…</p>
+    <p i18n="@@mesStatistiques.chargement" role="status">Chargement…</p>
   }
 </section>

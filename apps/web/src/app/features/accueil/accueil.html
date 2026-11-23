@@ -10,7 +10,7 @@
 
 <!-- 2. Chiffres clés (venant de la base de données) -->
 @if (tuilesChiffres().length) {
-  <section class="conteneur chiffres-zone" aria-label="JàngTech en chiffres">
+  <section class="conteneur chiffres-zone" aria-label="JàngTech en chiffres" i18n-aria-label="@@accueil.jangtechChiffres">
     <dl class="chiffres">
       @for (tuile of tuilesChiffres(); track tuile.libelle) {
         <div>
@@ -32,8 +32,8 @@
 <section id="pourquoi" class="section" aria-labelledby="titre-atouts">
   <div class="conteneur">
     <header class="section__tete">
-      <p class="surtitre">Pourquoi JàngTech&nbsp;?</p>
-      <h2 id="titre-atouts">Tout ce qu'il faut pour progresser</h2>
+      <p i18n="@@accueil.pourquoiJangtechNbsp" class="surtitre">Pourquoi JàngTech&nbsp;?</p>
+      <h2 i18n="@@accueil.toutCeIlFaut" id="titre-atouts">Tout ce qu'il faut pour progresser</h2>
     </header>
     <ul class="grille grille--4">
       @for (atout of atouts; track atout.titre) {
@@ -52,8 +52,8 @@
 <!-- 5. Comment ça marche -->
 <section id="fonctionnement" class="section conteneur" aria-labelledby="titre-etapes">
   <header class="section__tete">
-    <p class="surtitre">En 4 étapes</p>
-    <h2 id="titre-etapes">Comment ça marche&nbsp;?</h2>
+    <p i18n="@@accueil.4Etapes" class="surtitre">En 4 étapes</p>
+    <h2 i18n="@@accueil.commentCaMarcheNbsp" id="titre-etapes">Comment ça marche&nbsp;?</h2>
   </header>
   <ol class="etapes">
     @for (etape of etapes; track etape.titre) {
@@ -72,9 +72,9 @@
 <section id="offres" class="section section--teintee" aria-labelledby="titre-offres">
   <div class="conteneur">
     <header class="section__tete">
-      <p class="surtitre">Nos offres</p>
-      <h2 id="titre-offres">Commencez gratuitement</h2>
-      <p>Passez au Premium quand vous voulez aller plus loin.</p>
+      <p i18n="@@accueil.nosOffres" class="surtitre">Nos offres</p>
+      <h2 i18n="@@accueil.commencezGratuitement" id="titre-offres">Commencez gratuitement</h2>
+      <p i18n="@@accueil.passezPremiumQuandVous">Passez au Premium quand vous voulez aller plus loin.</p>
     </header>
     <div class="grille grille--2 offres">
       <app-carte-abonnement
@@ -82,7 +82,7 @@
         sousTitre="Pour bien démarrer"
         [points]="pointsGratuit"
       >
-        <a class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
+        <a i18n="@@accueil.commencer" class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
       </app-carte-abonnement>
       <app-carte-abonnement
         titre="Premium"
@@ -91,7 +91,7 @@
         [points]="pointsPremium"
         miseEnAvant
       >
-        <a class="bouton bouton--clair" routerLink="/premium">Découvrir Premium</a>
+        <a i18n="@@accueil.decouvrirPremium" class="bouton bouton--clair" routerLink="/premium">Découvrir Premium</a>
       </app-carte-abonnement>
     </div>
   </div>
@@ -100,13 +100,13 @@
 <!-- 8. Contact WhatsApp -->
 <section class="conteneur appel" aria-labelledby="titre-appel">
   <div class="appel__boite">
-    <h2 id="titre-appel">Une question&nbsp;? Parlons-en sur WhatsApp</h2>
-    <p>
+    <h2 i18n="@@accueil.questionNbspParlonsWhatsapp" id="titre-appel">Une question&nbsp;? Parlons-en sur WhatsApp</h2>
+    <p i18n="@@accueil.eleveOuParentEcrivez">
       Élève ou parent, écrivez-nous sur WhatsApp : nous vous aidons à choisir votre
       parcours ou à activer le Premium.
     </p>
     <div class="appel__actions">
-      <a class="bouton bouton--clair bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+      <a i18n="@@accueil.ecrireWhatsappNouvelOnglet" class="bouton bouton--clair bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
         Écrire sur WhatsApp
         <span class="visuellement-cache">(nouvel onglet)</span>
       </a>

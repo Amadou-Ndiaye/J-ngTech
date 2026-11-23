@@ -1,24 +1,24 @@
 <section class="hero" aria-labelledby="titre-accueil">
   <div class="conteneur hero__grille">
     <div class="hero__texte">
-      <p class="pastille">
+      <p i18n="@@accueilBanniere.apprendreProgresserReussir" class="pastille">
         <span class="pastille__point" aria-hidden="true"></span>
         Apprendre, progresser et réussir.
       </p>
 
       @if (auth.utilisateur(); as utilisateur) {
-        <h1 id="titre-accueil">
+        <h1 i18n="@@accueilBanniere.bonRetourNbsp" id="titre-accueil">
           Bon retour, <span class="surligne">{{ utilisateur.prenom }}</span>&nbsp;!
         </h1>
-        <p class="accroche">
+        <p i18n="@@accueilBanniere.leconsExercicesVousAttendent" class="accroche">
           Vos leçons et vos exercices vous attendent. Reprenez là où vous vous êtes arrêté et
           suivez vos progrès chapitre par chapitre.
         </p>
       } @else {
-        <h1 id="titre-accueil">
+        <h1 i18n="@@accueilBanniere.apprenezRythmeReussissezManiere" id="titre-accueil">
           Apprenez à votre rythme. <span class="surligne">Réussissez à votre manière.</span>
         </h1>
-        <p class="accroche">
+        <p i18n="@@accueilBanniere.ressourcesCoursExercicesAdaptes" class="accroche">
           Des ressources, des cours et des exercices adaptés à votre niveau, de la 6e à
           l'université.
         </p>
@@ -31,15 +31,15 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        <a class="bouton bouton--secondaire bouton--grand" routerLink="/cours">
+        <a i18n="@@accueilBanniere.decouvrirCours" class="bouton bouton--secondaire bouton--grand" routerLink="/cours">
           Découvrir les cours
         </a>
       </div>
 
-      <ul class="hero__atouts" aria-label="Points forts">
-        <li>Collège, lycée et université</li>
-        <li>Gratuit pour commencer</li>
-        <li>Pensé pour le téléphone</li>
+      <ul class="hero__atouts" aria-label="Points forts" i18n-aria-label="@@accueilBanniere.pointsForts">
+        <li i18n="@@accueilBanniere.collegeLyceeUniversite">Collège, lycée et université</li>
+        <li i18n="@@accueilBanniere.gratuitCommencer">Gratuit pour commencer</li>
+        <li i18n="@@accueilBanniere.penseTelephone">Pensé pour le téléphone</li>
       </ul>
     </div>
 
@@ -50,7 +50,7 @@
         width="640"
         height="520"
         priority
-        alt="Un élève révise ses leçons sur son téléphone"
+        alt="Un élève révise ses leçons sur son téléphone" i18n-alt="@@accueilBanniere.eleveReviseSesLecons"
       />
     </div>
   </div>

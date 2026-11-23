@@ -112,7 +112,12 @@ export class Catalogue implements OnInit {
     // oxlint-disable-next-line unicorn/no-array-sort
     liste.sort((a, b) => a.ordre - b.ordre);
     if (sansUe.length > 0) {
-      liste.push({ titre: 'Autres modules', detail: '', matieres: sansUe, ordre: Infinity });
+      liste.push({
+        titre: $localize`:@@catalogue.autresModules:Autres modules`,
+        detail: '',
+        matieres: sansUe,
+        ordre: Infinity,
+      });
     }
     return liste;
   });
@@ -142,17 +147,17 @@ export class Catalogue implements OnInit {
 
   protected titreProchaine(type: ProchaineLecon['type']): string {
     return {
-      commencer: 'Pour bien commencer',
-      reprendre: 'Reprendre où vous en étiez',
-      continuer: 'Continuer votre progression',
+      commencer: $localize`:@@catalogue.bienCommencer:Pour bien commencer`,
+      reprendre: $localize`:@@catalogue.reprendreOuVousEtiez:Reprendre où vous en étiez`,
+      continuer: $localize`:@@catalogue.continuerProgression:Continuer votre progression`,
     }[type];
   }
 
   protected boutonProchaine(type: ProchaineLecon['type']): string {
     return {
-      commencer: 'Commencer cette leçon',
-      reprendre: 'Reprendre la leçon',
-      continuer: 'Leçon suivante',
+      commencer: $localize`:@@catalogue.commencerCetteLecon:Commencer cette leçon`,
+      reprendre: $localize`:@@catalogue.reprendreLecon:Reprendre la leçon`,
+      continuer: $localize`:@@catalogue.leconSuivante:Leçon suivante`,
     }[type];
   }
 
@@ -172,10 +177,18 @@ export class Catalogue implements OnInit {
     const morceaux: string[] = [];
 
     if (cycle === 'secondaire') {
-      morceaux.push(matiere.serie ? `Série ${matiere.serie}` : 'Toutes séries');
+      morceaux.push(
+        matiere.serie
+          ? `Série ${matiere.serie}`
+          : $localize`:@@catalogue.toutesSeries:Toutes séries`,
+      );
     }
     if (cycle === 'superieur') {
-      morceaux.push(matiere.specifique_filiere ? 'Propre à votre filière' : 'Contenu général');
+      morceaux.push(
+        matiere.specifique_filiere
+          ? $localize`:@@catalogue.propreFiliere:Propre à votre filière`
+          : $localize`:@@catalogue.contenuGeneral:Contenu général`,
+      );
     }
     if (matiere.credits) {
       morceaux.push(`${matiere.credits} crédits`);

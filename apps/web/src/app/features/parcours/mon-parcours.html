@@ -1,10 +1,10 @@
 <section class="page">
-  <h1>Mon parcours</h1>
+  <h1 i18n="@@monParcours.monParcours">Mon parcours</h1>
 
   @if (premiereFois()) {
-    <p>Indiquez où vous en êtes dans vos études : nous vous montrerons les matières qui vous concernent.</p>
+    <p i18n="@@monParcours.indiquezOuVousEtes">Indiquez où vous en êtes dans vos études : nous vous montrerons les matières qui vous concernent.</p>
   } @else {
-    <p>Changez de parcours à tout moment, par exemple quand vous passez en classe supérieure.</p>
+    <p i18n="@@monParcours.changezParcoursToutMoment">Changez de parcours à tout moment, par exemple quand vous passez en classe supérieure.</p>
   }
 
   @if (erreurs().general; as message) {
@@ -12,11 +12,11 @@
   }
 
   @if (chargement()) {
-    <p role="status">Chargement…</p>
+    <p i18n="@@monParcours.chargement" role="status">Chargement…</p>
   } @else if (referentiel(); as ref) {
     <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
       <fieldset class="champ">
-        <legend>Cycle</legend>
+        <legend i18n="@@monParcours.cycle">Cycle</legend>
         @for (c of ref.cycles; track c.id) {
           <label class="choix">
             <input type="radio" formControlName="cycle" [value]="c.code" (change)="choisirCycle()" />
@@ -32,14 +32,14 @@
 
       @if (cycle() === 'secondaire') {
         <div class="champ">
-          <label for="serie">Série</label>
+          <label i18n="@@monParcours.serie" for="serie">Série</label>
           <select
             id="serie"
             formControlName="serie_id"
             [attr.aria-invalid]="!!messageErreur('serie_id')"
             aria-describedby="serie-aide serie-erreur"
           >
-            <option [ngValue]="null">— Choisir —</option>
+            <option i18n="@@monParcours.choisir" [ngValue]="null">— Choisir —</option>
             @for (s of ref.series; track s.id) {
               <option [ngValue]="s.id">{{ s.code }} – {{ s.libelle }}</option>
             }
@@ -55,7 +55,7 @@
 
       @if (cycle() === 'superieur') {
         <div class="champ">
-          <label for="etablissement">Université ou établissement</label>
+          <label i18n="@@monParcours.universiteOuEtablissement" for="etablissement">Université ou établissement</label>
           <select
             id="etablissement"
             formControlName="etablissement"
@@ -63,7 +63,7 @@
             [attr.aria-invalid]="!!messageErreur('etablissement')"
             aria-describedby="etablissement-erreur"
           >
-            <option [ngValue]="null">— Choisir —</option>
+            <option i18n="@@monParcours.choisir" [ngValue]="null">— Choisir —</option>
             @for (groupe of groupesEtablissements(); track groupe.titre) {
               <optgroup [label]="groupe.titre">
                 @for (e of groupe.etablissements; track e.id) {
@@ -71,32 +71,32 @@
                 }
               </optgroup>
             }
-            <option [ngValue]="HORS_LISTE">Mon établissement n'est pas dans la liste</option>
+            <option i18n="@@monParcours.monEtablissementNEst" [ngValue]="HORS_LISTE">Mon établissement n'est pas dans la liste</option>
           </select>
           <p id="etablissement-erreur" class="erreur">{{ messageErreur('etablissement') }}</p>
         </div>
 
         @if (etablissementChoisi()) {
           <div class="champ">
-            <label for="filiere">Formation ou filière</label>
+            <label i18n="@@monParcours.formationOuFiliere" for="filiere">Formation ou filière</label>
             <select
               id="filiere"
               formControlName="filiere"
               [attr.aria-invalid]="!!messageErreur('filiere')"
               aria-describedby="filiere-erreur"
             >
-              <option [ngValue]="null">— Choisir —</option>
+              <option i18n="@@monParcours.choisir" [ngValue]="null">— Choisir —</option>
               @for (f of filieres(); track f.id) {
                 <option [ngValue]="f.id">{{ f.libelle }}</option>
               }
-              <option [ngValue]="HORS_LISTE">Ma filière n'est pas dans la liste</option>
+              <option i18n="@@monParcours.maFiliereNEst" [ngValue]="HORS_LISTE">Ma filière n'est pas dans la liste</option>
             </select>
             <p id="filiere-erreur" class="erreur">{{ messageErreur('filiere') }}</p>
           </div>
         }
 
         @if (formulaire.controls.filiere.value === HORS_LISTE) {
-          <p class="aide">
+          <p i18n="@@monParcours.vousVerrezContenusGeneraux" class="aide">
             Vous verrez les contenus généraux de votre niveau (exemple : « Algèbre linéaire –
             Licence 1 »), valables quel que soit votre établissement.
           </p>
@@ -104,7 +104,7 @@
 
         @if (choisirLeDiplome()) {
           <fieldset class="champ">
-            <legend>Diplôme préparé</legend>
+            <legend i18n="@@monParcours.diplomePrepare">Diplôme préparé</legend>
             @for (d of diplomes(); track d) {
               <label class="choix">
                 <input
@@ -126,7 +126,7 @@
 
         @if (semestres().length > 0) {
           <fieldset class="champ">
-            <legend>Semestre</legend>
+            <legend i18n="@@monParcours.semestre">Semestre</legend>
             @for (s of semestres(); track s) {
               <label class="choix">
                 <input type="radio" formControlName="semestre" [value]="s" />
@@ -141,7 +141,7 @@
       @if (cycle()) {
         <div class="champ">
           <label for="annee">
-            {{ cycle() === 'superieur' ? 'Année académique' : 'Année scolaire' }}
+            @if (cycle() === 'superieur') {<ng-container i18n="@@monParcours.anneeAcademique">Année académique</ng-container>} @else {<ng-container i18n="@@monParcours.anneeScolaire">Année scolaire</ng-container>}
           </label>
           <select
             id="annee"
@@ -157,15 +157,15 @@
         </div>
       }
 
-      <button class="bouton" type="submit" [disabled]="envoiEnCours()">
+      <button i18n="@@monParcours.enregistrerMonParcours" class="bouton" type="submit" [disabled]="envoiEnCours()">
         Enregistrer mon parcours
       </button>
     </form>
 
     @if (historique().length > 0) {
       <section class="historique" aria-labelledby="titre-historique">
-        <h2 id="titre-historique">Mon historique</h2>
-        <p class="aide">
+        <h2 i18n="@@monParcours.monHistorique" id="titre-historique">Mon historique</h2>
+        <p i18n="@@monParcours.parcoursPrecedentsGardesQuand" class="aide">
           Vos parcours précédents, gardés quand vous changez de classe ou d'année.
         </p>
         <ul>
@@ -177,10 +177,10 @@
                   Du {{ dateCourte(passe.du) }} au {{ dateCourte(passe.au) }}
                 </span>
               </span>
-              <button
+              <button i18n="@@monParcours.retirer"
                 type="button"
                 class="retirer"
-                [attr.aria-label]="'Retirer de mon historique : ' + passe.resume"
+                [attr.aria-label]="libelle.retirerHistorique(passe.resume)"
                 (click)="retirer(passe)"
               >
                 Retirer
@@ -195,7 +195,7 @@
 
 <ng-template #choixNiveau>
   <div class="champ">
-    <label for="niveau">{{ cycle() === 'superieur' ? "Niveau d'études" : 'Classe' }}</label>
+    <label for="niveau">@if (cycle() === 'superieur') {<ng-container i18n="@@monParcours.niveauEtudes">Niveau d'études</ng-container>} @else {<ng-container i18n="@@monParcours.classe">Classe</ng-container>}</label>
     <select
       id="niveau"
       [formControl]="formulaire.controls.niveau_id"
@@ -203,7 +203,7 @@
       [attr.aria-invalid]="!!messageErreur('niveau_id')"
       aria-describedby="niveau-erreur"
     >
-      <option [ngValue]="null">— Choisir —</option>
+      <option i18n="@@monParcours.choisir" [ngValue]="null">— Choisir —</option>
       @for (n of niveaux(); track n.id) {
         <option [ngValue]="n.id">{{ n.libelle }}</option>
       }

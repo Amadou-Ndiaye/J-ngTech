@@ -1,28 +1,28 @@
 <section class="page page--large">
-  <p class="surtitre">Nos offres</p>
-  <h1>Gratuit et Premium</h1>
-  <p class="intro">
+  <p i18n="@@premium.nosOffres" class="surtitre">Nos offres</p>
+  <h1 i18n="@@premium.gratuitPremium">Gratuit et Premium</h1>
+  <p i18n="@@premium.versionGratuiteSuffitBien" class="intro">
     La version gratuite suffit pour bien travailler. Le Premium ouvre tous les contenus et les
     corrigés détaillés.
   </p>
 
   @if (auth.premiumJusquAu(); as fin) {
-    <p class="succes" role="status">
+    <p i18n="@@premium.premiumEstActifJusqu" class="succes" role="status">
       Votre Premium est actif jusqu'au <strong>{{ formaterDate(fin) }}</strong> inclus.
     </p>
   }
 
-  <h2>Ce que contient chaque offre</h2>
+  <h2 i18n="@@premium.ceContientChaqueOffre">Ce que contient chaque offre</h2>
   <div class="defilement">
     <table class="comparaison">
-      <caption class="visuellement-cache">
+      <caption i18n="@@premium.comparaisonOffresGratuitPremium" class="visuellement-cache">
         Comparaison des offres Gratuit et Premium
       </caption>
       <thead>
         <tr>
-          <th scope="col"><span class="visuellement-cache">Contenu</span></th>
-          <th scope="col">Gratuit</th>
-          <th scope="col" class="colonne-premium">Premium</th>
+          <th i18n="@@premium.contenu" scope="col"><span class="visuellement-cache">Contenu</span></th>
+          <th i18n="@@premium.gratuit" scope="col">Gratuit</th>
+          <th i18n="@@premium.premium" scope="col" class="colonne-premium">Premium</th>
         </tr>
       </thead>
       <tbody>
@@ -35,10 +35,10 @@
                   {{ valeur }}
                 } @else if (valeur) {
                   <span aria-hidden="true" class="oui">✓</span>
-                  <span class="visuellement-cache">Inclus</span>
+                  <span i18n="@@premium.inclus" class="visuellement-cache">Inclus</span>
                 } @else {
                   <span aria-hidden="true" class="non">—</span>
-                  <span class="visuellement-cache">Non inclus</span>
+                  <span i18n="@@premium.nonInclus" class="visuellement-cache">Non inclus</span>
                 }
               </td>
             }
@@ -48,7 +48,7 @@
     </table>
   </div>
 
-  <h2>Les formules Premium</h2>
+  <h2 i18n="@@premium.formulesPremium">Les formules Premium</h2>
   <ul class="formules">
     @for (formule of formules; track formule.cle) {
       <li>
@@ -60,23 +60,23 @@
       </li>
     }
   </ul>
-  <p class="aide">
+  <p i18n="@@premium.paiementMobileMoneyWave" class="aide">
     Paiement par mobile money (Wave, Orange Money…). Pas de renouvellement automatique.
   </p>
 
-  <h2>Comment passer au Premium&nbsp;?</h2>
+  <h2 i18n="@@premium.commentPasserPremiumNbsp">Comment passer au Premium&nbsp;?</h2>
   <ol class="etapes">
     @if (!auth.utilisateur()) {
-      <li>
+      <li i18n="@@premium.creezCompteGratuitChoisissez">
         <strong>Créez votre compte gratuit</strong> et choisissez votre parcours.
       </li>
     }
-    <li>
+    <li i18n="@@premium.ecrivezNousWhatsappNous">
       <strong>Écrivez-nous sur WhatsApp</strong> : nous vous indiquons le prix et le numéro de
       paiement.
     </li>
-    <li><strong>Payez par mobile money</strong> (Wave, Orange Money…).</li>
-    <li>
+    <li i18n="@@premium.payezMobileMoneyWave"><strong>Payez par mobile money</strong> (Wave, Orange Money…).</li>
+    <li i18n="@@premium.nousActivonsPremiumTous">
       <strong>Nous activons votre Premium</strong> : tous les contenus s'ouvrent sur votre compte.
     </li>
   </ol>
@@ -84,32 +84,36 @@
   <div class="actions-premium">
     @if (auth.utilisateur()) {
       <a class="bouton bouton--grand" [href]="lienPremium()" target="_blank" rel="noopener">
-        {{ auth.premiumJusquAu() ? 'Prolonger mon Premium' : 'Passer au Premium' }} sur WhatsApp
+        @if (auth.premiumJusquAu()) {
+          <ng-container i18n="@@premium.prolongerSurWhatsapp">Prolonger mon Premium sur WhatsApp</ng-container>
+        } @else {
+          <ng-container i18n="@@premium.passerSurWhatsapp">Passer au Premium sur WhatsApp</ng-container>
+        }
       </a>
     } @else {
-      <a class="bouton bouton--grand" routerLink="/inscription">Créer mon compte gratuit</a>
-      <a class="bouton bouton--secondaire" [href]="lienQuestion" target="_blank" rel="noopener">
+      <a i18n="@@premium.creerMonCompteGratuit" class="bouton bouton--grand" routerLink="/inscription">Créer mon compte gratuit</a>
+      <a i18n="@@premium.poserQuestionWhatsapp" class="bouton bouton--secondaire" [href]="lienQuestion" target="_blank" rel="noopener">
         Poser une question sur WhatsApp
       </a>
     }
   </div>
 
-  <h2>Questions fréquentes</h2>
+  <h2 i18n="@@premium.questionsFrequentes">Questions fréquentes</h2>
   <div class="faq">
     <details>
-      <summary>Puis-je rester en version gratuite&nbsp;?</summary>
-      <p>Oui, aussi longtemps que vous le souhaitez. Elle ne s'arrête jamais.</p>
+      <summary i18n="@@premium.puisJeResterVersion">Puis-je rester en version gratuite&nbsp;?</summary>
+      <p i18n="@@premium.ouiAussiLongtempsVous">Oui, aussi longtemps que vous le souhaitez. Elle ne s'arrête jamais.</p>
     </details>
     <details>
-      <summary>Que se passe-t-il à la fin de mon Premium&nbsp;?</summary>
-      <p>
+      <summary i18n="@@premium.sePasseTIl">Que se passe-t-il à la fin de mon Premium&nbsp;?</summary>
+      <p i18n="@@premium.ilArreteAutomatiquementDate">
         Il s'arrête automatiquement à la date de fin, sans aucun prélèvement. Votre compte repasse
         en version gratuite et vous gardez votre progression.
       </p>
     </details>
     <details>
-      <summary>Le Premium change-t-il mon parcours&nbsp;?</summary>
-      <p>
+      <summary i18n="@@premium.premiumChangeTIl">Le Premium change-t-il mon parcours&nbsp;?</summary>
+      <p i18n="@@premium.nonVousVoyezToujours">
         Non. Vous voyez toujours les matières de votre parcours, mais toutes leurs leçons et tous
         leurs exercices sont ouverts.
       </p>

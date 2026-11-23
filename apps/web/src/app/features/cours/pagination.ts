@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /**
  * Pagination numérotée : de vrais liens (?page=N), donc le bouton « retour »
@@ -11,11 +12,12 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (pages() > 1) {
-      <nav aria-label="Pages du catalogue">
+      <nav aria-label="Pages du catalogue" i18n-aria-label="@@pagination.pagesCatalogue">
         <ul>
           <li>
             @if (page() > 1) {
               <a
+                i18n="@@pagination.precedent"
                 [routerLink]="[]"
                 [queryParams]="{ page: versPage(page() - 1) }"
                 queryParamsHandling="merge"
@@ -34,7 +36,7 @@ import { RouterLink } from '@angular/router';
                 queryParamsHandling="merge"
                 [fragment]="ancre()"
                 [attr.aria-current]="n === page() ? 'page' : null"
-                [attr.aria-label]="'Page ' + n"
+                [attr.aria-label]="libelle.page(n)"
               >
                 {{ n }}
               </a>
@@ -43,6 +45,7 @@ import { RouterLink } from '@angular/router';
           <li>
             @if (page() < pages()) {
               <a
+                i18n="@@pagination.suivant"
                 [routerLink]="[]"
                 [queryParams]="{ page: versPage(page() + 1) }"
                 queryParamsHandling="merge"
@@ -95,6 +98,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class Pagination {
+  protected readonly libelle = LIBELLES;
   /** Page affichée (à partir de 1). */
   readonly page = input.required<number>();
   readonly pages = input.required<number>();

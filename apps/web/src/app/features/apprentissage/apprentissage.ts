@@ -145,19 +145,21 @@ export interface Recommandation {
 
 const LIBELLES_MAITRISE: Record<Exclude<Maitrise, null>, string> = {
   a_revoir: 'Quiz : à revoir',
-  en_cours: 'Quiz : en cours',
+  en_cours: $localize`:@@apprentissage.quizCours:Quiz : en cours`,
   maitrise: 'Quiz : maîtrisé',
 };
 
 /** Niveau de maîtrise, calculé d'après les scores aux quiz (pas d'après les leçons lues). */
 export function libelleMaitrise(maitrise: Maitrise): string {
-  return maitrise ? LIBELLES_MAITRISE[maitrise] : 'Aucun quiz fait';
+  return maitrise
+    ? LIBELLES_MAITRISE[maitrise]
+    : $localize`:@@apprentissage.aucunQuizFait:Aucun quiz fait`;
 }
 
 const LIBELLES_STATUT: Record<Statut, string> = {
-  demonstration: 'Démonstration',
-  relecture: 'En relecture',
-  valide: 'Validé',
+  demonstration: $localize`:@@apprentissage.demonstration:Démonstration`,
+  relecture: $localize`:@@apprentissage.relecture:En relecture`,
+  valide: $localize`:@@apprentissage.valide:Validé`,
 };
 
 export function libelleStatut(statut: Statut): string {

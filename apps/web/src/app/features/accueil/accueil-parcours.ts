@@ -11,9 +11,11 @@ import { PARCOURS } from '../cours/parcours';
   template: `
     <section id="niveaux" class="section conteneur" aria-labelledby="titre-niveaux">
       <header class="section__tete">
-        <p class="surtitre">Nos parcours</p>
-        <h2 id="titre-niveaux">Trois parcours, de la 6e à l'université</h2>
-        <p>
+        <p i18n="@@accueilParcours.nosParcours" class="surtitre">Nos parcours</p>
+        <h2 i18n="@@accueilParcours.troisParcours6eUniversite" id="titre-niveaux">
+          Trois parcours, de la 6e à l'université
+        </h2>
+        <p i18n="@@accueilParcours.choisissezNiveauVousRetrouvez">
           Choisissez votre niveau : vous retrouvez les matières et les chapitres de votre classe.
         </p>
       </header>

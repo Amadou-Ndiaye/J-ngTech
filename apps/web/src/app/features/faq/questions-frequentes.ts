@@ -19,11 +19,13 @@ export interface QuestionFrequente {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page">
-      <h1>Questions fréquentes</h1>
-      <p>Les réponses aux questions que l'on nous pose le plus souvent.</p>
+      <h1 i18n="@@questionsFrequentes.questionsFrequentes">Questions fréquentes</h1>
+      <p i18n="@@questionsFrequentes.reponsesQuestionsOnNous">
+        Les réponses aux questions que l'on nous pose le plus souvent.
+      </p>
 
       @if (chargement()) {
-        <p role="status">Chargement…</p>
+        <p i18n="@@questionsFrequentes.chargement" role="status">Chargement…</p>
       } @else if (erreur(); as message) {
         <p class="alerte" role="alert">{{ message }}</p>
       } @else {
@@ -37,8 +39,10 @@ export interface QuestionFrequente {
         </div>
       }
 
-      <h2>Vous ne trouvez pas votre réponse&nbsp;?</h2>
-      <p>
+      <h2 i18n="@@questionsFrequentes.vousNeTrouvezPas">
+        Vous ne trouvez pas votre réponse&nbsp;?
+      </h2>
+      <p i18n="@@questionsFrequentes.ecrivezNousPoserQuestion">
         Écrivez-nous :
         <a [href]="lienWhatsapp" target="_blank" rel="noopener">poser une question sur WhatsApp</a>.
         Voir aussi la page <a routerLink="/premium">Gratuit et Premium</a>.

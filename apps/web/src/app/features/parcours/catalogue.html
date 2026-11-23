@@ -10,7 +10,7 @@
         }
       </h1>
       @if (catalogue(); as cat) {
-        <p class="entete__parcours">
+        <p i18n="@@catalogue.modifierMonParcoursMes" class="entete__parcours">
           {{ resumerParcours(cat.parcours) }} ·
           <a routerLink="/mon-parcours">Modifier mon parcours</a> ·
           <a routerLink="/mes-statistiques">Mes statistiques</a>
@@ -18,16 +18,16 @@
       }
     </div>
     @if (premiumJusquAu(); as fin) {
-      <p class="statut statut--premium">Premium jusqu'au {{ dateCourte(fin) }}</p>
+      <p i18n="@@catalogue.premiumJusqu" class="statut statut--premium">Premium jusqu'au {{ dateCourte(fin) }}</p>
     } @else {
-      <p class="statut">
+      <p i18n="@@catalogue.compteGratuitPasserPremium" class="statut">
         Compte gratuit · <a routerLink="/premium">Passer Premium</a>
       </p>
     }
   </header>
 
   @if (chargement()) {
-    <div class="squelettes" role="status" aria-label="Chargement de vos cours">
+    <div class="squelettes" role="status" aria-label="Chargement de vos cours" i18n-aria-label="@@catalogue.chargementCours">
       @for (i of [1, 2, 3]; track i) {
         <div class="squelette" aria-hidden="true"></div>
       }
@@ -48,7 +48,7 @@
 
     @if (recents().length > 0) {
       <section aria-labelledby="titre-recents">
-        <h2 id="titre-recents">Continuer mon apprentissage</h2>
+        <h2 i18n="@@catalogue.continuerMonApprentissage" id="titre-recents">Continuer mon apprentissage</h2>
         <ul class="grille grille--compacte">
           @for (matiere of recents(); track matiere.id) {
             <li><app-carte-progression [cours]="matiere" /></li>
@@ -59,7 +59,7 @@
 
     @if (recommandations().length > 0) {
       <section aria-labelledby="titre-recos">
-        <h2 id="titre-recos">Recommandé pour vous</h2>
+        <h2 i18n="@@catalogue.recommandeVous" id="titre-recos">Recommandé pour vous</h2>
         <ul class="recommandations">
           @for (reco of recommandations(); track $index) {
             <li>
@@ -72,9 +72,9 @@
     }
 
     <section aria-labelledby="titre-cours">
-      <h2 id="titre-cours">Mes cours</h2>
+      <h2 i18n="@@catalogue.mesCours" id="titre-cours">Mes cours</h2>
       @if (cat.matieres.length === 0) {
-        <p class="vide">
+        <p i18n="@@catalogue.aucunCoursNEst" class="vide">
           Aucun cours n'est encore disponible pour votre parcours. Les contenus sont ajoutés
           progressivement : revenez bientôt.
         </p>
@@ -119,11 +119,11 @@
 
     @if (nouveaux().length > 0) {
       <section aria-labelledby="titre-nouveaux">
-        <h2 id="titre-nouveaux">Nouveaux cours</h2>
-        <p class="precision">Leçons ajoutées ces 30 derniers jours dans votre parcours.</p>
+        <h2 i18n="@@catalogue.nouveauxCours" id="titre-nouveaux">Nouveaux cours</h2>
+        <p i18n="@@catalogue.leconsAjouteesCes30" class="precision">Leçons ajoutées ces 30 derniers jours dans votre parcours.</p>
         <ul class="nouveautes">
           @for (matiere of nouveaux(); track matiere.id) {
-            <li>
+            <li i18n="@@catalogue.lecon">
               <a [routerLink]="['/matieres', matiere.id]">{{ matiere.libelle }}</a>
               <span class="precision">
                 {{ matiere.nombre_lecons }} leçon(s) · {{ libelleMaitrise(matiere.maitrise) }}

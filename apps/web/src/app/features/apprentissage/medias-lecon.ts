@@ -12,14 +12,14 @@ import { CarteVideo, idYoutubeValide } from './carte-video';
   template: `
     @if (videoValide()) {
       <section class="medias-bloc" aria-labelledby="titre-video">
-        <h2 id="titre-video">Vidéo de la leçon</h2>
+        <h2 i18n="@@mediasLecon.videoLecon" id="titre-video">Vidéo de la leçon</h2>
         <app-carte-video [youtubeId]="videoYoutubeId()" [titre]="titre()" />
       </section>
     }
 
     @if (documents().length > 0) {
       <section class="medias-bloc" aria-labelledby="titre-documents">
-        <h2 id="titre-documents">Documents PDF</h2>
+        <h2 i18n="@@mediasLecon.documentsPdf" id="titre-documents">Documents PDF</h2>
         <ul class="documents">
           @for (document of documents(); track document.id) {
             <li><app-carte-pdf [document]="document" /></li>
@@ -61,7 +61,7 @@ export class MediasLecon {
   readonly videoYoutubeId = input<string | null>(null);
   readonly documents = input<DocumentLecon[]>([]);
   /** Titre de la leçon, repris sur la carte vidéo. */
-  readonly titre = input('Vidéo de la leçon');
+  readonly titre = input($localize`:@@mediasLecon.videoLecon:Vidéo de la leçon`);
 
   protected readonly videoValide = computed(() => idYoutubeValide(this.videoYoutubeId()));
 }

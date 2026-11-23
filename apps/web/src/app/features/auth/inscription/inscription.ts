@@ -23,30 +23,40 @@ type Champ =
 
 /** Messages affichés quand la vérification dans le navigateur échoue. */
 const MESSAGES: Record<Champ, Record<string, string>> = {
-  prenom: { required: 'Saisissez votre prénom.' },
-  nom: { required: 'Saisissez votre nom.' },
-  mode: { required: 'Choisissez téléphone ou e-mail.' },
+  prenom: { required: $localize`:@@inscription.saisissezPrenom:Saisissez votre prénom.` },
+  nom: { required: $localize`:@@inscription.saisissezNom:Saisissez votre nom.` },
+  mode: {
+    required: $localize`:@@inscription.choisissezTelephoneOuE:Choisissez téléphone ou e-mail.`,
+  },
   telephone: {
-    required: 'Saisissez votre numéro de téléphone.',
-    telephoneSenegal: 'Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).',
+    required: $localize`:@@inscription.saisissezNumeroTelephone:Saisissez votre numéro de téléphone.`,
+    telephoneSenegal: $localize`:@@inscription.saisissezNumeroMobileSenegalais:Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).`,
   },
   email: {
-    required: 'Saisissez votre adresse e-mail.',
-    email: 'Saisissez une adresse e-mail valide (ex. awa@exemple.com).',
-    maxlength: "L'adresse e-mail est trop longue.",
+    required: $localize`:@@inscription.saisissezAdresseEMail:Saisissez votre adresse e-mail.`,
+    email: $localize`:@@inscription.saisissezAdresseEMail2:Saisissez une adresse e-mail valide (ex. awa@exemple.com).`,
+    maxlength: $localize`:@@inscription.emailTropLong:L'adresse e-mail est trop longue.`,
   },
   password: {
-    required: 'Choisissez un mot de passe.',
-    motDePasseSolide: 'Au moins 8 caractères, avec au moins une lettre et un chiffre.',
+    required: $localize`:@@inscription.choisissezMotPasse:Choisissez un mot de passe.`,
+    motDePasseSolide: $localize`:@@inscription.motDePasseTropFaible:Au moins 8 caractères, avec au moins une lettre et un chiffre.`,
   },
-  password_confirmation: { required: 'Confirmez votre mot de passe.' },
-  est_mineur: { required: 'Indiquez si vous êtes mineur ou majeur.' },
+  password_confirmation: {
+    required: $localize`:@@inscription.confirmezMotPasse:Confirmez votre mot de passe.`,
+  },
+  est_mineur: {
+    required: $localize`:@@inscription.indiquezSiVousEtes:Indiquez si vous êtes mineur ou majeur.`,
+  },
   telephone_parent: {
-    required: "Saisissez le numéro d'un parent ou tuteur.",
-    telephoneSenegal: 'Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).',
+    required: $localize`:@@inscription.numeroParent:Saisissez le numéro d'un parent ou tuteur.`,
+    telephoneSenegal: $localize`:@@inscription.saisissezNumeroMobileSenegalais:Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).`,
   },
-  accord_parental: { required: "L'accord d'un parent ou tuteur est obligatoire." },
-  cgu_acceptees: { required: "Vous devez accepter les conditions d'utilisation." },
+  accord_parental: {
+    required: $localize`:@@inscription.accordParental:L'accord d'un parent ou tuteur est obligatoire.`,
+  },
+  cgu_acceptees: {
+    required: $localize`:@@inscription.accepterConditions:Vous devez accepter les conditions d'utilisation.`,
+  },
 };
 
 type ModeInscription = 'telephone' | 'email';
@@ -125,7 +135,11 @@ export class Inscription {
     const controle = this.formulaire.controls[champ];
     if (controle.invalid && controle.touched && controle.errors) {
       const code = Object.keys(controle.errors)[0];
-      return MESSAGES[champ][code] ?? MESSAGES[champ]['required'] ?? 'Champ invalide.';
+      return (
+        MESSAGES[champ][code] ??
+        MESSAGES[champ]['required'] ??
+        $localize`:@@inscription.champInvalide:Champ invalide.`
+      );
     }
     return this.erreurs().champs[champ] ?? null;
   }

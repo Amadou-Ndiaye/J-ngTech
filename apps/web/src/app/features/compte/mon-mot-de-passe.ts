@@ -16,7 +16,7 @@ import { motDePasseSolide } from '../../core/validation/validateurs';
     }
     <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
       <div class="champ">
-        <label for="mdp-actuel">Mot de passe actuel</label>
+        <label i18n="@@monMotDePasse.motPasseActuel" for="mdp-actuel">Mot de passe actuel</label>
         <input
           id="mdp-actuel"
           type="password"
@@ -28,7 +28,7 @@ import { motDePasseSolide } from '../../core/validation/validateurs';
         <p id="mdp-actuel-erreur" class="erreur">{{ erreur('mot_de_passe_actuel') }}</p>
       </div>
       <div class="champ">
-        <label for="mdp-nouveau">Nouveau mot de passe</label>
+        <label i18n="@@monMotDePasse.nouveauMotPasse" for="mdp-nouveau">Nouveau mot de passe</label>
         <input
           id="mdp-nouveau"
           type="password"
@@ -37,13 +37,15 @@ import { motDePasseSolide } from '../../core/validation/validateurs';
           [attr.aria-invalid]="!!erreur('password')"
           aria-describedby="mdp-nouveau-aide mdp-nouveau-erreur"
         />
-        <p id="mdp-nouveau-aide" class="aide">
+        <p i18n="@@monMotDePasse.moins8CaracteresAvec" id="mdp-nouveau-aide" class="aide">
           Au moins 8 caractères, avec une lettre et un chiffre.
         </p>
         <p id="mdp-nouveau-erreur" class="erreur">{{ erreur('password') }}</p>
       </div>
       <div class="champ">
-        <label for="mdp-confirmation">Confirmez le nouveau mot de passe</label>
+        <label i18n="@@monMotDePasse.confirmezNouveauMotPasse" for="mdp-confirmation"
+          >Confirmez le nouveau mot de passe</label
+        >
         <input
           id="mdp-confirmation"
           type="password"
@@ -54,12 +56,25 @@ import { motDePasseSolide } from '../../core/validation/validateurs';
         />
         <p id="mdp-confirmation-erreur" class="erreur">{{ erreur('password_confirmation') }}</p>
       </div>
-      <p class="aide">Vos autres appareils connectés seront déconnectés.</p>
+      <p i18n="@@monMotDePasse.autresAppareilsConnectesSeront" class="aide">
+        Vos autres appareils connectés seront déconnectés.
+      </p>
       <div class="boutons">
         <button class="bouton" type="submit" [disabled]="envoiEnCours()">
-          {{ envoiEnCours() ? 'Enregistrement…' : 'Changer mon mot de passe' }}
+          @if (envoiEnCours()) {
+            <ng-container i18n="@@monMotDePasse.enregistrement">Enregistrement…</ng-container>
+          } @else {
+            <ng-container i18n="@@monMotDePasse.changerMonMotPasse"
+              >Changer mon mot de passe</ng-container
+            >
+          }
         </button>
-        <button class="bouton bouton--secondaire" type="button" (click)="annule.emit()">
+        <button
+          i18n="@@monMotDePasse.annuler"
+          class="bouton bouton--secondaire"
+          type="button"
+          (click)="annule.emit()"
+        >
           Annuler
         </button>
       </div>
@@ -92,8 +107,8 @@ export class MonMotDePasse {
     const controle = this.formulaire.controls[champ];
     if (controle.invalid && controle.touched) {
       return controle.hasError('motDePasseSolide')
-        ? 'Au moins 8 caractères, avec une lettre et un chiffre.'
-        : 'Ce champ est obligatoire.';
+        ? $localize`:@@monMotDePasse.messageTropFaible:Au moins 8 caractères, avec une lettre et un chiffre.`
+        : $localize`:@@monMotDePasse.ceChampEstObligatoire:Ce champ est obligatoire.`;
     }
     return this.erreurs().champs[champ] ?? null;
   }
@@ -106,7 +121,9 @@ export class MonMotDePasse {
     }
     if (v.password !== v.password_confirmation) {
       this.erreurs.set({
-        champs: { password_confirmation: 'Les deux mots de passe ne correspondent pas.' },
+        champs: {
+          password_confirmation: $localize`:@@monMotDePasse.deuxMotsPasseNe:Les deux mots de passe ne correspondent pas.`,
+        },
         general: null,
       });
       return;

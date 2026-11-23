@@ -22,10 +22,11 @@ import {
   Referentiel,
   nomCourt,
 } from './parcours';
+import { ParcoursService } from './parcours.service';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /** Groupe des niveaux du supérieur sans diplôme renseigné. */
-const SANS_DIPLOME = 'Autres formations';
-import { ParcoursService } from './parcours.service';
+const SANS_DIPLOME = $localize`:@@monParcours.autresFormations:Autres formations`;
 
 /** Valeur choisie quand l'établissement ou la filière n'est pas dans la liste. */
 export const HORS_LISTE = 'hors-liste';
@@ -91,6 +92,7 @@ const AUCUNE_ERREUR: ErreursFormulaire = { champs: {}, general: null };
   `,
 })
 export class MonParcours implements OnInit {
+  protected readonly libelle = LIBELLES;
   private readonly service = inject(ParcoursService);
   private readonly router = inject(Router);
 
@@ -258,27 +260,32 @@ export class MonParcours implements OnInit {
     const manquants: Record<string, string> = {};
 
     if (!v.cycle) {
-      manquants['cycle'] = 'Choisissez votre cycle.';
+      manquants['cycle'] = $localize`:@@monParcours.choisissezCycle:Choisissez votre cycle.`;
       return manquants;
     }
     if (v.cycle === 'superieur' && this.choisirLeDiplome() && !v.diplome) {
-      manquants['diplome'] = 'Choisissez votre diplôme.';
+      manquants['diplome'] = $localize`:@@monParcours.choisissezDiplome:Choisissez votre diplôme.`;
     }
     if (!v.niveau_id) {
       manquants['niveau_id'] =
-        v.cycle === 'superieur' ? "Choisissez votre niveau d'études." : 'Choisissez votre classe.';
+        v.cycle === 'superieur'
+          ? $localize`:@@monParcours.choisirNiveauEtudes:Choisissez votre niveau d'études.`
+          : $localize`:@@monParcours.choisissezClasse:Choisissez votre classe.`;
     }
     if (v.cycle === 'secondaire' && !v.serie_id) {
-      manquants['serie_id'] = 'Choisissez votre série.';
+      manquants['serie_id'] = $localize`:@@monParcours.choisissezSerie:Choisissez votre série.`;
     }
     if (v.cycle === 'superieur') {
       if (v.etablissement === null) {
-        manquants['etablissement'] = 'Choisissez votre établissement.';
+        manquants['etablissement'] =
+          $localize`:@@monParcours.choisissezEtablissement:Choisissez votre établissement.`;
       } else if (v.filiere === null) {
-        manquants['filiere'] = 'Choisissez votre filière.';
+        manquants['filiere'] =
+          $localize`:@@monParcours.choisissezFiliere:Choisissez votre filière.`;
       }
       if (!v.semestre) {
-        manquants['semestre'] = 'Choisissez votre semestre.';
+        manquants['semestre'] =
+          $localize`:@@monParcours.choisissezSemestre:Choisissez votre semestre.`;
       }
     }
     return manquants;

@@ -79,7 +79,7 @@ export class Exercice {
     } catch (erreur) {
       this.erreurEnvoi.set(
         erreur instanceof HttpErrorResponse && erreur.status === 0
-          ? 'Connexion coupée : vos réponses sont gardées sur votre téléphone. Réessayez quand la connexion revient.'
+          ? $localize`:@@exercice.connexionCoupeeReponsesSont:Connexion coupée : vos réponses sont gardées sur votre téléphone. Réessayez quand la connexion revient.`
           : lireErreursApi(erreur).general,
       );
     } finally {

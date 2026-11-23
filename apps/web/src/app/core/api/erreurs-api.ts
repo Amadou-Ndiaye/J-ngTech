@@ -25,14 +25,16 @@ export function lireErreursApi(erreur: unknown): ErreursFormulaire {
     if (erreur.status === 429) {
       return {
         champs: {},
-        general: erreur.error?.message ?? 'Trop de tentatives. Réessayez dans une minute.',
+        general:
+          erreur.error?.message ??
+          $localize`:@@erreursApi.tropTentativesReessayezDans:Trop de tentatives. Réessayez dans une minute.`,
       };
     }
 
     if (erreur.status === 0) {
       return {
         champs: {},
-        general: 'Connexion impossible. Vérifiez votre connexion internet puis réessayez.',
+        general: $localize`:@@erreursApi.connexionImpossibleVerifiezConnexion:Connexion impossible. Vérifiez votre connexion internet puis réessayez.`,
       };
     }
 
@@ -45,5 +47,8 @@ export function lireErreursApi(erreur: unknown): ErreursFormulaire {
     }
   }
 
-  return { champs: {}, general: 'Une erreur est survenue. Réessayez dans un instant.' };
+  return {
+    champs: {},
+    general: $localize`:@@erreursApi.erreurEstSurvenueReessayez:Une erreur est survenue. Réessayez dans un instant.`,
+  };
 }

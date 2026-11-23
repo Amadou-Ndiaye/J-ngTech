@@ -83,8 +83,14 @@ export class FicheCours {
           pluriel(chapitre.exercices.length, 'exercice'),
         ].join(' · '),
         elements: [
-          ...chapitre.lecons.map((l) => ({ ...l, type: 'Leçon' as const })),
-          ...chapitre.exercices.map((e) => ({ ...e, type: 'Exercice' as const })),
+          ...chapitre.lecons.map((l) => ({
+            ...l,
+            type: $localize`:@@ficheCours.lecon:Leçon`,
+          })),
+          ...chapitre.exercices.map((e) => ({
+            ...e,
+            type: $localize`:@@ficheCours.exercice:Exercice`,
+          })),
         ],
       })),
     };
@@ -92,9 +98,17 @@ export class FicheCours {
 
   /** Bouton principal : inscription pour un visiteur, ses matières sinon. */
   protected readonly action = computed(() => {
-    if (!this.auth.utilisateur()) return { lien: '/inscription', texte: 'Commencer gratuitement' };
-    if (this.auth.estAdmin()) return { lien: '/admin', texte: 'Mon tableau de bord' };
-    return { lien: this.auth.pageDArrivee(), texte: 'Accéder à mes matières' };
+    if (!this.auth.utilisateur())
+      return {
+        lien: '/inscription',
+        texte: $localize`:@@ficheCours.commencerGratuitement:Commencer gratuitement`,
+      };
+    if (this.auth.estAdmin())
+      return { lien: '/admin', texte: $localize`:@@ficheCours.monTableauBord:Mon tableau de bord` };
+    return {
+      lien: this.auth.pageDArrivee(),
+      texte: $localize`:@@ficheCours.accederMesMatieres:Accéder à mes matières`,
+    };
   });
 
   private readonly titre = inject(Title);

@@ -126,7 +126,7 @@ export class CatalogueCours {
   /** Ex. « Cours 1 à 9 sur 23 ». */
   protected readonly resume = computed(() => {
     const n = this.resultats().length;
-    if (n === 0) return 'Aucun cours';
+    if (n === 0) return $localize`:@@catalogueCours.aucunCours:Aucun cours`;
     const debut = (this.pageActive() - 1) * COURS_PAR_PAGE + 1;
     const fin = Math.min(debut + COURS_PAR_PAGE - 1, n);
     return `Cours ${debut} à ${fin} sur ${n}`;

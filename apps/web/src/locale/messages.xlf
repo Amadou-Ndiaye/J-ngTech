@@ -260,6 +260,110 @@
         <source>Politique de confidentialité – JàngTech</source>
       </segment>
     </unit>
+    <unit id="erreursApi.tropTentativesReessayezDans">
+      <notes>
+        <note category="location">src/app/core/api/erreurs-api.ts:30</note>
+      </notes>
+      <segment>
+        <source>Trop de tentatives. Réessayez dans une minute.</source>
+      </segment>
+    </unit>
+    <unit id="erreursApi.connexionImpossibleVerifiezConnexion">
+      <notes>
+        <note category="location">src/app/core/api/erreurs-api.ts:37</note>
+      </notes>
+      <segment>
+        <source>Connexion impossible. Vérifiez votre connexion internet puis réessayez.</source>
+      </segment>
+    </unit>
+    <unit id="erreursApi.erreurEstSurvenueReessayez">
+      <notes>
+        <note category="location">src/app/core/api/erreurs-api.ts:52</note>
+      </notes>
+      <segment>
+        <source>Une erreur est survenue. Réessayez dans un instant.</source>
+      </segment>
+    </unit>
+    <unit id="cartePdf.ouvrirNouvelOnglet">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:8</note>
+      </notes>
+      <segment>
+        <source>Ouvrir <ph id="0" equiv="titre" disp="titre"/> (nouvel onglet)</source>
+      </segment>
+    </unit>
+    <unit id="cartePdf.telecharger">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:9</note>
+      </notes>
+      <segment>
+        <source>Télécharger <ph id="0" equiv="titre" disp="titre"/></source>
+      </segment>
+    </unit>
+    <unit id="carteCours.voirProgramme">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:11</note>
+      </notes>
+      <segment>
+        <source>Voir le programme : <ph id="0" equiv="matiere" disp="matiere"/>, <ph id="1" equiv="niveau" disp="niveau"/></source>
+      </segment>
+    </unit>
+    <unit id="carteCycle.classes">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:12</note>
+      </notes>
+      <segment>
+        <source>Classes : <ph id="0" equiv="cycle" disp="cycle"/></source>
+      </segment>
+    </unit>
+    <unit id="carteCycle.decouvrirParcours">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:14</note>
+      </notes>
+      <segment>
+        <source>Découvrir le parcours : <ph id="0" equiv="cycle" disp="cycle"/></source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.classesParcours">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:16</note>
+      </notes>
+      <segment>
+        <source>Classes du parcours <ph id="0" equiv="cycle" disp="cycle"/></source>
+      </segment>
+    </unit>
+    <unit id="pagination.page">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:17</note>
+      </notes>
+      <segment>
+        <source>Page <ph id="0" equiv="numero" disp="numero"/></source>
+      </segment>
+    </unit>
+    <unit id="commun.avancement">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:19</note>
+      </notes>
+      <segment>
+        <source>Avancement en <ph id="0" equiv="matiere" disp="matiere"/></source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.reprendreLecon">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:21</note>
+      </notes>
+      <segment>
+        <source>Reprendre <ph id="0" equiv="matiere" disp="matiere"/> : <ph id="1" equiv="lecon" disp="lecon"/></source>
+      </segment>
+    </unit>
+    <unit id="monParcours.retirerHistorique">
+      <notes>
+        <note category="location">src/app/core/i18n/libelles.ts:23</note>
+      </notes>
+      <segment>
+        <source>Retirer de mon historique : <ph id="0" equiv="resume" disp="resume"/></source>
+      </segment>
+    </unit>
     <unit id="cadre.slogan">
       <notes>
         <note category="location">src/app/core/layout/logo.ts:21,23</note>
@@ -421,6 +525,5122 @@
       </notes>
       <segment>
         <source>À propos</source>
+      </segment>
+    </unit>
+    <unit id="cloche.notifications">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:45,46</note>
+        <note category="location">src/app/core/notifications/cloche.ts:256</note>
+      </notes>
+      <segment>
+        <source>Notifications</source>
+      </segment>
+    </unit>
+    <unit id="cloche.toutMarquerCommeLu">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:53,55</note>
+      </notes>
+      <segment>
+        <source> Tout marquer comme lu </source>
+      </segment>
+    </unit>
+    <unit id="cloche.chargement">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:60,62</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="cloche.reessayer">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:71,72</note>
+      </notes>
+      <segment>
+        <source> Réessayer </source>
+      </segment>
+    </unit>
+    <unit id="cloche.aucuneNotificationInstant">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:78,80</note>
+      </notes>
+      <segment>
+        <source> Aucune notification pour l&apos;instant. </source>
+      </segment>
+    </unit>
+    <unit id="cloche.nonLue">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:87,88</note>
+      </notes>
+      <segment>
+        <source>Non lue : </source>
+      </segment>
+    </unit>
+    <unit id="cloche.nonLues">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:259</note>
+      </notes>
+      <segment>
+        <source>Notifications, <ph id="0" equiv="nombre" disp="n"/> non lues</source>
+      </segment>
+    </unit>
+    <unit id="cloche.uneNonLue">
+      <notes>
+        <note category="location">src/app/core/notifications/cloche.ts:260</note>
+      </notes>
+      <segment>
+        <source>Notifications, <ph id="0" equiv="nombre" disp="n"/> non lue</source>
+      </segment>
+    </unit>
+    <unit id="offres.prixBientotDisponible">
+      <notes>
+        <note category="location">src/app/core/offres.ts:19</note>
+      </notes>
+      <segment>
+        <source>Prix bientôt disponible</source>
+      </segment>
+    </unit>
+    <unit id="offres.compteChoixParcours">
+      <notes>
+        <note category="location">src/app/core/offres.ts:35</note>
+      </notes>
+      <segment>
+        <source>Compte et choix de votre parcours</source>
+      </segment>
+    </unit>
+    <unit id="offres.planCompletChaqueMatiere">
+      <notes>
+        <note category="location">src/app/core/offres.ts:40</note>
+      </notes>
+      <segment>
+        <source>Plan complet de chaque matière</source>
+      </segment>
+    </unit>
+    <unit id="offres.premieresChaqueChapitre">
+      <notes>
+        <note category="location">src/app/core/offres.ts:46</note>
+      </notes>
+      <segment>
+        <source>Les premières de chaque chapitre</source>
+      </segment>
+    </unit>
+    <unit id="offres.toutes">
+      <notes>
+        <note category="location">src/app/core/offres.ts:47</note>
+      </notes>
+      <segment>
+        <source>Toutes</source>
+      </segment>
+    </unit>
+    <unit id="offres.exercicesQuiz">
+      <notes>
+        <note category="location">src/app/core/offres.ts:50</note>
+      </notes>
+      <segment>
+        <source>Exercices et quiz</source>
+      </segment>
+    </unit>
+    <unit id="offres.nombreLimiteChapitre">
+      <notes>
+        <note category="location">src/app/core/offres.ts:51</note>
+      </notes>
+      <segment>
+        <source>Un nombre limité par chapitre</source>
+      </segment>
+    </unit>
+    <unit id="offres.tous">
+      <notes>
+        <note category="location">src/app/core/offres.ts:52</note>
+      </notes>
+      <segment>
+        <source>Tous</source>
+      </segment>
+    </unit>
+    <unit id="offres.noteChaqueQuiz">
+      <notes>
+        <note category="location">src/app/core/offres.ts:55</note>
+      </notes>
+      <segment>
+        <source>Votre note à chaque quiz</source>
+      </segment>
+    </unit>
+    <unit id="offres.corrigeDetailleChaqueQuestion">
+      <notes>
+        <note category="location">src/app/core/offres.ts:60</note>
+      </notes>
+      <segment>
+        <source>Corrigé détaillé de chaque question</source>
+      </segment>
+    </unit>
+    <unit id="offres.progressionConseilsRevision">
+      <notes>
+        <note category="location">src/app/core/offres.ts:65</note>
+      </notes>
+      <segment>
+        <source>Progression et conseils de révision</source>
+      </segment>
+    </unit>
+    <unit id="offres.statistiquesDetailleesActiviteEvolution">
+      <notes>
+        <note category="location">src/app/core/offres.ts:70</note>
+      </notes>
+      <segment>
+        <source>Statistiques détaillées (activité, évolution des notes)</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.proposJangtech">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:4,5</note>
+      </notes>
+      <segment>
+        <source>À propos de JàngTech</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.apprendreProgresserReussir">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:5,6</note>
+      </notes>
+      <segment>
+        <source>Apprendre, progresser et réussir.</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.jangtechEstPlateformeApprentissage">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:7,10</note>
+      </notes>
+      <segment>
+        <source> JàngTech est une plateforme d&apos;apprentissage pour les collégiens, les lycéens et les étudiants du Sénégal. « Jàng », c&apos;est apprendre en wolof. </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.decouvrirCours">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Découvrir les cours</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.nousContacter">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:13,16</note>
+      </notes>
+      <segment>
+        <source> Nous contacter </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.notreMissionNotreVision">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:33,35</note>
+      </notes>
+      <segment>
+        <source>Notre mission et notre vision</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.notreMission">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Notre mission</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.accesSimpleContenusAdaptes">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:37,38</note>
+      </notes>
+      <segment>
+        <source>Un accès simple à des contenus adaptés</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.permettreChaqueApprenantCollege">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:39,43</note>
+      </notes>
+      <segment>
+        <source> Permettre à chaque apprenant, du collège à l&apos;université, d&apos;accéder à des leçons et à des exercices adaptés à son parcours, de s&apos;entraîner, d&apos;évaluer ses connaissances et de suivre sa progression. </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.notreVision">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Notre vision</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.apprentissagePersonnalise">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:46,47</note>
+      </notes>
+      <segment>
+        <source>Un apprentissage personnalisé</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.apprentissageQuiAdapteCycle">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:48,52</note>
+      </notes>
+      <segment>
+        <source> Un apprentissage qui s&apos;adapte au cycle, au niveau, à la série, à la filière, aux résultats et aux difficultés de chacun, pour savoir à tout moment quoi réviser. </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.pourquoiJangtechNbsp">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:58,59</note>
+      </notes>
+      <segment>
+        <source>Pourquoi JàngTech ?</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.penseElevesSenegal">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:59,61</note>
+      </notes>
+      <segment>
+        <source>Pensé pour les élèves du Sénégal</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.selonParcours">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:63,64</note>
+      </notes>
+      <segment>
+        <source>Selon votre parcours</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.vousVoyezMatieresClasse">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:64,67</note>
+      </notes>
+      <segment>
+        <source>Vous voyez les matières de votre classe, de votre série ou de votre filière.</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.legerTelephone">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:67,68</note>
+      </notes>
+      <segment>
+        <source>Léger, sur téléphone</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.pagesLegeresPenseesConnexions">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:68,71</note>
+      </notes>
+      <segment>
+        <source>Des pages légères, pensées pour les connexions lentes et les données mobiles.</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.gratuitCommencer">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:71,72</note>
+      </notes>
+      <segment>
+        <source>Gratuit pour commencer</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.premieresLeconsChaqueChapitre">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:72,75</note>
+      </notes>
+      <segment>
+        <source>Les premières leçons de chaque chapitre sont ouvertes. Premium débloque le reste.</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.donneesProtegees">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:75,76</note>
+      </notes>
+      <segment>
+        <source>Vos données protégées</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.seulementNecessaireAccordParent">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:77,80</note>
+      </notes>
+      <segment>
+        <source> Seulement le nécessaire, et l&apos;accord d&apos;un parent pour les moins de 18 ans. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/confidentialite&quot;&gt;" dispEnd="&lt;/a&gt;">En savoir plus</pc></source>
+      </segment>
+    </unit>
+    <unit id="aPropos.notreEngagementContenus">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:87,88</note>
+      </notes>
+      <segment>
+        <source>Notre engagement sur les contenus</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.leconsExercicesSontRelus">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:89,94</note>
+      </notes>
+      <segment>
+        <source> Les leçons et les exercices sont relus avant d&apos;être publiés. Nous ne présentons jamais un cours comme conforme à un programme officiel sans référence vérifiable et sans validation pédagogique. </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.contact">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:99,100</note>
+      </notes>
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.questionSuggestionNbsp">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:100,101</note>
+      </notes>
+      <segment>
+        <source>Une question, une suggestion ?</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.eleveParentEtudiantOu">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:102,105</note>
+      </notes>
+      <segment>
+        <source> Élève, parent, étudiant ou enseignant : écrivez-nous. Votre message s&apos;ouvre dans WhatsApp, prêt à être envoyé à l&apos;équipe JàngTech. Rien n&apos;est enregistré sur JàngTech. </source>
+      </segment>
+    </unit>
+    <unit id="aPropos.ouEcrireDirectementWhatsapp">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:106,109</note>
+      </notes>
+      <segment>
+        <source> Ou écrire directement sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="aPropos.prenomFacultatif">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:113,114</note>
+      </notes>
+      <segment>
+        <source>Prénom <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;facultatif&quot;&gt;" dispEnd="&lt;/span&gt;">(facultatif)</pc></source>
+      </segment>
+    </unit>
+    <unit id="aPropos.vousEtes">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:118,119</note>
+      </notes>
+      <segment>
+        <source>Vous êtes</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.message">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:127,129</note>
+      </notes>
+      <segment>
+        <source>Votre message</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.envoyerWhatsappNouvelOnglet">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.html:141,144</note>
+      </notes>
+      <segment>
+        <source> Envoyer sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="aPropos.eleve">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:10</note>
+        <note category="location">src/app/features/a-propos/a-propos.ts:52</note>
+      </notes>
+      <segment>
+        <source>Élève</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.parent">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:11</note>
+      </notes>
+      <segment>
+        <source>Parent</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.etudiant">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:12</note>
+      </notes>
+      <segment>
+        <source>Étudiant</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.enseignant">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:13</note>
+      </notes>
+      <segment>
+        <source>Enseignant</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.autre">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:14</note>
+      </notes>
+      <segment>
+        <source>Autre</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.niveaux">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:44</note>
+      </notes>
+      <segment>
+        <source>Niveaux</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.leconsPubliees">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:45</note>
+      </notes>
+      <segment>
+        <source>Leçons publiées</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.exercicesCorriges">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:46</note>
+      </notes>
+      <segment>
+        <source>Exercices corrigés</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.messageWhatsapp">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:72</note>
+      </notes>
+      <segment>
+        <source>Bonjour JàngTech,
+
+<ph id="0" equiv="message" disp="corps"/>
+
+— <ph id="1" equiv="signature" disp="signature"/></source>
+      </segment>
+    </unit>
+    <unit id="aPropos.ecrivezMessage">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:80</note>
+      </notes>
+      <segment>
+        <source>Écrivez votre message.</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.messageEstTropCourt">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:82</note>
+      </notes>
+      <segment>
+        <source>Votre message est trop court (10 caractères minimum).</source>
+      </segment>
+    </unit>
+    <unit id="aPropos.messageEstTropLong">
+      <notes>
+        <note category="location">src/app/features/a-propos/a-propos.ts:83</note>
+      </notes>
+      <segment>
+        <source>Votre message est trop long (1 000 caractères maximum).</source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.apprendreProgresserReussir">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:5,7</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;pastille__point&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;"></pc> Apprendre, progresser et réussir. </source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.bonRetourNbsp">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:11,12</note>
+      </notes>
+      <segment>
+        <source> Bon retour, <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;surligne&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ utilisateur.prenom }}"/></pc> ! </source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.leconsExercicesVousAttendent">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:14,18</note>
+      </notes>
+      <segment>
+        <source> Vos leçons et vos exercices vous attendent. Reprenez là où vous vous êtes arrêté et suivez vos progrès chapitre par chapitre. </source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.apprenezRythmeReussissezManiere">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:19,21</note>
+      </notes>
+      <segment>
+        <source> Apprenez à votre rythme. <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;surligne&quot;&gt;" dispEnd="&lt;/span&gt;">Réussissez à votre manière.</pc></source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.ressourcesCoursExercicesAdaptes">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:22,27</note>
+      </notes>
+      <segment>
+        <source> Des ressources, des cours et des exercices adaptés à votre niveau, de la 6e à l&apos;université. </source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.decouvrirCours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:35,39</note>
+      </notes>
+      <segment>
+        <source> Découvrir les cours </source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.pointsForts">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:39</note>
+      </notes>
+      <segment>
+        <source>Points forts</source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.collegeLyceeUniversite">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:40,41</note>
+      </notes>
+      <segment>
+        <source>Collège, lycée et université</source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.gratuitCommencer">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Gratuit pour commencer</source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.penseTelephone">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:42,46</note>
+      </notes>
+      <segment>
+        <source>Pensé pour le téléphone</source>
+      </segment>
+    </unit>
+    <unit id="accueilBanniere.eleveReviseSesLecons">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-banniere.html:53</note>
+      </notes>
+      <segment>
+        <source>Un élève révise ses leçons sur son téléphone</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.plusSuivis">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>Les plus suivis</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.coursPopulaires">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:30,31</note>
+      </notes>
+      <segment>
+        <source>Cours populaires</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.coursElevesEtudiantsJangtech">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:32,35</note>
+      </notes>
+      <segment>
+        <source> Les cours que les élèves et étudiants de JàngTech suivent le plus. </source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.nosCours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>Nos cours</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.coursClasse">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:36,37</note>
+      </notes>
+      <segment>
+        <source>Des cours pour votre classe</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.leconsClairesExercicesCorriges">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:38,41</note>
+      </notes>
+      <segment>
+        <source> Leçons claires, exercices corrigés : commencez gratuitement. </source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.voirToutCatalogue">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:48,50</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a class=&quot;bouton bouton--secondaire&quot; routerLink=&quot;/cours&quot;&gt;" dispEnd="&lt;/a&gt;">Voir tout le catalogue</pc></source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.coursGratuits">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:57,58</note>
+      </notes>
+      <segment>
+        <source>Cours gratuits</source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.vousDebutezCommencezSans">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:59,61</note>
+      </notes>
+      <segment>
+        <source> Vous débutez ? Commencez sans payer. </source>
+      </segment>
+    </unit>
+    <unit id="accueilCours.toutesLeconsCesCours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-cours.ts:62,64</note>
+      </notes>
+      <segment>
+        <source> Toutes les leçons de ces cours sont gratuites, sans abonnement. </source>
+      </segment>
+    </unit>
+    <unit id="accueilParcours.nosParcours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-parcours.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>Nos parcours</source>
+      </segment>
+    </unit>
+    <unit id="accueilParcours.troisParcours6eUniversite">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-parcours.ts:16,18</note>
+      </notes>
+      <segment>
+        <source> Trois parcours, de la 6e à l&apos;université </source>
+      </segment>
+    </unit>
+    <unit id="accueilParcours.choisissezNiveauVousRetrouvez">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-parcours.ts:19,22</note>
+      </notes>
+      <segment>
+        <source> Choisissez votre niveau : vous retrouvez les matières et les chapitres de votre classe. </source>
+      </segment>
+    </unit>
+    <unit id="accueilTemoignages.temoignages">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-temoignages.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>Témoignages</source>
+      </segment>
+    </unit>
+    <unit id="accueilTemoignages.ilsRevisentAvecJangtech">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil-temoignages.ts:27,30</note>
+      </notes>
+      <segment>
+        <source> Ils révisent avec JàngTech </source>
+      </segment>
+    </unit>
+    <unit id="accueil.jangtechChiffres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:13</note>
+      </notes>
+      <segment>
+        <source>JàngTech en chiffres</source>
+      </segment>
+    </unit>
+    <unit id="accueil.pourquoiJangtechNbsp">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Pourquoi JàngTech ?</source>
+      </segment>
+    </unit>
+    <unit id="accueil.toutCeIlFaut">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:36,38</note>
+      </notes>
+      <segment>
+        <source>Tout ce qu&apos;il faut pour progresser</source>
+      </segment>
+    </unit>
+    <unit id="accueil.4Etapes">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:55,56</note>
+      </notes>
+      <segment>
+        <source>En 4 étapes</source>
+      </segment>
+    </unit>
+    <unit id="accueil.commentCaMarcheNbsp">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:56,58</note>
+      </notes>
+      <segment>
+        <source>Comment ça marche ?</source>
+      </segment>
+    </unit>
+    <unit id="accueil.nosOffres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:75,76</note>
+      </notes>
+      <segment>
+        <source>Nos offres</source>
+      </segment>
+    </unit>
+    <unit id="accueil.commencezGratuitement">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:76,77</note>
+      </notes>
+      <segment>
+        <source>Commencez gratuitement</source>
+      </segment>
+    </unit>
+    <unit id="accueil.passezPremiumQuandVous">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:77,79</note>
+      </notes>
+      <segment>
+        <source>Passez au Premium quand vous voulez aller plus loin.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.commencer">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:85,86</note>
+      </notes>
+      <segment>
+        <source>Commencer</source>
+      </segment>
+    </unit>
+    <unit id="accueil.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:94,96</note>
+      </notes>
+      <segment>
+        <source>Découvrir Premium</source>
+      </segment>
+    </unit>
+    <unit id="accueil.questionNbspParlonsWhatsapp">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:103,104</note>
+      </notes>
+      <segment>
+        <source>Une question ? Parlons-en sur WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="accueil.eleveOuParentEcrivez">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:105,108</note>
+      </notes>
+      <segment>
+        <source> Élève ou parent, écrivez-nous sur WhatsApp : nous vous aidons à choisir votre parcours ou à activer le Premium. </source>
+      </segment>
+    </unit>
+    <unit id="accueil.ecrireWhatsappNouvelOnglet">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.html:110,113</note>
+      </notes>
+      <segment>
+        <source> Écrire sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="accueil.toutesMatieresPlanChapitres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:50</note>
+      </notes>
+      <segment>
+        <source>Toutes vos matières et le plan des chapitres</source>
+      </segment>
+    </unit>
+    <unit id="accueil.premieresLeconsChaqueChapitre">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:51</note>
+      </notes>
+      <segment>
+        <source>Les premières leçons de chaque chapitre</source>
+      </segment>
+    </unit>
+    <unit id="accueil.exercicesVousEntrainer">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:52</note>
+      </notes>
+      <segment>
+        <source>Des exercices pour vous entraîner</source>
+      </segment>
+    </unit>
+    <unit id="accueil.progressionConseilsRevision">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:53</note>
+      </notes>
+      <segment>
+        <source>Votre progression et des conseils de révision</source>
+      </segment>
+    </unit>
+    <unit id="accueil.toutesLeconsAvecLeurs">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:57</note>
+      </notes>
+      <segment>
+        <source>Toutes les leçons, avec leurs vidéos et PDF</source>
+      </segment>
+    </unit>
+    <unit id="accueil.tousExercices">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:58</note>
+      </notes>
+      <segment>
+        <source>Tous les exercices</source>
+      </segment>
+    </unit>
+    <unit id="accueil.corrigeDetailleChaqueQuestion">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:59</note>
+      </notes>
+      <segment>
+        <source>Le corrigé détaillé de chaque question</source>
+      </segment>
+    </unit>
+    <unit id="accueil.paiementMobileMoneyWave">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:60</note>
+      </notes>
+      <segment>
+        <source>Paiement par mobile money (Wave, Orange Money…)</source>
+      </segment>
+    </unit>
+    <unit id="accueil.leconsClaires">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:74</note>
+      </notes>
+      <segment>
+        <source>Leçons claires</source>
+      </segment>
+    </unit>
+    <unit id="accueil.coursCourtsBienRanges">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:75</note>
+      </notes>
+      <segment>
+        <source>Des cours courts et bien rangés, avec des formules faciles à lire.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.quizCorriges">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:80</note>
+      </notes>
+      <segment>
+        <source>Quiz corrigés</source>
+      </segment>
+    </unit>
+    <unit id="accueil.noteToutSuiteAvec">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:81</note>
+      </notes>
+      <segment>
+        <source>Votre note tout de suite, avec une explication pour chaque réponse.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.conseilsRevision">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:86</note>
+      </notes>
+      <segment>
+        <source>Conseils de révision</source>
+      </segment>
+    </unit>
+    <unit id="accueil.jangtechVousDitQuels">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:87</note>
+      </notes>
+      <segment>
+        <source>JàngTech vous dit quels chapitres revoir, et pourquoi.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.telephone">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:92</note>
+      </notes>
+      <segment>
+        <source>Sur votre téléphone</source>
+      </segment>
+    </unit>
+    <unit id="accueil.pagesLegeresPenseesPetits">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:93</note>
+      </notes>
+      <segment>
+        <source>Des pages légères, pensées pour les petits forfaits internet.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.creezCompte">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:101</note>
+      </notes>
+      <segment>
+        <source>Créez votre compte</source>
+      </segment>
+    </unit>
+    <unit id="accueil.etapeCompte">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:102</note>
+      </notes>
+      <segment>
+        <source>Avec votre numéro de téléphone. Avant 18 ans, l&apos;accord d&apos;un parent est demandé.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.choisissezParcours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:105</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre parcours</source>
+      </segment>
+    </unit>
+    <unit id="accueil.classeSerieOuFiliere">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:106</note>
+      </notes>
+      <segment>
+        <source>Votre classe, votre série ou votre filière.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.apprenezEntrainezVous">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:109</note>
+      </notes>
+      <segment>
+        <source>Apprenez et entraînez-vous</source>
+      </segment>
+    </unit>
+    <unit id="accueil.lisezLeconsFaitesQuiz">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:110</note>
+      </notes>
+      <segment>
+        <source>Lisez les leçons, faites les quiz, voyez votre note.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.suivezProgres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:113</note>
+      </notes>
+      <segment>
+        <source>Suivez vos progrès</source>
+      </segment>
+    </unit>
+    <unit id="accueil.chaqueChapitreAfficheNiveau">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:114</note>
+      </notes>
+      <segment>
+        <source>Chaque chapitre affiche votre niveau de maîtrise.</source>
+      </segment>
+    </unit>
+    <unit id="accueil.niveau">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:129</note>
+      </notes>
+      <segment>
+        <source>Niveau</source>
+      </segment>
+    </unit>
+    <unit id="accueil.niveaux">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:130</note>
+      </notes>
+      <segment>
+        <source>Niveaux</source>
+      </segment>
+    </unit>
+    <unit id="accueil.matiere">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:137</note>
+      </notes>
+      <segment>
+        <source>Matière</source>
+      </segment>
+    </unit>
+    <unit id="accueil.matieres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:138</note>
+      </notes>
+      <segment>
+        <source>Matières</source>
+      </segment>
+    </unit>
+    <unit id="accueil.lecon">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:145</note>
+      </notes>
+      <segment>
+        <source>Leçon</source>
+      </segment>
+    </unit>
+    <unit id="accueil.lecons">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:146</note>
+      </notes>
+      <segment>
+        <source>Leçons</source>
+      </segment>
+    </unit>
+    <unit id="accueil.exercice">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:153</note>
+      </notes>
+      <segment>
+        <source>Exercice</source>
+      </segment>
+    </unit>
+    <unit id="accueil.exercices">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:154</note>
+      </notes>
+      <segment>
+        <source>Exercices</source>
+      </segment>
+    </unit>
+    <unit id="accueil.commencerGratuitement">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:169</note>
+      </notes>
+      <segment>
+        <source>Commencer gratuitement</source>
+      </segment>
+    </unit>
+    <unit id="accueil.monTableauBord">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:170</note>
+      </notes>
+      <segment>
+        <source>Mon tableau de bord</source>
+      </segment>
+    </unit>
+    <unit id="accueil.voirMesMatieres">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:172</note>
+      </notes>
+      <segment>
+        <source>Voir mes matières</source>
+      </segment>
+    </unit>
+    <unit id="accueil.choisirMonParcours">
+      <notes>
+        <note category="location">src/app/features/accueil/accueil.ts:173</note>
+      </notes>
+      <segment>
+        <source>Choisir mon parcours</source>
+      </segment>
+    </unit>
+    <unit id="apprentissage.quizCours">
+      <notes>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:148</note>
+      </notes>
+      <segment>
+        <source>Quiz : en cours</source>
+      </segment>
+    </unit>
+    <unit id="apprentissage.aucunQuizFait">
+      <notes>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:156</note>
+      </notes>
+      <segment>
+        <source>Aucun quiz fait</source>
+      </segment>
+    </unit>
+    <unit id="apprentissage.demonstration">
+      <notes>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:160</note>
+      </notes>
+      <segment>
+        <source>Démonstration</source>
+      </segment>
+    </unit>
+    <unit id="apprentissage.relecture">
+      <notes>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:161</note>
+      </notes>
+      <segment>
+        <source>En relecture</source>
+      </segment>
+    </unit>
+    <unit id="apprentissage.valide">
+      <notes>
+        <note category="location">src/app/features/apprentissage/apprentissage.ts:162</note>
+      </notes>
+      <segment>
+        <source>Validé</source>
+      </segment>
+    </unit>
+    <unit id="cartePdf.pdf">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-pdf.ts:19,21</note>
+      </notes>
+      <segment>
+        <source>PDF</source>
+      </segment>
+    </unit>
+    <unit id="cartePdf.pdf2">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-pdf.ts:23,24</note>
+      </notes>
+      <segment>
+        <source>(PDF, <ph id="0" equiv="INTERPOLATION" disp="{{ taille() }}"/>)</source>
+      </segment>
+    </unit>
+    <unit id="cartePdf.ouvrirTelecharger">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-pdf.ts:26,41</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a
+            class=&quot;action&quot;
+            [href]=&quot;adresse()&quot;
+            target=&quot;_blank&quot;
+            rel=&quot;noopener&quot;
+            [attr.aria-label]=&quot;libelle.ouvrirPdf(d.titre)&quot;
+            &gt;" dispEnd="&lt;/a
+          &gt;">Ouvrir</pc><pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a
+            class=&quot;action action--pleine&quot;
+            [href]=&quot;adresse() + &apos;?telecharger=1&apos;&quot;
+            download
+            [attr.aria-label]=&quot;libelle.telechargerPdf(d.titre)&quot;
+            &gt;" dispEnd="&lt;/a
+          &gt;">Télécharger</pc></source>
+      </segment>
+    </unit>
+    <unit id="carteVideo.regarderVideo">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-video.ts:37,38</note>
+      </notes>
+      <segment>
+        <source>Regarder la vidéo</source>
+      </segment>
+    </unit>
+    <unit id="carteVideo.video">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-video.ts:43,44</note>
+      </notes>
+      <segment>
+        <source>Vidéo</source>
+      </segment>
+    </unit>
+    <unit id="carteVideo.videoUtiliseDonneesMobiles">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-video.ts:47,50</note>
+      </notes>
+      <segment>
+        <source> La vidéo utilise vos données mobiles : préférez le Wi-Fi si possible. </source>
+      </segment>
+    </unit>
+    <unit id="carteVideo.videoLecon">
+      <notes>
+        <note category="location">src/app/features/apprentissage/carte-video.ts:161</note>
+      </notes>
+      <segment>
+        <source>Vidéo de la leçon</source>
+      </segment>
+    </unit>
+    <unit id="erreurContenu.ceContenuEstIntrouvable">
+      <notes>
+        <note category="location">src/app/features/apprentissage/erreur-contenu.ts:18</note>
+      </notes>
+      <segment>
+        <source>Ce contenu est introuvable.</source>
+      </segment>
+    </unit>
+    <unit id="erreurContenu.erreurEstSurvenue">
+      <notes>
+        <note category="location">src/app/features/apprentissage/erreur-contenu.ts:25</note>
+      </notes>
+      <segment>
+        <source>Une erreur est survenue.</source>
+      </segment>
+    </unit>
+    <unit id="exercice.mesCours">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:3,4</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
+      </segment>
+    </unit>
+    <unit id="exercice.exerciceReservePremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Exercice réservé au Premium</source>
+      </segment>
+    </unit>
+    <unit id="exercice.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:7,9</note>
+      </notes>
+      <segment>
+        <source>Découvrir le Premium</source>
+      </segment>
+    </unit>
+    <unit id="exercice.note">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Votre note : <ph id="0" equiv="INTERPOLATION" disp="{{ r.score }}"/> %</source>
+      </segment>
+    </unit>
+    <unit id="exercice.bonneReponse">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:23,28</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ r.bonnes }}"/> bonne(s) réponse(s) sur <ph id="1" equiv="INTERPOLATION_1" disp="{{ r.total }}"/> · <pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge&quot; [class]=&quot;&apos;badge--&apos; + (r.maitrise ?? &apos;aucune&apos;)&quot;&gt;" dispEnd="&lt;/span&gt;"> <ph id="3" equiv="INTERPOLATION_2" disp="{{ libelleMaitrise(r.maitrise) }}"/> </pc></source>
+      </segment>
+    </unit>
+    <unit id="exercice.corrigesDetaillesExplicationsSont">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:30,32</note>
+      </notes>
+      <segment>
+        <source> Les corrigés détaillés (explications) sont réservés au <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Premium</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="exercice.dernierScore">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:36,39</note>
+      </notes>
+      <segment>
+        <source>Votre dernier score : <ph id="0" equiv="INTERPOLATION" disp="{{ ex.dernier_score }}"/> %.</source>
+      </segment>
+    </unit>
+    <unit id="exercice.reponse">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:62,63</note>
+      </notes>
+      <segment>
+        <source>Réponse <ph id="0" equiv="INTERPOLATION" disp="{{ n + 1 }}"/> :</source>
+      </segment>
+    </unit>
+    <unit id="exercice.recommencer">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:88,89</note>
+      </notes>
+      <segment>
+        <source>Recommencer</source>
+      </segment>
+    </unit>
+    <unit id="exercice.retourMatiere">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:90,92</note>
+      </notes>
+      <segment>
+        <source> Retour à la matière </source>
+      </segment>
+    </unit>
+    <unit id="exercice.validerMesReponses">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:95,97</note>
+      </notes>
+      <segment>
+        <source> Valider mes réponses </source>
+      </segment>
+    </unit>
+    <unit id="exercice.questionSansReponseCompte">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:98,102</note>
+      </notes>
+      <segment>
+        <source>Une question sans réponse compte comme fausse.</source>
+      </segment>
+    </unit>
+    <unit id="exercice.chargement">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.html:103,106</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="exercice.connexionCoupeeReponsesSont">
+      <notes>
+        <note category="location">src/app/features/apprentissage/exercice.ts:82</note>
+      </notes>
+      <segment>
+        <source>Connexion coupée : vos réponses sont gardées sur votre téléphone. Réessayez quand la connexion revient.</source>
+      </segment>
+    </unit>
+    <unit id="lecon.mesCours">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:3,4</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
+      </segment>
+    </unit>
+    <unit id="lecon.leconReserveePremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Leçon réservée au Premium</source>
+      </segment>
+    </unit>
+    <unit id="lecon.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:7,9</note>
+      </notes>
+      <segment>
+        <source>Découvrir le Premium</source>
+      </segment>
+    </unit>
+    <unit id="lecon.leconTerminee">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:32,34</note>
+      </notes>
+      <segment>
+        <source>✓ Leçon terminée</source>
+      </segment>
+    </unit>
+    <unit id="lecon.jAiTermineCette">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:35,37</note>
+      </notes>
+      <segment>
+        <source> J&apos;ai terminé cette leçon </source>
+      </segment>
+    </unit>
+    <unit id="lecon.leconsChapitre">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:40</note>
+      </notes>
+      <segment>
+        <source>Leçons du chapitre</source>
+      </segment>
+    </unit>
+    <unit id="lecon.leconPrecedente">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:42,44</note>
+      </notes>
+      <segment>
+        <source>← Leçon précédente</source>
+      </segment>
+    </unit>
+    <unit id="lecon.leconSuivante">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:45,47</note>
+      </notes>
+      <segment>
+        <source>Leçon suivante →</source>
+      </segment>
+    </unit>
+    <unit id="lecon.exercicesChapitre">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:47,50</note>
+      </notes>
+      <segment>
+        <source>Exercices du chapitre →</source>
+      </segment>
+    </unit>
+    <unit id="lecon.chargement">
+      <notes>
+        <note category="location">src/app/features/apprentissage/lecon.html:51,54</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="matiere.mesCours">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:2,4</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
+      </segment>
+    </unit>
+    <unit id="matiere.competencesVisees">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Compétences visées</source>
+      </segment>
+    </unit>
+    <unit id="matiere.chapitresCetteMatiereSont">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:33,36</note>
+      </notes>
+      <segment>
+        <source>Les chapitres de cette matière sont en préparation. Revenez bientôt.</source>
+      </segment>
+    </unit>
+    <unit id="matiere.chapitre">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:39,41</note>
+      </notes>
+      <segment>
+        <source> Chapitre <ph id="0" equiv="INTERPOLATION" disp="{{ numero + 1 }}"/> : <ph id="1" equiv="INTERPOLATION_1" disp="{{ chapitre.titre }}"/> </source>
+      </segment>
+    </unit>
+    <unit id="matiere.finCeChapitreVous">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:54,56</note>
+      </notes>
+      <segment>
+        <source>À la fin de ce chapitre, vous saurez :</source>
+      </segment>
+    </unit>
+    <unit id="matiere.lecons">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Leçons</source>
+      </segment>
+    </unit>
+    <unit id="matiere.premium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:72,74</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:104,106</note>
+        <note category="location">src/app/features/apprentissage/matiere.html:135,137</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="matiere.contientVideo">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:75</note>
+      </notes>
+      <segment>
+        <source>Contient une vidéo</source>
+      </segment>
+    </unit>
+    <unit id="matiere.video">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:75,77</note>
+      </notes>
+      <segment>
+        <source>▶ Vidéo</source>
+      </segment>
+    </unit>
+    <unit id="matiere.documentsPdf">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:78</note>
+      </notes>
+      <segment>
+        <source>Documents PDF</source>
+      </segment>
+    </unit>
+    <unit id="matiere.terminee">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:83,84</note>
+      </notes>
+      <segment>
+        <source>Terminée</source>
+      </segment>
+    </unit>
+    <unit id="matiere.commencee">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:85,87</note>
+      </notes>
+      <segment>
+        <source>Commencée</source>
+      </segment>
+    </unit>
+    <unit id="matiere.exercices">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:96,97</note>
+      </notes>
+      <segment>
+        <source>Exercices</source>
+      </segment>
+    </unit>
+    <unit id="matiere.dernierScore">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:107,108</note>
+      </notes>
+      <segment>
+        <source>Dernier score : <ph id="0" equiv="INTERPOLATION" disp="{{ exercice.score }}"/> %</source>
+      </segment>
+    </unit>
+    <unit id="matiere.entrainer">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:121,122</note>
+      </notes>
+      <segment>
+        <source>S&apos;entraîner au <ph id="0" equiv="INTERPOLATION" disp="{{ m.examen }}"/></source>
+      </segment>
+    </unit>
+    <unit id="matiere.sujetsExamenAvecLeur">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:124,126</note>
+      </notes>
+      <segment>
+        <source> Des sujets d&apos;examen avec leur corrigé, réservés aux abonnés Premium. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Découvrir le Premium</pc></source>
+      </segment>
+    </unit>
+    <unit id="matiere.chargement">
+      <notes>
+        <note category="location">src/app/features/apprentissage/matiere.html:149,152</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="mediasLecon.videoLecon">
+      <notes>
+        <note category="location">src/app/features/apprentissage/medias-lecon.ts:15,16</note>
+        <note category="location">src/app/features/apprentissage/medias-lecon.ts:64</note>
+      </notes>
+      <segment>
+        <source>Vidéo de la leçon</source>
+      </segment>
+    </unit>
+    <unit id="mediasLecon.documentsPdf">
+      <notes>
+        <note category="location">src/app/features/apprentissage/medias-lecon.ts:22,24</note>
+      </notes>
+      <segment>
+        <source>Documents PDF</source>
+      </segment>
+    </unit>
+    <unit id="statutContenu.contenuDemonstrationIlN">
+      <notes>
+        <note category="location">src/app/features/apprentissage/statut-contenu.ts:19,21</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Contenu de démonstration.</pc> Il n&apos;a pas encore été vérifié par un enseignant et ne remplace pas votre cours. </source>
+      </segment>
+    </unit>
+    <unit id="statutContenu.contenuCoursRelectureEnseignant">
+      <notes>
+        <note category="location">src/app/features/apprentissage/statut-contenu.ts:28,30</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Contenu en cours de relecture</pc> par un enseignant. </source>
+      </segment>
+    </unit>
+    <unit id="statutContenu.contenuValide">
+      <notes>
+        <note category="location">src/app/features/apprentissage/statut-contenu.ts:33,35</note>
+      </notes>
+      <segment>
+        <source>Contenu validé.</source>
+      </segment>
+    </unit>
+    <unit id="sujet.mesCours">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:3,4</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
+      </segment>
+    </unit>
+    <unit id="sujet.sujetReservePremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Sujet réservé au Premium</source>
+      </segment>
+    </unit>
+    <unit id="sujet.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:7,9</note>
+      </notes>
+      <segment>
+        <source>Découvrir le Premium</source>
+      </segment>
+    </unit>
+    <unit id="sujet.entrainement">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Entraînement au <ph id="0" equiv="INTERPOLATION" disp="{{ s.examen }}"/></source>
+      </segment>
+    </unit>
+    <unit id="sujet.duree">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:20,23</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge&quot;&gt;" dispEnd="&lt;/span&gt;">Durée : <ph id="1" equiv="INTERPOLATION" disp="{{ duree(s.duree_minutes) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="sujet.enonce">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Énoncé</source>
+      </segment>
+    </unit>
+    <unit id="sujet.corrige">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:42,43</note>
+      </notes>
+      <segment>
+        <source>Corrigé</source>
+      </segment>
+    </unit>
+    <unit id="sujet.conseilAvecDuree">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:46,47</note>
+      </notes>
+      <segment>
+        <source>Traitez d&apos;abord le sujet seul, en <ph id="0" equiv="INTERPOLATION" disp="{{ duree(s.duree_minutes) }}"/>, puis comparez avec le corrigé.</source>
+      </segment>
+    </unit>
+    <unit id="sujet.conseil">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Traitez d&apos;abord le sujet seul, puis comparez avec le corrigé.</source>
+      </segment>
+    </unit>
+    <unit id="sujet.masquerCorrige">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:62</note>
+      </notes>
+      <segment>
+        <source>Masquer le corrigé</source>
+      </segment>
+    </unit>
+    <unit id="sujet.voirCorrige">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:62,63</note>
+      </notes>
+      <segment>
+        <source>Voir le corrigé</source>
+      </segment>
+    </unit>
+    <unit id="sujet.corrigeCeSujetN">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:81,84</note>
+      </notes>
+      <segment>
+        <source>Le corrigé de ce sujet n&apos;est pas encore disponible.</source>
+      </segment>
+    </unit>
+    <unit id="sujet.retourSujetsMatiere">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:85,87</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;/matieres&apos;, s.matiere.programme_id]&quot;&gt;" dispEnd="&lt;/a&gt;">← Retour aux sujets de la matière</pc></source>
+      </segment>
+    </unit>
+    <unit id="sujet.chargement">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.html:88,91</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="sujet.titreEnonce">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.ts:49</note>
+      </notes>
+      <segment>
+        <source>Énoncé : <ph id="0" equiv="titre" disp="titre"/></source>
+      </segment>
+    </unit>
+    <unit id="sujet.titreCorrige">
+      <notes>
+        <note category="location">src/app/features/apprentissage/sujet.ts:53</note>
+      </notes>
+      <segment>
+        <source>Corrigé : <ph id="0" equiv="titre" disp="titre"/></source>
+      </segment>
+    </unit>
+    <unit id="connexion.seConnecter">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:2,4</note>
+        <note category="location">src/app/features/auth/connexion/connexion.html:49,51</note>
+      </notes>
+      <segment>
+        <source>Se connecter</source>
+      </segment>
+    </unit>
+    <unit id="connexion.telephoneOuAdresseE">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:10,12</note>
+      </notes>
+      <segment>
+        <source>Téléphone ou adresse e-mail</source>
+      </segment>
+    </unit>
+    <unit id="connexion.celuiVousAvezChoisi">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Celui que vous avez choisi en créant votre compte.</source>
+      </segment>
+    </unit>
+    <unit id="connexion.motPasse">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:32,34</note>
+      </notes>
+      <segment>
+        <source>Mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="connexion.connexion">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:49</note>
+      </notes>
+      <segment>
+        <source>Connexion…</source>
+      </segment>
+    </unit>
+    <unit id="connexion.pasEncoreCompteCreer">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:53,54</note>
+      </notes>
+      <segment>
+        <source>Pas encore de compte ? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/inscription&quot;&gt;" dispEnd="&lt;/a&gt;">Créer un compte</pc></source>
+      </segment>
+    </unit>
+    <unit id="connexion.motPasseOublieInstant">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:55,59</note>
+      </notes>
+      <segment>
+        <source> Mot de passe oublié ? Pour l&apos;instant, contactez l&apos;administrateur de JàngTech pour le réinitialiser. </source>
+      </segment>
+    </unit>
+    <unit id="inscription.creerCompte">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Créer un compte</source>
+      </segment>
+    </unit>
+    <unit id="inscription.prenom">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:10,12</note>
+      </notes>
+      <segment>
+        <source>Prénom</source>
+      </segment>
+    </unit>
+    <unit id="inscription.nom">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:23,25</note>
+      </notes>
+      <segment>
+        <source>Nom</source>
+      </segment>
+    </unit>
+    <unit id="inscription.jeCreeMonCompte">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:37,39</note>
+      </notes>
+      <segment>
+        <source>Je crée mon compte avec :</source>
+      </segment>
+    </unit>
+    <unit id="inscription.adresseEMail">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:51,53</note>
+      </notes>
+      <segment>
+        <source>Adresse e-mail</source>
+      </segment>
+    </unit>
+    <unit id="inscription.awaExempleCom">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:60</note>
+      </notes>
+      <segment>
+        <source>awa@exemple.com</source>
+      </segment>
+    </unit>
+    <unit id="inscription.elleServiraVousConnecter">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Elle servira à vous connecter.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.numeroTelephone">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:69,71</note>
+      </notes>
+      <segment>
+        <source>Numéro de téléphone</source>
+      </segment>
+    </unit>
+    <unit id="inscription.numeroMobileSenegalaisIl">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:81,83</note>
+      </notes>
+      <segment>
+        <source> Numéro mobile sénégalais. Il servira à vous connecter. </source>
+      </segment>
+    </unit>
+    <unit id="inscription.motPasse">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:88,90</note>
+      </notes>
+      <segment>
+        <source>Mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="inscription.moins8CaracteresAvec">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:98,100</note>
+      </notes>
+      <segment>
+        <source> Au moins 8 caractères, avec au moins une lettre et un chiffre. </source>
+      </segment>
+    </unit>
+    <unit id="inscription.confirmerMotPasse">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:104,106</note>
+      </notes>
+      <segment>
+        <source>Confirmer le mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="inscription.vousEtes">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:120,121</note>
+      </notes>
+      <segment>
+        <source>Vous êtes :</source>
+      </segment>
+    </unit>
+    <unit id="inscription.telephoneParentOuTuteur">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:135,137</note>
+      </notes>
+      <segment>
+        <source>Téléphone d&apos;un parent ou tuteur</source>
+      </segment>
+    </unit>
+    <unit id="inscription.jAccepteConditionsUtilisation">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:171,173</note>
+      </notes>
+      <segment>
+        <source> J&apos;accepte les <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/conditions-utilisation&quot; target=&quot;_blank&quot;&gt;" dispEnd="&lt;/a&gt;">conditions d&apos;utilisation</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="inscription.creationCompte">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:179</note>
+      </notes>
+      <segment>
+        <source>Création du compte…</source>
+      </segment>
+    </unit>
+    <unit id="inscription.creerMonCompte">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:179,181</note>
+      </notes>
+      <segment>
+        <source>Créer mon compte</source>
+      </segment>
+    </unit>
+    <unit id="inscription.dejaCompteSeConnecter">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.html:183,184</note>
+      </notes>
+      <segment>
+        <source>Déjà un compte ? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/connexion&quot;&gt;" dispEnd="&lt;/a&gt;">Se connecter</pc></source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezPrenom">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:26</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre prénom.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezNom">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:27</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre nom.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.choisissezTelephoneOuE">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:29</note>
+      </notes>
+      <segment>
+        <source>Choisissez téléphone ou e-mail.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezNumeroTelephone">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:32</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre numéro de téléphone.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezNumeroMobileSenegalais">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:33</note>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:52</note>
+      </notes>
+      <segment>
+        <source>Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).</source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezAdresseEMail">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:36</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre adresse e-mail.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.saisissezAdresseEMail2">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:37</note>
+      </notes>
+      <segment>
+        <source>Saisissez une adresse e-mail valide (ex. awa@exemple.com).</source>
+      </segment>
+    </unit>
+    <unit id="inscription.emailTropLong">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:38</note>
+      </notes>
+      <segment>
+        <source>L&apos;adresse e-mail est trop longue.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.choisissezMotPasse">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:41</note>
+      </notes>
+      <segment>
+        <source>Choisissez un mot de passe.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.motDePasseTropFaible">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:42</note>
+      </notes>
+      <segment>
+        <source>Au moins 8 caractères, avec au moins une lettre et un chiffre.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.confirmezMotPasse">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:45</note>
+      </notes>
+      <segment>
+        <source>Confirmez votre mot de passe.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.indiquezSiVousEtes">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:48</note>
+      </notes>
+      <segment>
+        <source>Indiquez si vous êtes mineur ou majeur.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.numeroParent">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:51</note>
+      </notes>
+      <segment>
+        <source>Saisissez le numéro d&apos;un parent ou tuteur.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.accordParental">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:55</note>
+      </notes>
+      <segment>
+        <source>L&apos;accord d&apos;un parent ou tuteur est obligatoire.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.accepterConditions">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:58</note>
+      </notes>
+      <segment>
+        <source>Vous devez accepter les conditions d&apos;utilisation.</source>
+      </segment>
+    </unit>
+    <unit id="inscription.champInvalide">
+      <notes>
+        <note category="location">src/app/features/auth/inscription/inscription.ts:141</note>
+      </notes>
+      <segment>
+        <source>Champ invalide.</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.ceChampEstObligatoire">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:10</note>
+      </notes>
+      <segment>
+        <source>Ce champ est obligatoire.</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.saisissezNumeroMobileSenegalais">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:11</note>
+      </notes>
+      <segment>
+        <source>Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.saisissezAdresseEMail">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:12</note>
+      </notes>
+      <segment>
+        <source>Saisissez une adresse e-mail valide (ex. awa@exemple.com).</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.prenom">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:29,31</note>
+      </notes>
+      <segment>
+        <source>Prénom</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.nom">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:40,42</note>
+      </notes>
+      <segment>
+        <source>Nom</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.gardezMoinsNumeroTelephone">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:51,55</note>
+      </notes>
+      <segment>
+        <source> Gardez au moins un numéro de téléphone ou une adresse e-mail : c&apos;est votre identifiant de connexion. </source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.numeroTelephone">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:56,59</note>
+      </notes>
+      <segment>
+        <source>Numéro de téléphone</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.adresseEMail">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:70,72</note>
+      </notes>
+      <segment>
+        <source>Adresse e-mail</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.telephoneParentOuTuteur">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:85,88</note>
+      </notes>
+      <segment>
+        <source>Téléphone de votre parent ou tuteur</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.enregistrement">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:101,103</note>
+      </notes>
+      <segment>
+        <source>Enregistrement…</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.enregistrer">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:103,105</note>
+      </notes>
+      <segment>
+        <source>Enregistrer</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.annuler">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:112,114</note>
+      </notes>
+      <segment>
+        <source> Annuler </source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.valeurInvalide">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:152</note>
+      </notes>
+      <segment>
+        <source>Valeur invalide.</source>
+      </segment>
+    </unit>
+    <unit id="mesInformations.saisissezNumeroTelephoneOu">
+      <notes>
+        <note category="location">src/app/features/compte/mes-informations.ts:164</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre numéro de téléphone ou votre adresse e-mail.</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.monCompte">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Mon compte</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.mesInformations">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Mes informations</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.nom">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Nom</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.telephone">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:19,20</note>
+      </notes>
+      <segment>
+        <source>Téléphone</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.adresseEMail">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Adresse e-mail</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.statut">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Statut</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.mineur">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:27</note>
+      </notes>
+      <segment>
+        <source>Mineur</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.majeur">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Majeur</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.telephoneParentOuTuteur">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:29,30</note>
+      </notes>
+      <segment>
+        <source>Téléphone du parent ou tuteur</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.abonnement">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:32,34</note>
+      </notes>
+      <segment>
+        <source>Abonnement</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:37,41</note>
+      </notes>
+      <segment>
+        <source>Découvrir le Premium</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.modifierMesInformations">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:43,45</note>
+      </notes>
+      <segment>
+        <source> Modifier mes informations </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.modifierMonParcours">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:45,49</note>
+      </notes>
+      <segment>
+        <source>Modifier mon parcours</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.motPasse">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:49,50</note>
+      </notes>
+      <segment>
+        <source>Mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.changerMonMotPasse">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:57,62</note>
+      </notes>
+      <segment>
+        <source> Changer mon mot de passe </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.session">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:62,64</note>
+      </notes>
+      <segment>
+        <source>Session</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.seDeconnecter">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:65,68</note>
+      </notes>
+      <segment>
+        <source> Se déconnecter </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.supprimerMonCompte">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:68,69</note>
+      </notes>
+      <segment>
+        <source>Supprimer mon compte</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.suppressionEstDefinitiveCompte">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:70,74</note>
+      </notes>
+      <segment>
+        <source> La suppression est <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">définitive</pc> : votre compte et vos données personnelles seront effacés. </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.boutonSupprimer">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:76,79</note>
+      </notes>
+      <segment>
+        <source> Supprimer mon compte </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.saisissezMotPasseConfirmer">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:90,92</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre mot de passe pour confirmer</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.suppression">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:103</note>
+      </notes>
+      <segment>
+        <source>Suppression…</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.confirmerSuppressionDefinitive">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:103,105</note>
+      </notes>
+      <segment>
+        <source>Confirmer la suppression définitive</source>
+      </segment>
+    </unit>
+    <unit id="monCompte.annuler">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.html:106,108</note>
+      </notes>
+      <segment>
+        <source> Annuler </source>
+      </segment>
+    </unit>
+    <unit id="monCompte.motDePasseManquant">
+      <notes>
+        <note category="location">src/app/features/compte/mon-compte.ts:85</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre mot de passe pour confirmer.</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.motPasseActuel">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:19,21</note>
+      </notes>
+      <segment>
+        <source>Mot de passe actuel</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.nouveauMotPasse">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:31,33</note>
+      </notes>
+      <segment>
+        <source>Nouveau mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.moins8CaracteresAvec">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:41,43</note>
+      </notes>
+      <segment>
+        <source> Au moins 8 caractères, avec une lettre et un chiffre. </source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.confirmezNouveauMotPasse">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:47,50</note>
+      </notes>
+      <segment>
+        <source>Confirmez le nouveau mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.autresAppareilsConnectesSeront">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:60,63</note>
+      </notes>
+      <segment>
+        <source> Vos autres appareils connectés seront déconnectés. </source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.enregistrement">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:65,67</note>
+      </notes>
+      <segment>
+        <source>Enregistrement…</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.changerMonMotPasse">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:68,71</note>
+      </notes>
+      <segment>
+        <source>Changer mon mot de passe</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.annuler">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:78,80</note>
+      </notes>
+      <segment>
+        <source> Annuler </source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.messageTropFaible">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:110</note>
+      </notes>
+      <segment>
+        <source>Au moins 8 caractères, avec une lettre et un chiffre.</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.ceChampEstObligatoire">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:111</note>
+      </notes>
+      <segment>
+        <source>Ce champ est obligatoire.</source>
+      </segment>
+    </unit>
+    <unit id="monMotDePasse.deuxMotsPasseNe">
+      <notes>
+        <note category="location">src/app/features/compte/mon-mot-de-passe.ts:125</note>
+      </notes>
+      <segment>
+        <source>Les deux mots de passe ne correspondent pas.</source>
+      </segment>
+    </unit>
+    <unit id="carteCours.premium">
+      <notes>
+        <note category="location">src/app/features/cours/carte-cours.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="carteCours.gratuit">
+      <notes>
+        <note category="location">src/app/features/cours/carte-cours.ts:28,30</note>
+      </notes>
+      <segment>
+        <source>Gratuit</source>
+      </segment>
+    </unit>
+    <unit id="carteCours.contenuCours">
+      <notes>
+        <note category="location">src/app/features/cours/carte-cours.ts:36</note>
+      </notes>
+      <segment>
+        <source>Contenu du cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.catalogue">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.tousNosCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Tous nos cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.monTableauBord">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:15</note>
+      </notes>
+      <segment>
+        <source>Mon tableau de bord</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.mesCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:15,17</note>
+      </notes>
+      <segment>
+        <source>Mes cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.commencerGratuitement">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:18,20</note>
+      </notes>
+      <segment>
+        <source>Commencer gratuitement</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.parlerConseillerWhatsappNouvel">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:26,29</note>
+      </notes>
+      <segment>
+        <source> Parler à un conseiller <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">sur WhatsApp (nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.pointsForts">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:34</note>
+      </notes>
+      <segment>
+        <source>Points forts</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.gratuitCommencerPremieresLecons">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:35,36</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Gratuit pour commencer</pc> Les premières leçons de chaque chapitre</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.exercicesCorrigesNoteTout">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:36,37</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Exercices corrigés</pc> Votre note tout de suite</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.telephonePartoutRythme">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:37,40</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Sur votre téléphone</pc> Partout, à votre rythme</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.listeCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:42,44</note>
+      </notes>
+      <segment>
+        <source>Liste des cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.rechercherCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:45,47</note>
+      </notes>
+      <segment>
+        <source>Rechercher un cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.matiereClasseSerie">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:49</note>
+      </notes>
+      <segment>
+        <source>Matière, classe, série…</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.acces">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:55</note>
+      </notes>
+      <segment>
+        <source>Accès</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.tousCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:63,65</note>
+      </notes>
+      <segment>
+        <source> Tous les cours <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;compteur&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ compteurs().tous }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.avecContenuPremium">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:72,74</note>
+      </notes>
+      <segment>
+        <source> Avec contenu Premium <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;compteur&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ compteurs().premium }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.filtrerNiveau">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:76</note>
+      </notes>
+      <segment>
+        <source>Filtrer par niveau</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.tousNiveaux">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:84,86</note>
+      </notes>
+      <segment>
+        <source> Tous les niveaux </source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.filtrerMatiere">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:100</note>
+      </notes>
+      <segment>
+        <source>Filtrer par matière</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.toutesMatieres">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:108,110</note>
+      </notes>
+      <segment>
+        <source> Toutes les matières </source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.chargementCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:125,127</note>
+      </notes>
+      <segment>
+        <source>Chargement des cours…</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.catalogueNPasPu">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:128,131</note>
+      </notes>
+      <segment>
+        <source> Le catalogue n&apos;a pas pu être chargé. Vérifiez votre connexion puis rechargez la page. </source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.aucunCoursNeCorrespond">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:142,144</note>
+      </notes>
+      <segment>
+        <source>Aucun cours ne correspond à votre recherche.</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.effacerFiltres">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:145,148</note>
+      </notes>
+      <segment>
+        <source> Effacer les filtres </source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.vousNeSavezPas">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:155,156</note>
+      </notes>
+      <segment>
+        <source>Vous ne savez pas par où commencer ?</source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.ecrivezNousWhatsappNous">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:157,160</note>
+      </notes>
+      <segment>
+        <source> Écrivez-nous sur WhatsApp : nous vous aidons à choisir les cours adaptés à votre classe. </source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.ecrireWhatsappNouvelOnglet">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.html:161,164</note>
+      </notes>
+      <segment>
+        <source> Écrire sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogueCours.aucunCours">
+      <notes>
+        <note category="location">src/app/features/cours/catalogue-cours.ts:129</note>
+      </notes>
+      <segment>
+        <source>Aucun cours</source>
+      </segment>
+    </unit>
+    <unit id="cours.college">
+      <notes>
+        <note category="location">src/app/features/cours/cours.ts:23</note>
+      </notes>
+      <segment>
+        <source>Collège</source>
+      </segment>
+    </unit>
+    <unit id="cours.lycee">
+      <notes>
+        <note category="location">src/app/features/cours/cours.ts:24</note>
+      </notes>
+      <segment>
+        <source>Lycée</source>
+      </segment>
+    </unit>
+    <unit id="cours.universite">
+      <notes>
+        <note category="location">src/app/features/cours/cours.ts:25</note>
+      </notes>
+      <segment>
+        <source>Université</source>
+      </segment>
+    </unit>
+    <unit id="cours.toutesLeconsSontGratuites">
+      <notes>
+        <note category="location">src/app/features/cours/cours.ts:79</note>
+      </notes>
+      <segment>
+        <source>Toutes les leçons sont gratuites</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.filAriane">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:6</note>
+      </notes>
+      <segment>
+        <source>Fil d&apos;Ariane</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.catalogue">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:7,8</note>
+      </notes>
+      <segment>
+        <source>Catalogue</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.voirProgramme">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:22,24</note>
+      </notes>
+      <segment>
+        <source> Voir le programme <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">↓</pc></source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.accesCours">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:26</note>
+      </notes>
+      <segment>
+        <source>Accès au cours</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.entierementGratuit">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:27</note>
+      </notes>
+      <segment>
+        <source>Entièrement gratuit</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.gratuitCommencer">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Gratuit pour commencer</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.inscriptionAvecTelephoneOu">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:40,41</note>
+      </notes>
+      <segment>
+        <source>Inscription avec votre téléphone ou votre e-mail</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.exercicesCorrigesToutSuite">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:41,45</note>
+      </notes>
+      <segment>
+        <source>Exercices corrigés tout de suite</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.sectionsCours">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:48</note>
+      </notes>
+      <segment>
+        <source>Sections du cours</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.programme">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:50,51</note>
+      </notes>
+      <segment>
+        <source>Programme</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ongletQuestions">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:52,55</note>
+      </notes>
+      <segment>
+        <source> Questions fréquentes </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.programmeCours">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:59,60</note>
+      </notes>
+      <segment>
+        <source>Programme du cours</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.cliquezChapitreVoirSes">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:61,64</note>
+      </notes>
+      <segment>
+        <source> Cliquez sur un chapitre pour voir ses leçons et ses exercices. <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge badge--gratuit&quot;&gt;" dispEnd="&lt;/span&gt;">Gratuit</pc> = ouvert avec un compte gratuit. </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.competencesVisees">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:65,66</note>
+      </notes>
+      <segment>
+        <source>Compétences visées</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.chapitres">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:67,69</note>
+      </notes>
+      <segment>
+        <source>Chapitres</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.chapitre">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:73,79</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;chapitre__numero&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ chapitre.numero }}"/></pc><pc id="2" equivStart="START_TAG_SPAN_2" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;chapitre__titre&quot;&gt;" dispEnd="&lt;/span&gt;"><pc id="3" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">Chapitre <ph id="4" equiv="INTERPOLATION" disp="{{ chapitre.numero }}"/> :</pc> <ph id="5" equiv="INTERPOLATION_1" disp="{{ chapitre.titre }}"/> <pc id="6" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;"><ph id="7" equiv="INTERPOLATION_2" disp="{{ chapitre.resume }}"/></pc></pc></source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.finCeChapitreVous">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:82,84</note>
+      </notes>
+      <segment>
+        <source>À la fin de ce chapitre, vous saurez :</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.gratuit">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:96</note>
+      </notes>
+      <segment>
+        <source>Gratuit</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.premium">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:96,97</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.questionsFrequentes">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:108,110</note>
+      </notes>
+      <segment>
+        <source>Questions fréquentes</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.fautIlPayerCommencer">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:111,112</note>
+      </notes>
+      <segment>
+        <source>Faut-il payer pour commencer ?</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.nonAvecCompteGratuit">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:113,115</note>
+      </notes>
+      <segment>
+        <source> Non. Avec un compte gratuit, les <ph id="0" equiv="INTERPOLATION" disp="{{ v.limite }}"/> premières leçons de chaque chapitre et une partie des exercices sont ouvertes, avec votre note tout de suite. </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.debloquePremiumNbsp">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:118,119</note>
+      </notes>
+      <segment>
+        <source>Que débloque Premium ?</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.toutesLeconsTousExercices">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:119,122</note>
+      </notes>
+      <segment>
+        <source>Toutes les leçons et tous les exercices, avec les corrigés détaillés de chaque question.</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.commentPasserPremiumNbsp">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:122,123</note>
+      </notes>
+      <segment>
+        <source>Comment passer au Premium ?</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.paiementSeFaitMobile">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:124,127</note>
+      </notes>
+      <segment>
+        <source> Le paiement se fait par mobile money (Wave, Orange Money…). Une fois le paiement reçu, l&apos;équipe JàngTech active votre Premium. Les tarifs seront bientôt affichés. </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.puisJeSuivreCe">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:129,130</note>
+      </notes>
+      <segment>
+        <source>Puis-je suivre ce cours sur mon téléphone ?</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ouiJangtechEstPense">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:130,133</note>
+      </notes>
+      <segment>
+        <source>Oui. JàngTech est pensé d&apos;abord pour le téléphone, et fonctionne aussi sur ordinateur.</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.jAiAutreQuestion">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:133,134</note>
+      </notes>
+      <segment>
+        <source>J&apos;ai une autre question</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ecrivezNousWhatsappNouvel">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:135,139</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;contact.whatsappLien&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;"> Écrivez-nous sur WhatsApp<pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;"> (nouvel onglet)</pc></pc> : nous vous répondons rapidement. </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.pretCommencerNbsp">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:146,147</note>
+      </notes>
+      <segment>
+        <source>Prêt à commencer <ph id="0" equiv="INTERPOLATION" disp="{{ v.titre }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ v.niveau }}"/> ?</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.commencezGratuitementRythme">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:147,148</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ v.resume }}"/>. Commencez gratuitement, à votre rythme.</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ceCoursEstIntrouvable">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:152,153</note>
+      </notes>
+      <segment>
+        <source>Ce cours est introuvable</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ilNExistePas">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:153,154</note>
+      </notes>
+      <segment>
+        <source>Il n&apos;existe pas, ou il n&apos;a pas encore de leçon publiée.</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.voirCatalogue">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:154,156</note>
+      </notes>
+      <segment>
+        <source>Voir le catalogue</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.ficheCours">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:158,159</note>
+      </notes>
+      <segment>
+        <source>Fiche du cours</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.coursNPasPu">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:160,163</note>
+      </notes>
+      <segment>
+        <source> Le cours n&apos;a pas pu être chargé. Vérifiez votre connexion puis rechargez la page. </source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.chargementCours">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.html:165,168</note>
+      </notes>
+      <segment>
+        <source>Chargement du cours…</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.lecon">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.ts:88</note>
+      </notes>
+      <segment>
+        <source>Leçon</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.exercice">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.ts:92</note>
+      </notes>
+      <segment>
+        <source>Exercice</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.commencerGratuitement">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.ts:104</note>
+      </notes>
+      <segment>
+        <source>Commencer gratuitement</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.monTableauBord">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.ts:107</note>
+      </notes>
+      <segment>
+        <source>Mon tableau de bord</source>
+      </segment>
+    </unit>
+    <unit id="ficheCours.accederMesMatieres">
+      <notes>
+        <note category="location">src/app/features/cours/fiche-cours.ts:110</note>
+      </notes>
+      <segment>
+        <source>Accéder à mes matières</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.monTableauBord">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:20</note>
+      </notes>
+      <segment>
+        <source>Mon tableau de bord</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.mesCours">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:20,22</note>
+      </notes>
+      <segment>
+        <source>Mes cours</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.commencerGratuitement">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:23,25</note>
+      </notes>
+      <segment>
+        <source>Commencer gratuitement</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.voirCatalogue">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:30,33</note>
+      </notes>
+      <segment>
+        <source> Voir le catalogue </source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.objectif">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:36,39</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;examen__libelle&quot;&gt;" dispEnd="&lt;/span&gt;">Objectif</pc> <ph id="1" equiv="INTERPOLATION" disp="{{ p.examen }}"/> </source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.pointsForts">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:43</note>
+      </notes>
+      <segment>
+        <source>Points forts</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.coursDisponibles">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:54,55</note>
+      </notes>
+      <segment>
+        <source>Cours disponibles</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.chargementCours">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:59,61</note>
+      </notes>
+      <segment>
+        <source>Chargement des cours…</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.coursNOntPas">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:62,65</note>
+      </notes>
+      <segment>
+        <source> Les cours n&apos;ont pas pu être chargés. Vérifiez votre connexion puis rechargez la page. </source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.questionParcoursNbsp">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:89,90</note>
+      </notes>
+      <segment>
+        <source>Une question sur le parcours <ph id="0" equiv="INTERPOLATION" disp="{{ p.cycle }}"/> ?</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.ecrivezNousWhatsappNous">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:91,94</note>
+      </notes>
+      <segment>
+        <source> Écrivez-nous sur WhatsApp : nous vous aidons à choisir les cours adaptés à votre classe. </source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.ecrireWhatsappNouvelOnglet">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:95,98</note>
+      </notes>
+      <segment>
+        <source> Écrire sur WhatsApp <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">(nouvel onglet)</pc></source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.autresParcours">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:100</note>
+      </notes>
+      <segment>
+        <source>Autres parcours</source>
+      </segment>
+    </unit>
+    <unit id="pageParcours.decouvrirAussi">
+      <notes>
+        <note category="location">src/app/features/cours/page-parcours.html:101,102</note>
+      </notes>
+      <segment>
+        <source>Découvrir aussi :</source>
+      </segment>
+    </unit>
+    <unit id="pagination.pagesCatalogue">
+      <notes>
+        <note category="location">src/app/features/cours/pagination.ts:15</note>
+      </notes>
+      <segment>
+        <source>Pages du catalogue</source>
+      </segment>
+    </unit>
+    <unit id="pagination.precedent">
+      <notes>
+        <note category="location">src/app/features/cours/pagination.ts:27,28</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">‹</pc> Précédent </source>
+      </segment>
+    </unit>
+    <unit id="pagination.suivant">
+      <notes>
+        <note category="location">src/app/features/cours/pagination.ts:55,56</note>
+      </notes>
+      <segment>
+        <source> Suivant <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">›</pc></source>
+      </segment>
+    </unit>
+    <unit id="parcours.enseignementMoyen">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:36</note>
+      </notes>
+      <segment>
+        <source>Enseignement moyen</source>
+      </segment>
+    </unit>
+    <unit id="parcours.college">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:37</note>
+      </notes>
+      <segment>
+        <source>Collège</source>
+      </segment>
+    </unit>
+    <unit id="parcours.coursCollege">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:38</note>
+      </notes>
+      <segment>
+        <source>Les cours du collège</source>
+      </segment>
+    </unit>
+    <unit id="parcours.basesSolides6e3e">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:39</note>
+      </notes>
+      <segment>
+        <source>Les bases solides de la 6e à la 3e, chapitre par chapitre.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.6e3eLeconsClaires">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:40</note>
+      </notes>
+      <segment>
+        <source>De la 6e à la 3e, des leçons claires et des exercices corrigés pour bien comprendre chaque chapitre et préparer le BFEM sereinement.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.preparationBfem">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:42</note>
+      </notes>
+      <segment>
+        <source>Préparation au BFEM</source>
+      </segment>
+    </unit>
+    <unit id="parcours.basesPasPas">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:45</note>
+      </notes>
+      <segment>
+        <source>Les bases, pas à pas</source>
+      </segment>
+    </unit>
+    <unit id="parcours.chaqueChapitreExpliqueSimplement">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:46</note>
+      </notes>
+      <segment>
+        <source>Chaque chapitre expliqué simplement.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.exercicesCorriges">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:49</note>
+      </notes>
+      <segment>
+        <source>Exercices corrigés</source>
+      </segment>
+    </unit>
+    <unit id="parcours.noteToutSuiteAvec">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:50</note>
+      </notes>
+      <segment>
+        <source>Votre note tout de suite, avec les explications.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.objectifBfem">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:53</note>
+      </notes>
+      <segment>
+        <source>Objectif BFEM</source>
+      </segment>
+    </unit>
+    <unit id="parcours.savoirQuelsChapitresRevoir">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:54</note>
+      </notes>
+      <segment>
+        <source>Savoir quels chapitres revoir avant l’examen.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.enseignementSecondaire">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:63</note>
+      </notes>
+      <segment>
+        <source>Enseignement secondaire</source>
+      </segment>
+    </unit>
+    <unit id="parcours.lycee">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:64</note>
+      </notes>
+      <segment>
+        <source>Lycée</source>
+      </segment>
+    </unit>
+    <unit id="parcours.coursLycee">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:65</note>
+      </notes>
+      <segment>
+        <source>Les cours du lycée</source>
+      </segment>
+    </unit>
+    <unit id="parcours.coursAdaptesClasseSerie">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:66</note>
+      </notes>
+      <segment>
+        <source>Des cours adaptés à votre classe et à votre série.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.secondeTerminaleCoursOrganises">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:67</note>
+      </notes>
+      <segment>
+        <source>De la Seconde à la Terminale, des cours organisés selon votre classe et votre série, pour progresser toute l’année et préparer le baccalauréat.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.seconde">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:69</note>
+      </notes>
+      <segment>
+        <source>Seconde</source>
+      </segment>
+    </unit>
+    <unit id="parcours.premiere">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:70</note>
+      </notes>
+      <segment>
+        <source>Première</source>
+      </segment>
+    </unit>
+    <unit id="parcours.terminale">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:71</note>
+      </notes>
+      <segment>
+        <source>Terminale</source>
+      </segment>
+    </unit>
+    <unit id="parcours.preparationBaccalaureat">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:73</note>
+      </notes>
+      <segment>
+        <source>Préparation au baccalauréat</source>
+      </segment>
+    </unit>
+    <unit id="parcours.selonSerie">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:76</note>
+      </notes>
+      <segment>
+        <source>Selon votre série</source>
+      </segment>
+    </unit>
+    <unit id="parcours.matieresClasseSerie">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:77</note>
+      </notes>
+      <segment>
+        <source>Les matières de votre classe et de votre série.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.entrainementRegulier">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:80</note>
+      </notes>
+      <segment>
+        <source>Entraînement régulier</source>
+      </segment>
+    </unit>
+    <unit id="parcours.quizCorrigesChaqueChapitre">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:81</note>
+      </notes>
+      <segment>
+        <source>Des quiz corrigés pour chaque chapitre.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.objectifBac">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:84</note>
+      </notes>
+      <segment>
+        <source>Objectif bac</source>
+      </segment>
+    </unit>
+    <unit id="parcours.suivreSaMaitriseChapitre">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:85</note>
+      </notes>
+      <segment>
+        <source>Suivre sa maîtrise chapitre par chapitre.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.enseignementSuperieur">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:94</note>
+      </notes>
+      <segment>
+        <source>Enseignement supérieur</source>
+      </segment>
+    </unit>
+    <unit id="parcours.universite">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:95</note>
+      </notes>
+      <segment>
+        <source>Université</source>
+      </segment>
+    </unit>
+    <unit id="parcours.coursUniversite">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:96</note>
+      </notes>
+      <segment>
+        <source>Les cours de l’université</source>
+      </segment>
+    </unit>
+    <unit id="parcours.selonEtablissementFiliereSemestre">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:97</note>
+      </notes>
+      <segment>
+        <source>Selon votre établissement, votre filière et votre semestre.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.licence1Master2">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:98</note>
+      </notes>
+      <segment>
+        <source>De la Licence 1 au Master 2, des cours organisés par semestre, selon votre établissement et votre filière, dans le système LMD.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.systemeLmd">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:100</note>
+      </notes>
+      <segment>
+        <source>Système LMD</source>
+      </segment>
+    </unit>
+    <unit id="parcours.semestre">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:103</note>
+      </notes>
+      <segment>
+        <source>Par semestre</source>
+      </segment>
+    </unit>
+    <unit id="parcours.unitesSemestreBienRangees">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:104</note>
+      </notes>
+      <segment>
+        <source>Les unités de votre semestre, bien rangées.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.selonFiliere">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:107</note>
+      </notes>
+      <segment>
+        <source>Selon votre filière</source>
+      </segment>
+    </unit>
+    <unit id="parcours.contenuEtablissement">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:108</note>
+      </notes>
+      <segment>
+        <source>Le contenu de votre établissement.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.rythme">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:111</note>
+      </notes>
+      <segment>
+        <source>À votre rythme</source>
+      </segment>
+    </unit>
+    <unit id="parcours.revisezQuandVousVoulez">
+      <notes>
+        <note category="location">src/app/features/cours/parcours.ts:112</note>
+      </notes>
+      <segment>
+        <source>Révisez quand vous voulez, sur votre téléphone.</source>
+      </segment>
+    </unit>
+    <unit id="questionsFrequentes.questionsFrequentes">
+      <notes>
+        <note category="location">src/app/features/faq/questions-frequentes.ts:22,23</note>
+      </notes>
+      <segment>
+        <source>Questions fréquentes</source>
+      </segment>
+    </unit>
+    <unit id="questionsFrequentes.reponsesQuestionsOnNous">
+      <notes>
+        <note category="location">src/app/features/faq/questions-frequentes.ts:24,28</note>
+      </notes>
+      <segment>
+        <source> Les réponses aux questions que l&apos;on nous pose le plus souvent. </source>
+      </segment>
+    </unit>
+    <unit id="questionsFrequentes.chargement">
+      <notes>
+        <note category="location">src/app/features/faq/questions-frequentes.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="questionsFrequentes.vousNeTrouvezPas">
+      <notes>
+        <note category="location">src/app/features/faq/questions-frequentes.ts:43,45</note>
+      </notes>
+      <segment>
+        <source> Vous ne trouvez pas votre réponse ? </source>
+      </segment>
+    </unit>
+    <unit id="questionsFrequentes.ecrivezNousPoserQuestion">
+      <notes>
+        <note category="location">src/app/features/faq/questions-frequentes.ts:46,50</note>
+      </notes>
+      <segment>
+        <source> Écrivez-nous : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;lienWhatsapp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">poser une question sur WhatsApp</pc>. Voir aussi la page <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.brouillonCoursRedactionCe">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:16,19</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Brouillon – en cours de rédaction.</pc> Ce texte n&apos;est pas encore définitif. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.conditionsUtilisationJangtech">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:20,23</note>
+      </notes>
+      <segment>
+        <source> Conditions d&apos;utilisation de JàngTech </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.conditionsUtilisationPolitiqueConfidentialite">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:24,28</note>
+      </notes>
+      <segment>
+        <source> Les conditions d&apos;utilisation et la politique de confidentialité de JàngTech sont en cours de rédaction. Elles préciseront notamment : </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.donneesPersonnellesCollecteesLeur">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:29,31</note>
+      </notes>
+      <segment>
+        <source> les données personnelles collectées et leur utilisation ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.reglesApplicablesApprenantsMineurs">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:32,34</note>
+      </notes>
+      <segment>
+        <source> les règles applicables aux apprenants mineurs ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.fonctionnementOffresGratuitePremium">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:35,37</note>
+      </notes>
+      <segment>
+        <source> le fonctionnement des offres gratuite et Premium ; </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.droitsConsulterCorrigerSupprimer">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:38,41</note>
+      </notes>
+      <segment>
+        <source> vos droits : consulter, corriger et supprimer vos données. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.premierBrouillonPolitiqueConfidentialite">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:42,45</note>
+      </notes>
+      <segment>
+        <source> Un premier brouillon de la <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/confidentialite&quot;&gt;" dispEnd="&lt;/a&gt;">politique de confidentialité</pc> est déjà disponible. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.brouillonFaireRelireAvant">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:17,20</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Brouillon – à faire relire avant le lancement.</pc> Ce texte décrit le fonctionnement actuel de JàngTech. Il n&apos;a pas encore été validé par un juriste ni par la Commission de protection des Données Personnelles (CDP). </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.politiqueConfidentialite">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:22,24</note>
+      </notes>
+      <segment>
+        <source>Politique de confidentialité</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.donneesNousGardons">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:24,26</note>
+      </notes>
+      <segment>
+        <source>Les données que nous gardons</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.numeroTelephoneOuAdresse">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:27,30</note>
+      </notes>
+      <segment>
+        <source> votre numéro de téléphone ou votre adresse e-mail (celui que vous avez choisi pour vous connecter), votre prénom et votre nom ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.siVousEtesMineur">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:31,33</note>
+      </notes>
+      <segment>
+        <source> si vous êtes mineur ou majeur (nous ne demandons pas votre date de naissance) ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.mineurNumeroParentOu">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:34,36</note>
+      </notes>
+      <segment>
+        <source> pour un mineur : le numéro d&apos;un parent ou tuteur et la date de son accord ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.parcoursCycleNiveauSerie">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:37,39</note>
+      </notes>
+      <segment>
+        <source> votre parcours : cycle, niveau, série ou filière, semestre ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.leconsLuesResultatsExercices">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:40,42</note>
+      </notes>
+      <segment>
+        <source> vos leçons lues et vos résultats aux exercices ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.abonnementsPremiumDatesDebut">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:43,47</note>
+      </notes>
+      <segment>
+        <source> vos abonnements Premium (dates de début et de fin). </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.pourquoi">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>Pourquoi</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.uniquementFaireFonctionnerJangtech">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:49,52</note>
+      </notes>
+      <segment>
+        <source> Uniquement pour faire fonctionner JàngTech : vous connecter, vous montrer les cours de votre niveau, suivre votre progression et vous proposer quoi réviser. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.nousNeVendonsPas">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:53,56</note>
+      </notes>
+      <segment>
+        <source> Nous ne vendons pas vos données et il n&apos;y a pas de publicité ciblée. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.securite">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:56,57</note>
+      </notes>
+      <segment>
+        <source>Sécurité</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.motPasseEstEnregistre">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:58,62</note>
+      </notes>
+      <segment>
+        <source> Votre mot de passe est enregistré sous une forme chiffrée (personne ne peut le lire, pas même l&apos;équipe JàngTech). Chaque apprenant n&apos;a accès qu&apos;à ses propres données. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.droits">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:62,64</note>
+      </notes>
+      <segment>
+        <source>Vos droits</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.consulterInformationsDansMon">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:65,67</note>
+      </notes>
+      <segment>
+        <source> consulter vos informations dans <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/mon-compte&quot;&gt;" dispEnd="&lt;/a&gt;">Mon compte</pc> ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.corrigerVousMemeDepuis">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:68,71</note>
+      </notes>
+      <segment>
+        <source> corriger vous-même, depuis Mon compte, votre prénom, votre nom, votre numéro, votre adresse e-mail et, pour un mineur, le numéro de votre parent ou tuteur ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.changerMotPasse">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:71,72</note>
+      </notes>
+      <segment>
+        <source>changer votre mot de passe ;</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.modifierParcoursToutMoment">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:73,75</note>
+      </notes>
+      <segment>
+        <source> modifier votre parcours à tout moment ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.supprimerVousMemeCompte">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:76,81</note>
+      </notes>
+      <segment>
+        <source> supprimer vous-même votre compte depuis Mon compte : vos données personnelles, vos lectures et vos résultats sont alors effacés. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.preciserAvantLancement">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:81,83</note>
+      </notes>
+      <segment>
+        <source>À préciser avant le lancement</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.dureeConservationInformationsAbonnement">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:84,86</note>
+      </notes>
+      <segment>
+        <source> la durée de conservation des informations d&apos;abonnement après la suppression d&apos;un compte ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.lieuHebergementDonnees">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:86,87</note>
+      </notes>
+      <segment>
+        <source>le lieu d&apos;hébergement des données ;</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.coordonneesResponsableDonnees">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:88,94</note>
+      </notes>
+      <segment>
+        <source> les coordonnées du responsable des données. </source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.nouveau">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:23,26</note>
+      </notes>
+      <segment>
+        <source>Nouveau</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.contenusPreparation">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:33,36</note>
+      </notes>
+      <segment>
+        <source>Contenus en préparation</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.ressourcesCours">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:37,38</note>
+      </notes>
+      <segment>
+        <source>Ressources du cours</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.lecons">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:41,46</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="ICU" disp="{c.nombre_lecons, plural,
+                one {{{ c.nombre_lecons }} leçon}
+                other {{{ c.nombre_lecons }} leçons}
+              }" subFlows="3329824442352927123"/> </source>
+      </segment>
+    </unit>
+    <unit id="1751220557092312740">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:41,43</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, one {<ph id="0" equiv="INTERPOLATION"/> leçon} other {<ph id="1" equiv="INTERPOLATION"/> leçons}}</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.videos">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:48,53</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="ICU" disp="{c.nombre_videos, plural,
+                  one {{{ c.nombre_videos }} vidéo}
+                  other {{{ c.nombre_videos }} vidéos}
+                }" subFlows="6394139743096392423"/> </source>
+      </segment>
+    </unit>
+    <unit id="5177317402933723147">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:48,50</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, one {<ph id="0" equiv="INTERPOLATION"/> vidéo} other {<ph id="1" equiv="INTERPOLATION"/> vidéos}}</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.pdf">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:55,56</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ c.nombre_documents }}"/> PDF</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.terminee">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:66,67</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ c.lecons_terminees }}"/> / <ph id="1" equiv="INTERPOLATION_1" disp="{{ c.nombre_lecons }}"/> terminée(s)</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.leconsPremium">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:72,79</note>
+      </notes>
+      <segment>
+        <source> 🔒 <ph id="0" equiv="ICU" disp="{c.lecons_premium, plural,
+                one {{{ c.lecons_premium }} leçon Premium}
+                other {{{ c.lecons_premium }} leçons Premium}
+              }" subFlows="5475374334336642868"/> · <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Découvrir</pc></source>
+      </segment>
+    </unit>
+    <unit id="7438437331025170458">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:73,75</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, one {<ph id="0" equiv="INTERPOLATION"/> leçon Premium} other {<ph id="1" equiv="INTERPOLATION"/> leçons Premium}}</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.commencer">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:87,88</note>
+      </notes>
+      <segment>
+        <source>Commencer</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.continuerCours">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:90,92</note>
+      </notes>
+      <segment>
+        <source>Continuer le cours</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.voirCours">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:100,102</note>
+      </notes>
+      <segment>
+        <source> Voir le cours </source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.planExercices">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:104,107</note>
+      </notes>
+      <segment>
+        <source>Plan et exercices</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.premium">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:261</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="carteMonCours.gratuit">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-mon-cours.ts:265</note>
+      </notes>
+      <segment>
+        <source>Gratuit</source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.toutesLeconsOuvertesSont">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-progression.ts:20,24</note>
+      </notes>
+      <segment>
+        <source> Toutes les leçons ouvertes sont terminées 🎉 </source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.leconTerminee">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-progression.ts:29,31</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ c.lecons_terminees }}"/> / <ph id="1" equiv="INTERPOLATION_1" disp="{{ c.nombre_lecons }}"/> leçon(s) terminée(s) </source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.reprendre">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-progression.ts:38,40</note>
+      </notes>
+      <segment>
+        <source>Reprendre</source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.leconSuivante">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-progression.ts:40,43</note>
+      </notes>
+      <segment>
+        <source>Leçon suivante</source>
+      </segment>
+    </unit>
+    <unit id="carteProgression.voirCours">
+      <notes>
+        <note category="location">src/app/features/parcours/carte-progression.ts:48,52</note>
+      </notes>
+      <segment>
+        <source>Voir le cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.modifierMonParcoursMes">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:14,17</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ resumerParcours(cat.parcours) }}"/> · <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/mon-parcours&quot;&gt;" dispEnd="&lt;/a&gt;">Modifier mon parcours</pc> · <pc id="2" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/mes-statistiques&quot;&gt;" dispEnd="&lt;/a&gt;">Mes statistiques</pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogue.premiumJusqu">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Premium jusqu&apos;au <ph id="0" equiv="INTERPOLATION" disp="{{ dateCourte(fin) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="catalogue.compteGratuitPasserPremium">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:24,26</note>
+      </notes>
+      <segment>
+        <source> Compte gratuit · <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Passer Premium</pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogue.chargementCours">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:30</note>
+      </notes>
+      <segment>
+        <source>Chargement de vos cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.continuerMonApprentissage">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Continuer mon apprentissage</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.recommandeVous">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:62,63</note>
+      </notes>
+      <segment>
+        <source>Recommandé pour vous</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.mesCours">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:75,76</note>
+      </notes>
+      <segment>
+        <source>Mes cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.aucunCoursNEst">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:78,81</note>
+      </notes>
+      <segment>
+        <source> Aucun cours n&apos;est encore disponible pour votre parcours. Les contenus sont ajoutés progressivement : revenez bientôt. </source>
+      </segment>
+    </unit>
+    <unit id="catalogue.nouveauxCours">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:122,123</note>
+      </notes>
+      <segment>
+        <source>Nouveaux cours</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.leconsAjouteesCes30">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:123,125</note>
+      </notes>
+      <segment>
+        <source>Leçons ajoutées ces 30 derniers jours dans votre parcours.</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.lecon">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.html:127,131</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;/matieres&apos;, matiere.id]&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ matiere.libelle }}"/></pc><pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;precision&quot;&gt;" dispEnd="&lt;/span&gt;"> <ph id="3" equiv="INTERPOLATION_1" disp="{{ matiere.nombre_lecons }}"/> leçon(s) · <ph id="4" equiv="INTERPOLATION_2" disp="{{ libelleMaitrise(matiere.maitrise) }}"/> </pc></source>
+      </segment>
+    </unit>
+    <unit id="catalogue.autresModules">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:116</note>
+      </notes>
+      <segment>
+        <source>Autres modules</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.bienCommencer">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:150</note>
+      </notes>
+      <segment>
+        <source>Pour bien commencer</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.reprendreOuVousEtiez">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:151</note>
+      </notes>
+      <segment>
+        <source>Reprendre où vous en étiez</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.continuerProgression">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:152</note>
+      </notes>
+      <segment>
+        <source>Continuer votre progression</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.commencerCetteLecon">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:158</note>
+      </notes>
+      <segment>
+        <source>Commencer cette leçon</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.reprendreLecon">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:159</note>
+      </notes>
+      <segment>
+        <source>Reprendre la leçon</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.leconSuivante">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:160</note>
+      </notes>
+      <segment>
+        <source>Leçon suivante</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.toutesSeries">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:183</note>
+      </notes>
+      <segment>
+        <source>Toutes séries</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.propreFiliere">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:189</note>
+      </notes>
+      <segment>
+        <source>Propre à votre filière</source>
+      </segment>
+    </unit>
+    <unit id="catalogue.contenuGeneral">
+      <notes>
+        <note category="location">src/app/features/parcours/catalogue.ts:190</note>
+      </notes>
+      <segment>
+        <source>Contenu général</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.monParcours">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:2,5</note>
+      </notes>
+      <segment>
+        <source>Mon parcours</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.indiquezOuVousEtes">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Indiquez où vous en êtes dans vos études : nous vous montrerons les matières qui vous concernent.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.changezParcoursToutMoment">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:7,10</note>
+      </notes>
+      <segment>
+        <source>Changez de parcours à tout moment, par exemple quand vous passez en classe supérieure.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.chargement">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:15,16</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.cycle">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:19,20</note>
+      </notes>
+      <segment>
+        <source>Cycle</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.serie">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:35,37</note>
+      </notes>
+      <segment>
+        <source>Série</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisir">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:42,43</note>
+        <note category="location">src/app/features/parcours/mon-parcours.html:66,67</note>
+        <note category="location">src/app/features/parcours/mon-parcours.html:88,89</note>
+        <note category="location">src/app/features/parcours/mon-parcours.html:206,207</note>
+      </notes>
+      <segment>
+        <source>— Choisir —</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.universiteOuEtablissement">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:58,60</note>
+      </notes>
+      <segment>
+        <source>Université ou établissement</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.monEtablissementNEst">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:74,76</note>
+      </notes>
+      <segment>
+        <source>Mon établissement n&apos;est pas dans la liste</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.formationOuFiliere">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:81,83</note>
+      </notes>
+      <segment>
+        <source>Formation ou filière</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.maFiliereNEst">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:92,94</note>
+      </notes>
+      <segment>
+        <source>Ma filière n&apos;est pas dans la liste</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.vousVerrezContenusGeneraux">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:100,103</note>
+      </notes>
+      <segment>
+        <source> Vous verrez les contenus généraux de votre niveau (exemple : « Algèbre linéaire – Licence 1 »), valables quel que soit votre établissement. </source>
+      </segment>
+    </unit>
+    <unit id="monParcours.diplomePrepare">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:107,108</note>
+      </notes>
+      <segment>
+        <source>Diplôme préparé</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.semestre">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:129,130</note>
+      </notes>
+      <segment>
+        <source>Semestre</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.anneeAcademique">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:144</note>
+      </notes>
+      <segment>
+        <source>Année académique</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.anneeScolaire">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:144,146</note>
+      </notes>
+      <segment>
+        <source>Année scolaire</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.enregistrerMonParcours">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:161,165</note>
+      </notes>
+      <segment>
+        <source> Enregistrer mon parcours </source>
+      </segment>
+    </unit>
+    <unit id="monParcours.monHistorique">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:167,168</note>
+      </notes>
+      <segment>
+        <source>Mon historique</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.parcoursPrecedentsGardesQuand">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:169,172</note>
+      </notes>
+      <segment>
+        <source> Vos parcours précédents, gardés quand vous changez de classe ou d&apos;année. </source>
+      </segment>
+    </unit>
+    <unit id="monParcours.retirer">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:186,187</note>
+      </notes>
+      <segment>
+        <source> Retirer </source>
+      </segment>
+    </unit>
+    <unit id="monParcours.niveauEtudes">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:198</note>
+      </notes>
+      <segment>
+        <source>Niveau d&apos;études</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.classe">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.html:198,199</note>
+      </notes>
+      <segment>
+        <source>Classe</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.autresFormations">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:29</note>
+      </notes>
+      <segment>
+        <source>Autres formations</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezCycle">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:263</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre cycle.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezDiplome">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:267</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre diplôme.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisirNiveauEtudes">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:272</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre niveau d&apos;études.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezClasse">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:273</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre classe.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezSerie">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:276</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre série.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezEtablissement">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:281</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre établissement.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezFiliere">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:284</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre filière.</source>
+      </segment>
+    </unit>
+    <unit id="monParcours.choisissezSemestre">
+      <notes>
+        <note category="location">src/app/features/parcours/mon-parcours.ts:288</note>
+      </notes>
+      <segment>
+        <source>Choisissez votre semestre.</source>
+      </segment>
+    </unit>
+    <unit id="parcours.universites">
+      <notes>
+        <note category="location">src/app/features/parcours/parcours.ts:46</note>
+      </notes>
+      <segment>
+        <source>Universités</source>
+      </segment>
+    </unit>
+    <unit id="parcours.ecolesSuperieures">
+      <notes>
+        <note category="location">src/app/features/parcours/parcours.ts:47</note>
+      </notes>
+      <segment>
+        <source>Écoles supérieures</source>
+      </segment>
+    </unit>
+    <unit id="parcours.institutsFormation">
+      <notes>
+        <note category="location">src/app/features/parcours/parcours.ts:48</note>
+      </notes>
+      <segment>
+        <source>Instituts de formation</source>
+      </segment>
+    </unit>
+    <unit id="parcours.contenusGeneraux">
+      <notes>
+        <note category="location">src/app/features/parcours/parcours.ts:173</note>
+      </notes>
+      <segment>
+        <source>Contenus généraux</source>
+      </segment>
+    </unit>
+    <unit id="premium.nosOffres">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:2,3</note>
+      </notes>
+      <segment>
+        <source>Nos offres</source>
+      </segment>
+    </unit>
+    <unit id="premium.gratuitPremium">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:3,4</note>
+      </notes>
+      <segment>
+        <source>Gratuit et Premium</source>
+      </segment>
+    </unit>
+    <unit id="premium.versionGratuiteSuffitBien">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:5,9</note>
+      </notes>
+      <segment>
+        <source> La version gratuite suffit pour bien travailler. Le Premium ouvre tous les contenus et les corrigés détaillés. </source>
+      </segment>
+    </unit>
+    <unit id="premium.premiumEstActifJusqu">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:11,15</note>
+      </notes>
+      <segment>
+        <source> Votre Premium est actif jusqu&apos;au <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ formaterDate(fin) }}"/></pc> inclus. </source>
+      </segment>
+    </unit>
+    <unit id="premium.ceContientChaqueOffre">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:15,17</note>
+      </notes>
+      <segment>
+        <source>Ce que contient chaque offre</source>
+      </segment>
+    </unit>
+    <unit id="premium.comparaisonOffresGratuitPremium">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:19,22</note>
+      </notes>
+      <segment>
+        <source> Comparaison des offres Gratuit et Premium </source>
+      </segment>
+    </unit>
+    <unit id="premium.contenu">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:23,24</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visuellement-cache&quot;&gt;" dispEnd="&lt;/span&gt;">Contenu</pc></source>
+      </segment>
+    </unit>
+    <unit id="premium.gratuit">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Gratuit</source>
+      </segment>
+    </unit>
+    <unit id="premium.premium">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:25,27</note>
+      </notes>
+      <segment>
+        <source>Premium</source>
+      </segment>
+    </unit>
+    <unit id="premium.inclus">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Inclus</source>
+      </segment>
+    </unit>
+    <unit id="premium.nonInclus">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:41,43</note>
+      </notes>
+      <segment>
+        <source>Non inclus</source>
+      </segment>
+    </unit>
+    <unit id="premium.formulesPremium">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:51,53</note>
+      </notes>
+      <segment>
+        <source>Les formules Premium</source>
+      </segment>
+    </unit>
+    <unit id="premium.paiementMobileMoneyWave">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:64,67</note>
+      </notes>
+      <segment>
+        <source> Paiement par mobile money (Wave, Orange Money…). Pas de renouvellement automatique. </source>
+      </segment>
+    </unit>
+    <unit id="premium.commentPasserPremiumNbsp">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:67,69</note>
+      </notes>
+      <segment>
+        <source>Comment passer au Premium ?</source>
+      </segment>
+    </unit>
+    <unit id="premium.creezCompteGratuitChoisissez">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:71,73</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Créez votre compte gratuit</pc> et choisissez votre parcours. </source>
+      </segment>
+    </unit>
+    <unit id="premium.ecrivezNousWhatsappNous">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:75,78</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Écrivez-nous sur WhatsApp</pc> : nous vous indiquons le prix et le numéro de paiement. </source>
+      </segment>
+    </unit>
+    <unit id="premium.payezMobileMoneyWave">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:78,79</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Payez par mobile money</pc> (Wave, Orange Money…).</source>
+      </segment>
+    </unit>
+    <unit id="premium.nousActivonsPremiumTous">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:80,82</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Nous activons votre Premium</pc> : tous les contenus s&apos;ouvrent sur votre compte. </source>
+      </segment>
+    </unit>
+    <unit id="premium.prolongerSurWhatsapp">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:88,90</note>
+      </notes>
+      <segment>
+        <source>Prolonger mon Premium sur WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="premium.passerSurWhatsapp">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:90,93</note>
+      </notes>
+      <segment>
+        <source>Passer au Premium sur WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="premium.creerMonCompteGratuit">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:94,95</note>
+      </notes>
+      <segment>
+        <source>Créer mon compte gratuit</source>
+      </segment>
+    </unit>
+    <unit id="premium.poserQuestionWhatsapp">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:96,101</note>
+      </notes>
+      <segment>
+        <source> Poser une question sur WhatsApp </source>
+      </segment>
+    </unit>
+    <unit id="premium.questionsFrequentes">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:101,103</note>
+      </notes>
+      <segment>
+        <source>Questions fréquentes</source>
+      </segment>
+    </unit>
+    <unit id="premium.puisJeResterVersion">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:104,105</note>
+      </notes>
+      <segment>
+        <source>Puis-je rester en version gratuite ?</source>
+      </segment>
+    </unit>
+    <unit id="premium.ouiAussiLongtempsVous">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:105,108</note>
+      </notes>
+      <segment>
+        <source>Oui, aussi longtemps que vous le souhaitez. Elle ne s&apos;arrête jamais.</source>
+      </segment>
+    </unit>
+    <unit id="premium.sePasseTIl">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:108,109</note>
+      </notes>
+      <segment>
+        <source>Que se passe-t-il à la fin de mon Premium ?</source>
+      </segment>
+    </unit>
+    <unit id="premium.ilArreteAutomatiquementDate">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:110,114</note>
+      </notes>
+      <segment>
+        <source> Il s&apos;arrête automatiquement à la date de fin, sans aucun prélèvement. Votre compte repasse en version gratuite et vous gardez votre progression. </source>
+      </segment>
+    </unit>
+    <unit id="premium.premiumChangeTIl">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:115,116</note>
+      </notes>
+      <segment>
+        <source>Le Premium change-t-il mon parcours ?</source>
+      </segment>
+    </unit>
+    <unit id="premium.nonVousVoyezToujours">
+      <notes>
+        <note category="location">src/app/features/premium/premium.html:117,120</note>
+      </notes>
+      <segment>
+        <source> Non. Vous voyez toujours les matières de votre parcours, mais toutes leurs leçons et tous leurs exercices sont ouverts. </source>
+      </segment>
+    </unit>
+    <unit id="premium.mensuelle">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:28</note>
+      </notes>
+      <segment>
+        <source>Mensuelle</source>
+      </segment>
+    </unit>
+    <unit id="premium.moisPremium">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:29</note>
+      </notes>
+      <segment>
+        <source>Un mois de Premium.</source>
+      </segment>
+    </unit>
+    <unit id="premium.annuelle">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:33</note>
+      </notes>
+      <segment>
+        <source>Annuelle</source>
+      </segment>
+    </unit>
+    <unit id="premium.anneeScolaireComplete">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:34</note>
+      </notes>
+      <segment>
+        <source>Une année scolaire complète.</source>
+      </segment>
+    </unit>
+    <unit id="premium.messageProlonger">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:44</note>
+      </notes>
+      <segment>
+        <source>Bonjour, je souhaite prolonger mon Premium JàngTech.</source>
+      </segment>
+    </unit>
+    <unit id="premium.messagePasser">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:45</note>
+      </notes>
+      <segment>
+        <source>Bonjour, je souhaite passer au Premium JàngTech.</source>
+      </segment>
+    </unit>
+    <unit id="premium.messageCompte">
+      <notes>
+        <note category="location">src/app/features/premium/premium.ts:53</note>
+      </notes>
+      <segment>
+        <source>Mon compte : <ph id="0" equiv="nom" disp="nom"/>, <ph id="1" equiv="contact" disp="contact"/>.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.mesCours">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:2,3</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">← Mes cours</pc></source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.mesStatistiques">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:3,6</note>
+      </notes>
+      <segment>
+        <source>Mes statistiques</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.statistiquesDetailleesSontReservees">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:6,8</note>
+      </notes>
+      <segment>
+        <source>Les statistiques détaillées sont réservées aux abonnés Premium. Elles montrent :</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.chiffresClesLeconsTerminees">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:8,9</note>
+      </notes>
+      <segment>
+        <source>vos chiffres clés : leçons terminées, quiz faits, score moyen, jours d&apos;activité ;</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.activiteSemaineSemaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:9,10</note>
+      </notes>
+      <segment>
+        <source>votre activité semaine par semaine ;</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.avancementDansChaqueMatiere">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:10,11</note>
+      </notes>
+      <segment>
+        <source>votre avancement dans chaque matière, chapitre par chapitre ;</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.evolutionNotesQuizRefaits">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:11,13</note>
+      </notes>
+      <segment>
+        <source>l&apos;évolution de vos notes aux quiz refaits.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.progressionBaseScoreNiveau">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:14,17</note>
+      </notes>
+      <segment>
+        <source> Votre progression de base (score et niveau de maîtrise par matière) reste visible dans <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/catalogue&quot;&gt;" dispEnd="&lt;/a&gt;">Mes cours</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.decouvrirPremium">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:17,19</note>
+      </notes>
+      <segment>
+        <source>Découvrir le Premium</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.impossibleChargerStatistiquesReessayez">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:19,21</note>
+      </notes>
+      <segment>
+        <source>Impossible de charger vos statistiques. Réessayez plus tard.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.chiffresCles">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:22,24</note>
+      </notes>
+      <segment>
+        <source>Chiffres clés</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.leconsTerminees">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:26</note>
+      </notes>
+      <segment>
+        <source>leçons terminées</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.leconTerminee">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:26,28</note>
+      </notes>
+      <segment>
+        <source>leçon terminée</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.quizFaits">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:31</note>
+      </notes>
+      <segment>
+        <source>quiz faits</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.quizFait">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:31,32</note>
+      </notes>
+      <segment>
+        <source>quiz fait</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.essais">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:32</note>
+      </notes>
+      <segment>
+        <source>essais</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.essai">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:32,34</note>
+      </notes>
+      <segment>
+        <source>essai</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.jours">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:41</note>
+      </notes>
+      <segment>
+        <source>jours</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.jour">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:41</note>
+      </notes>
+      <segment>
+        <source>jour</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.activite8DernieresSemaines">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:47,48</note>
+      </notes>
+      <segment>
+        <source>Activité des 8 dernières semaines</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.leconsTermineesEssaisQuiz">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:48,50</note>
+      </notes>
+      <segment>
+        <source>Leçons terminées et essais de quiz, chaque semaine (du lundi au dimanche).</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.aucuneActiviteCettePeriode">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:50,53</note>
+      </notes>
+      <segment>
+        <source>Aucune activité sur cette période. Terminez une leçon ou faites un quiz pour commencer.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.detailCetteSemaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:58,60</note>
+      </notes>
+      <segment>
+        <source>Cette semaine : <ph id="0" equiv="INTERPOLATION" disp="{{ semaine.lecons }}"/> leçon(s) terminée(s), <ph id="1" equiv="INTERPOLATION_1" disp="{{ semaine.essais }}"/> essai(s) de quiz.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.detailSemaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:63,65</note>
+      </notes>
+      <segment>
+        <source>Semaine du <ph id="0" equiv="INTERPOLATION" disp="{{ semaine.libelle }}"/> : <ph id="1" equiv="INTERPOLATION_1" disp="{{ semaine.lecons }}"/> leçon(s) terminée(s), <ph id="2" equiv="INTERPOLATION_2" disp="{{ semaine.essais }}"/> essai(s) de quiz.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.leconEssai">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:74,75</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ semaine.lecons }}"/> leçon(s)<ph id="1" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/><ph id="2" equiv="INTERPOLATION_1" disp="{{ semaine.essais }}"/> essai(s) </source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.voirTableau">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:83,84</note>
+      </notes>
+      <segment>
+        <source>Voir le tableau</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.activiteSemaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:86,88</note>
+      </notes>
+      <segment>
+        <source>Activité par semaine</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.semaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:89,90</note>
+      </notes>
+      <segment>
+        <source>Semaine du</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.colonneLecons">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:90,91</note>
+      </notes>
+      <segment>
+        <source>Leçons terminées</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.essaisQuiz">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:91,93</note>
+      </notes>
+      <segment>
+        <source>Essais de quiz</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.matiere">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:109,111</note>
+      </notes>
+      <segment>
+        <source>Par matière</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.leconsTerminees2">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:125,130</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Leçons terminées : <ph id="1" equiv="INTERPOLATION" disp="{{ m.lecons_terminees }}"/> / <ph id="2" equiv="INTERPOLATION_1" disp="{{ m.nombre_lecons }}"/></pc><pc id="3" equivStart="START_TAG_SPAN_2" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;jauge&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;"><pc id="4" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span [style.width.%]=&quot;pourcentage(m.lecons_terminees, m.nombre_lecons)&quot;&gt;" dispEnd="&lt;/span&gt;"></pc></pc></source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.ligneQuiz">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:131,136</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Quiz faits : <ph id="1" equiv="INTERPOLATION" disp="{{ m.quiz_faits }}"/> / <ph id="2" equiv="INTERPOLATION_1" disp="{{ m.nombre_quiz }}"/></pc><pc id="3" equivStart="START_TAG_SPAN_2" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;jauge&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;"><pc id="4" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span [style.width.%]=&quot;pourcentage(m.quiz_faits, m.nombre_quiz)&quot;&gt;" dispEnd="&lt;/span&gt;"></pc></pc></source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.chapitresMaitriseCoursRevoir">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:137,140</note>
+      </notes>
+      <segment>
+        <source> Chapitres : <ph id="0" equiv="INTERPOLATION" disp="{{ m.chapitres.maitrise }}"/> maîtrisé(s) · <ph id="1" equiv="INTERPOLATION_1" disp="{{ m.chapitres.en_cours }}"/> en cours · <ph id="2" equiv="INTERPOLATION_2" disp="{{ m.chapitres.a_revoir }}"/> à revoir · <ph id="3" equiv="INTERPOLATION_3" disp="{{ m.chapitres.non_commence }}"/> non commencé(s) </source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.aucuneMatiereDansParcours">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:143,148</note>
+      </notes>
+      <segment>
+        <source>Aucune matière dans votre parcours pour l&apos;instant.</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.evolutionNotes">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:149,151</note>
+      </notes>
+      <segment>
+        <source>Évolution de vos notes</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.refaitesQuizVoirIci">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:152,156</note>
+      </notes>
+      <segment>
+        <source> Refaites un quiz pour voir ici si votre note progresse entre le premier et le dernier essai. </source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.quizRefaitsPremierDernier">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:158,161</note>
+      </notes>
+      <segment>
+        <source>Quiz refaits : premier et dernier essai</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.quiz">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:161,162</note>
+      </notes>
+      <segment>
+        <source>Quiz</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.1erDernierEssai">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:162,163</note>
+      </notes>
+      <segment>
+        <source>1er → dernier essai</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.evolution">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:163,165</note>
+      </notes>
+      <segment>
+        <source>Évolution</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.essaisMeilleur">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:170,172</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;/exercices&apos;, e.exercice_id]&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ e.titre }}"/></pc><pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;detail&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="3" equiv="INTERPOLATION_1" disp="{{ e.essais }}"/> essais · meilleur : <ph id="4" equiv="INTERPOLATION_2" disp="{{ e.meilleur }}"/> %</pc></source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.chargement">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.html:183,186</note>
+      </notes>
+      <segment>
+        <source>Chargement…</source>
+      </segment>
+    </unit>
+    <unit id="mesStatistiques.cetteSemaine">
+      <notes>
+        <note category="location">src/app/features/statistiques/mes-statistiques.ts:41</note>
+      </notes>
+      <segment>
+        <source>Cette semaine</source>
       </segment>
     </unit>
   </file>

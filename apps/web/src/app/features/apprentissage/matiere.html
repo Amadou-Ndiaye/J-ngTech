@@ -1,5 +1,5 @@
 <section class="page">
-  <p><a routerLink="/catalogue">← Mes cours</a></p>
+  <p i18n="@@matiere.mesCours"><a routerLink="/catalogue">← Mes cours</a></p>
 
   @if (erreur(); as e) {
     <p class="alerte" role="alert">{{ e.message }}</p>
@@ -24,18 +24,18 @@
 
     @if (m.competences.length > 0) {
       <section class="carte" aria-labelledby="competences-visees">
-        <h2 id="competences-visees">Compétences visées</h2>
+        <h2 i18n="@@matiere.competencesVisees" id="competences-visees">Compétences visées</h2>
         <app-competences [competences]="m.competences" />
       </section>
     }
 
     @if (m.chapitres.length === 0) {
-      <p>Les chapitres de cette matière sont en préparation. Revenez bientôt.</p>
+      <p i18n="@@matiere.chapitresCetteMatiereSont">Les chapitres de cette matière sont en préparation. Revenez bientôt.</p>
     }
 
     @for (chapitre of m.chapitres; track chapitre.id; let numero = $index) {
       <section class="carte" [attr.aria-labelledby]="'chapitre-' + chapitre.id">
-        <h2 [id]="'chapitre-' + chapitre.id">
+        <h2 i18n="@@matiere.chapitre" [id]="'chapitre-' + chapitre.id">
           Chapitre {{ numero + 1 }} : {{ chapitre.titre }}
         </h2>
         <p>
@@ -51,7 +51,7 @@
         }
         @if (chapitre.objectifs.length > 0) {
           <div class="objectifs">
-            <p>À la fin de ce chapitre, vous saurez :</p>
+            <p i18n="@@matiere.finCeChapitreVous">À la fin de ce chapitre, vous saurez :</p>
             <ul>
               @for (objectif of chapitre.objectifs; track $index) {
                 <li>{{ objectif }}</li>
@@ -61,7 +61,7 @@
         }
 
         @if (chapitre.lecons.length > 0) {
-          <h3>Leçons</h3>
+          <h3 i18n="@@matiere.lecons">Leçons</h3>
           <ul class="liste-contenus">
             @for (lecon of chapitre.lecons; track lecon.id) {
               <li>
@@ -69,20 +69,20 @@
                   <a [routerLink]="['/lecons', lecon.id]">{{ lecon.titre }}</a>
                 } @else {
                   <span>🔒 {{ lecon.titre }}</span>
-                  <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                  <a i18n="@@matiere.premium" class="badge badge--premium" routerLink="/premium">Premium</a>
                 }
                 @if (lecon.video) {
-                  <span class="badge" title="Contient une vidéo">▶ Vidéo</span>
+                  <span i18n="@@matiere.video" class="badge" title="Contient une vidéo" i18n-title="@@matiere.contientVideo">▶ Vidéo</span>
                 }
                 @if (lecon.nombre_documents > 0) {
-                  <span class="badge" title="Documents PDF">
+                  <span class="badge" title="Documents PDF" i18n-title="@@matiere.documentsPdf">
                     PDF{{ lecon.nombre_documents > 1 ? ' ×' + lecon.nombre_documents : '' }}
                   </span>
                 }
                 @if (lecon.etat === 'terminee') {
-                  <span class="badge badge--maitrise">Terminée</span>
+                  <span i18n="@@matiere.terminee" class="badge badge--maitrise">Terminée</span>
                 } @else if (lecon.etat === 'commencee') {
-                  <span class="badge badge--en_cours">Commencée</span>
+                  <span i18n="@@matiere.commencee" class="badge badge--en_cours">Commencée</span>
                 }
                 @if (lecon.statut !== 'valide') {
                   <span class="badge">{{ libelleStatut(lecon.statut) }}</span>
@@ -93,7 +93,7 @@
         }
 
         @if (chapitre.exercices.length > 0) {
-          <h3>Exercices</h3>
+          <h3 i18n="@@matiere.exercices">Exercices</h3>
           <ul class="liste-contenus">
             @for (exercice of chapitre.exercices; track exercice.id) {
               <li>
@@ -101,10 +101,10 @@
                   <a [routerLink]="['/exercices', exercice.id]">{{ exercice.titre }}</a>
                 } @else {
                   <span>🔒 {{ exercice.titre }}</span>
-                  <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                  <a i18n="@@matiere.premium" class="badge badge--premium" routerLink="/premium">Premium</a>
                 }
                 @if (exercice.score !== null) {
-                  <span class="badge">Dernier score : {{ exercice.score }} %</span>
+                  <span i18n="@@matiere.dernierScore" class="badge">Dernier score : {{ exercice.score }} %</span>
                 }
                 @if (exercice.statut !== 'valide') {
                   <span class="badge">{{ libelleStatut(exercice.statut) }}</span>
@@ -118,9 +118,9 @@
 
     @if (m.sujets.length > 0) {
       <section class="carte" aria-labelledby="sujets-examen">
-        <h2 id="sujets-examen">S'entraîner au {{ m.examen }}</h2>
+        <h2 i18n="@@matiere.entrainer" id="sujets-examen">S'entraîner au {{ m.examen }}</h2>
         @if (!m.premium_actif) {
-          <p>
+          <p i18n="@@matiere.sujetsExamenAvecLeur">
             Des sujets d'examen avec leur corrigé, réservés aux abonnés Premium.
             <a routerLink="/premium">Découvrir le Premium</a>
           </p>
@@ -132,7 +132,7 @@
                 <a [routerLink]="['/sujets', sujet.id]">{{ sujet.titre }}</a>
               } @else {
                 <span>🔒 {{ sujet.titre }}</span>
-                <a class="badge badge--premium" routerLink="/premium">Premium</a>
+                <a i18n="@@matiere.premium" class="badge badge--premium" routerLink="/premium">Premium</a>
               }
               @if (sujet.duree_minutes) {
                 <span class="badge">{{ duree(sujet.duree_minutes) }}</span>
@@ -146,6 +146,6 @@
       </section>
     }
   } @else {
-    <p role="status">Chargement…</p>
+    <p i18n="@@matiere.chargement" role="status">Chargement…</p>
   }
 </section>

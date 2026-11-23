@@ -3,8 +3,8 @@
   <section class="bandeau" aria-labelledby="titre-cours">
     <div class="conteneur bandeau__grille">
       <div>
-        <nav class="ariane" aria-label="Fil d'Ariane">
-          <a routerLink="/cours">Catalogue</a>
+        <nav class="ariane" aria-label="Fil d'Ariane" i18n-aria-label="@@ficheCours.filAriane">
+          <a i18n="@@ficheCours.catalogue" routerLink="/cours">Catalogue</a>
           <span aria-hidden="true">›</span>
           <a [routerLink]="v.lienParcours">{{ v.cycle }}</a>
           <span aria-hidden="true">›</span>
@@ -18,13 +18,13 @@
         </p>
         <h1 id="titre-cours">{{ v.titre }}</h1>
         <p class="bandeau__texte">{{ v.resume }}</p>
-        <a class="lien-programme" [routerLink]="[]" fragment="programme">
+        <a i18n="@@ficheCours.voirProgramme" class="lien-programme" [routerLink]="[]" fragment="programme">
           Voir le programme <span aria-hidden="true">↓</span>
         </a>
       </div>
 
-      <aside class="acces" aria-label="Accès au cours">
-        <p class="acces__titre">{{ v.toutGratuit ? 'Entièrement gratuit' : 'Gratuit pour commencer' }}</p>
+      <aside class="acces" aria-label="Accès au cours" i18n-aria-label="@@ficheCours.accesCours">
+        <p class="acces__titre">@if (v.toutGratuit) {<ng-container i18n="@@ficheCours.entierementGratuit">Entièrement gratuit</ng-container>} @else {<ng-container i18n="@@ficheCours.gratuitCommencer">Gratuit pour commencer</ng-container>}</p>
         <p class="acces__detail">
           @if (v.toutGratuit) {
             Les {{ v.lecons }} leçons sont ouvertes avec un compte gratuit.
@@ -37,18 +37,18 @@
         </p>
         <a class="bouton bouton--grand" [routerLink]="action().lien">{{ action().texte }}</a>
         <ul class="acces__rassurance">
-          <li>Inscription avec votre téléphone ou votre e-mail</li>
-          <li>Exercices corrigés tout de suite</li>
+          <li i18n="@@ficheCours.inscriptionAvecTelephoneOu">Inscription avec votre téléphone ou votre e-mail</li>
+          <li i18n="@@ficheCours.exercicesCorrigesToutSuite">Exercices corrigés tout de suite</li>
         </ul>
       </aside>
     </div>
   </section>
 
   <!-- 2. Onglets ancrés -->
-  <nav class="onglets" aria-label="Sections du cours">
+  <nav class="onglets" aria-label="Sections du cours" i18n-aria-label="@@ficheCours.sectionsCours">
     <div class="conteneur">
-      <a [routerLink]="[]" fragment="programme">Programme</a>
-      <a [routerLink]="[]" fragment="questions">
+      <a i18n="@@ficheCours.programme" [routerLink]="[]" fragment="programme">Programme</a>
+      <a i18n="@@ficheCours.ongletQuestions" [routerLink]="[]" fragment="questions">
         Questions fréquentes
       </a>
     </div>
@@ -56,20 +56,20 @@
 
   <!-- 3. Programme : chapitres numérotés en accordéon -->
   <section id="programme" class="conteneur bloc" aria-labelledby="titre-programme">
-    <h2 id="titre-programme">Programme du cours</h2>
-    <p class="bloc__intro">
+    <h2 i18n="@@ficheCours.programmeCours" id="titre-programme">Programme du cours</h2>
+    <p i18n="@@ficheCours.cliquezChapitreVoirSes" class="bloc__intro">
       Cliquez sur un chapitre pour voir ses leçons et ses exercices.
       <span class="badge badge--gratuit">Gratuit</span> = ouvert avec un compte gratuit.
     </p>
     @if (v.competences.length > 0) {
-      <h3 class="sous-titre">Compétences visées</h3>
+      <h3 i18n="@@ficheCours.competencesVisees" class="sous-titre">Compétences visées</h3>
       <app-competences [competences]="v.competences" />
-      <h3 class="sous-titre">Chapitres</h3>
+      <h3 i18n="@@ficheCours.chapitres" class="sous-titre">Chapitres</h3>
     }
     <div class="chapitres">
       @for (chapitre of v.chapitres; track chapitre.numero; let premier = $first) {
         <details class="chapitre" [open]="premier">
-          <summary>
+          <summary i18n="@@ficheCours.chapitre">
             <span class="chapitre__numero" aria-hidden="true">{{ chapitre.numero }}</span>
             <span class="chapitre__titre">
               <span class="visuellement-cache">Chapitre {{ chapitre.numero }} :</span>
@@ -79,7 +79,7 @@
           </summary>
           @if (chapitre.objectifs.length > 0) {
             <div class="objectifs">
-              <p>À la fin de ce chapitre, vous saurez :</p>
+              <p i18n="@@ficheCours.finCeChapitreVous">À la fin de ce chapitre, vous saurez :</p>
               <ul>
                 @for (objectif of chapitre.objectifs; track $index) {
                   <li>{{ objectif }}</li>
@@ -93,7 +93,7 @@
                 <span class="elements__type">{{ el.type }}</span>
                 <span class="elements__titre">{{ el.titre }}</span>
                 <span class="badge" [class.badge--gratuit]="el.gratuit">
-                  {{ el.gratuit ? 'Gratuit' : 'Premium' }}
+                  @if (el.gratuit) {<ng-container i18n="@@ficheCours.gratuit">Gratuit</ng-container>} @else {<ng-container i18n="@@ficheCours.premium">Premium</ng-container>}
                 </span>
               </li>
             }
@@ -105,33 +105,33 @@
 
   <!-- 4. Questions fréquentes -->
   <section id="questions" class="conteneur bloc" aria-labelledby="titre-questions">
-    <h2 id="titre-questions">Questions fréquentes</h2>
+    <h2 i18n="@@ficheCours.questionsFrequentes" id="titre-questions">Questions fréquentes</h2>
     <div class="faq">
       <details>
-        <summary>Faut-il payer pour commencer&nbsp;?</summary>
-        <p>
+        <summary i18n="@@ficheCours.fautIlPayerCommencer">Faut-il payer pour commencer&nbsp;?</summary>
+        <p i18n="@@ficheCours.nonAvecCompteGratuit">
           Non. Avec un compte gratuit, les {{ v.limite }} premières leçons de chaque chapitre et une
           partie des exercices sont ouvertes, avec votre note tout de suite.
         </p>
       </details>
       <details>
-        <summary>Que débloque Premium&nbsp;?</summary>
-        <p>Toutes les leçons et tous les exercices, avec les corrigés détaillés de chaque question.</p>
+        <summary i18n="@@ficheCours.debloquePremiumNbsp">Que débloque Premium&nbsp;?</summary>
+        <p i18n="@@ficheCours.toutesLeconsTousExercices">Toutes les leçons et tous les exercices, avec les corrigés détaillés de chaque question.</p>
       </details>
       <details>
-        <summary>Comment passer au Premium&nbsp;?</summary>
-        <p>
+        <summary i18n="@@ficheCours.commentPasserPremiumNbsp">Comment passer au Premium&nbsp;?</summary>
+        <p i18n="@@ficheCours.paiementSeFaitMobile">
           Le paiement se fait par mobile money (Wave, Orange Money…). Une fois le paiement reçu,
           l'équipe JàngTech active votre Premium. Les tarifs seront bientôt affichés.
         </p>
       </details>
       <details>
-        <summary>Puis-je suivre ce cours sur mon téléphone&nbsp;?</summary>
-        <p>Oui. JàngTech est pensé d'abord pour le téléphone, et fonctionne aussi sur ordinateur.</p>
+        <summary i18n="@@ficheCours.puisJeSuivreCe">Puis-je suivre ce cours sur mon téléphone&nbsp;?</summary>
+        <p i18n="@@ficheCours.ouiJangtechEstPense">Oui. JàngTech est pensé d'abord pour le téléphone, et fonctionne aussi sur ordinateur.</p>
       </details>
       <details>
-        <summary>J'ai une autre question</summary>
-        <p>
+        <summary i18n="@@ficheCours.jAiAutreQuestion">J'ai une autre question</summary>
+        <p i18n="@@ficheCours.ecrivezNousWhatsappNouvel">
           <a [href]="contact.whatsappLien" target="_blank" rel="noopener">
             Écrivez-nous sur WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span>
           </a>
@@ -143,25 +143,25 @@
 
   <!-- 5. Rappel final -->
   <section class="conteneur appel-final" aria-labelledby="titre-rappel">
-    <h2 id="titre-rappel">Prêt à commencer {{ v.titre }} {{ v.niveau }}&nbsp;?</h2>
-    <p>{{ v.resume }}. Commencez gratuitement, à votre rythme.</p>
+    <h2 i18n="@@ficheCours.pretCommencerNbsp" id="titre-rappel">Prêt à commencer {{ v.titre }} {{ v.niveau }}&nbsp;?</h2>
+    <p i18n="@@ficheCours.commencezGratuitementRythme">{{ v.resume }}. Commencez gratuitement, à votre rythme.</p>
     <a class="bouton bouton--grand" [routerLink]="action().lien">{{ action().texte }}</a>
   </section>
 } @else if (introuvable()) {
   <section class="page">
-    <h1>Ce cours est introuvable</h1>
-    <p>Il n'existe pas, ou il n'a pas encore de leçon publiée.</p>
-    <a class="bouton" routerLink="/cours">Voir le catalogue</a>
+    <h1 i18n="@@ficheCours.ceCoursEstIntrouvable">Ce cours est introuvable</h1>
+    <p i18n="@@ficheCours.ilNExistePas">Il n'existe pas, ou il n'a pas encore de leçon publiée.</p>
+    <a i18n="@@ficheCours.voirCatalogue" class="bouton" routerLink="/cours">Voir le catalogue</a>
   </section>
 } @else if (fiche.error()) {
   <section class="page">
-    <h1>Fiche du cours</h1>
-    <p class="alerte" role="alert">
+    <h1 i18n="@@ficheCours.ficheCours">Fiche du cours</h1>
+    <p i18n="@@ficheCours.coursNPasPu" class="alerte" role="alert">
       Le cours n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.
     </p>
   </section>
 } @else {
   <section class="page">
-    <p role="status">Chargement du cours…</p>
+    <p i18n="@@ficheCours.chargementCours" role="status">Chargement du cours…</p>
   </section>
 }

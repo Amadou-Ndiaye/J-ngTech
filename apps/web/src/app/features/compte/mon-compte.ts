@@ -82,7 +82,7 @@ export class MonCompte {
   protected messageErreurMotDePasse(): string | null {
     const controle = this.formulaireSuppression.controls.password;
     if (controle.invalid && controle.touched) {
-      return 'Saisissez votre mot de passe pour confirmer.';
+      return $localize`:@@monCompte.motDePasseManquant:Saisissez votre mot de passe pour confirmer.`;
     }
     return this.erreurs().champs['password'] ?? null;
   }

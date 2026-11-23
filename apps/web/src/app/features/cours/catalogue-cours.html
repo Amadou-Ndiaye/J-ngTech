@@ -1,8 +1,8 @@
 <!-- 1. Bandeau vert -->
 <section class="bandeau" aria-labelledby="titre-catalogue">
   <div class="conteneur">
-    <p class="bandeau__surtitre">Catalogue</p>
-    <h1 id="titre-catalogue">Tous nos cours</h1>
+    <p i18n="@@catalogueCours.catalogue" class="bandeau__surtitre">Catalogue</p>
+    <h1 i18n="@@catalogueCours.tousNosCours" id="titre-catalogue">Tous nos cours</h1>
     <p class="bandeau__texte">
       @if (catalogue.hasValue()) {
         {{ total() }} cours disponibles, du collège à l'université.
@@ -12,12 +12,12 @@
     <div class="bandeau__actions">
       @if (auth.utilisateur()) {
         <a class="bouton bouton--grand" [routerLink]="auth.pageDArrivee()">
-          {{ auth.estAdmin() ? 'Mon tableau de bord' : 'Mes cours' }}
+          @if (auth.estAdmin()) {<ng-container i18n="@@catalogueCours.monTableauBord">Mon tableau de bord</ng-container>} @else {<ng-container i18n="@@catalogueCours.mesCours">Mes cours</ng-container>}
         </a>
       } @else {
-        <a class="bouton bouton--grand" routerLink="/inscription">Commencer gratuitement</a>
+        <a i18n="@@catalogueCours.commencerGratuitement" class="bouton bouton--grand" routerLink="/inscription">Commencer gratuitement</a>
       }
-      <a
+      <a i18n="@@catalogueCours.parlerConseillerWhatsappNouvel"
         class="bouton bouton--grand bouton--contour-clair"
         [href]="contact.whatsappLien"
         target="_blank"
@@ -31,29 +31,29 @@
 </section>
 
 <!-- 2. Points forts -->
-<ul class="conteneur points-forts" aria-label="Points forts">
-  <li><strong>Gratuit pour commencer</strong> Les premières leçons de chaque chapitre</li>
-  <li><strong>Exercices corrigés</strong> Votre note tout de suite</li>
-  <li><strong>Sur votre téléphone</strong> Partout, à votre rythme</li>
+<ul class="conteneur points-forts" aria-label="Points forts" i18n-aria-label="@@catalogueCours.pointsForts">
+  <li i18n="@@catalogueCours.gratuitCommencerPremieresLecons"><strong>Gratuit pour commencer</strong> Les premières leçons de chaque chapitre</li>
+  <li i18n="@@catalogueCours.exercicesCorrigesNoteTout"><strong>Exercices corrigés</strong> Votre note tout de suite</li>
+  <li i18n="@@catalogueCours.telephonePartoutRythme"><strong>Sur votre téléphone</strong> Partout, à votre rythme</li>
 </ul>
 
 <!-- 3. Filtres et résultats -->
 <section id="resultats" class="conteneur resultats" aria-labelledby="titre-resultats">
-  <h2 id="titre-resultats" class="visuellement-cache">Liste des cours</h2>
+  <h2 i18n="@@catalogueCours.listeCours" id="titre-resultats" class="visuellement-cache">Liste des cours</h2>
 
   <form class="recherche champ" role="search" (submit)="$event.preventDefault()">
-    <label for="recherche-cours">Rechercher un cours</label>
+    <label i18n="@@catalogueCours.rechercherCours" for="recherche-cours">Rechercher un cours</label>
     <input
       id="recherche-cours"
       type="search"
-      placeholder="Matière, classe, série…"
+      placeholder="Matière, classe, série…" i18n-placeholder="@@catalogueCours.matiereClasseSerie"
       autocomplete="off"
       [formControl]="recherche"
     />
   </form>
 
-  <div class="onglets" role="group" aria-label="Accès">
-    <a
+  <div class="onglets" role="group" aria-label="Accès" i18n-aria-label="@@catalogueCours.acces">
+    <a i18n="@@catalogueCours.tousCours"
       routerLink="/cours"
       [queryParams]="{ acces: null, page: null }"
       queryParamsHandling="merge"
@@ -62,7 +62,7 @@
     >
       Tous les cours <span class="compteur">{{ compteurs().tous }}</span>
     </a>
-    <a
+    <a i18n="@@catalogueCours.avecContenuPremium"
       routerLink="/cours"
       [queryParams]="{ acces: 'premium', page: null }"
       queryParamsHandling="merge"
@@ -73,8 +73,8 @@
     </a>
   </div>
 
-  <nav class="filtres" aria-label="Filtrer par niveau">
-    <a
+  <nav class="filtres" aria-label="Filtrer par niveau" i18n-aria-label="@@catalogueCours.filtrerNiveau">
+    <a i18n="@@catalogueCours.tousNiveaux"
       routerLink="/cours"
       [queryParams]="{ cycle: null, matiere: null, page: null }"
       queryParamsHandling="merge"
@@ -97,8 +97,8 @@
   </nav>
 
   @if (matieres().length > 1) {
-    <nav class="filtres filtres--matieres" aria-label="Filtrer par matière">
-      <a
+    <nav class="filtres filtres--matieres" aria-label="Filtrer par matière" i18n-aria-label="@@catalogueCours.filtrerMatiere">
+      <a i18n="@@catalogueCours.toutesMatieres"
         routerLink="/cours"
         [queryParams]="{ matiere: null, page: null }"
         queryParamsHandling="merge"
@@ -122,9 +122,9 @@
   }
 
   @if (catalogue.isLoading() && !catalogue.hasValue()) {
-    <p class="etat" role="status">Chargement des cours…</p>
+    <p i18n="@@catalogueCours.chargementCours" class="etat" role="status">Chargement des cours…</p>
   } @else if (catalogue.error()) {
-    <p class="alerte" role="alert">
+    <p i18n="@@catalogueCours.catalogueNPasPu" class="alerte" role="alert">
       Le catalogue n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.
     </p>
   } @else {
@@ -139,9 +139,9 @@
       <app-pagination [page]="pageActive()" [pages]="pages()" ancre="resultats" />
     } @else {
       <div class="vide">
-        <p>Aucun cours ne correspond à votre recherche.</p>
+        <p i18n="@@catalogueCours.aucunCoursNeCorrespond">Aucun cours ne correspond à votre recherche.</p>
         @if (filtreActif()) {
-          <a class="bouton bouton--secondaire" routerLink="/cours" fragment="resultats">
+          <a i18n="@@catalogueCours.effacerFiltres" class="bouton bouton--secondaire" routerLink="/cours" fragment="resultats">
             Effacer les filtres
           </a>
         }
@@ -152,12 +152,12 @@
 
 <!-- 4. Appel final -->
 <section class="conteneur appel-final" aria-labelledby="titre-aide">
-  <h2 id="titre-aide">Vous ne savez pas par où commencer&nbsp;?</h2>
-  <p>
+  <h2 i18n="@@catalogueCours.vousNeSavezPas" id="titre-aide">Vous ne savez pas par où commencer&nbsp;?</h2>
+  <p i18n="@@catalogueCours.ecrivezNousWhatsappNous">
     Écrivez-nous sur WhatsApp : nous vous aidons à choisir les
     cours adaptés à votre classe.
   </p>
-  <a class="bouton bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
+  <a i18n="@@catalogueCours.ecrireWhatsappNouvelOnglet" class="bouton bouton--grand" [href]="contact.whatsappLien" target="_blank" rel="noopener">
     Écrire sur WhatsApp
     <span class="visuellement-cache">(nouvel onglet)</span>
   </a>

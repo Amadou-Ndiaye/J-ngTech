@@ -1,11 +1,11 @@
 <section class="page">
-  <h1>Mon compte</h1>
+  <h1 i18n="@@monCompte.monCompte">Mon compte</h1>
 
   <!-- Toujours présent (même vide) : les lecteurs d'écran annoncent le message qui y apparaît. -->
   <p role="status" [class.succes]="!!confirmation()">{{ confirmation() }}</p>
 
   @if (utilisateur(); as moi) {
-    <h2>Mes informations</h2>
+    <h2 i18n="@@monCompte.mesInformations">Mes informations</h2>
     @if (edition() === 'informations') {
       <app-mes-informations
         (enregistre)="terminer('Vos informations ont été enregistrées.')"
@@ -13,66 +13,66 @@
       />
     } @else {
     <dl class="infos">
-      <dt>Nom</dt>
+      <dt i18n="@@monCompte.nom">Nom</dt>
       <dd>{{ moi.prenom }} {{ moi.nom }}</dd>
       @if (moi.telephone) {
-        <dt>Téléphone</dt>
+        <dt i18n="@@monCompte.telephone">Téléphone</dt>
         <dd>{{ numeroLisible(moi.telephone) }}</dd>
       }
       @if (moi.email) {
-        <dt>Adresse e-mail</dt>
+        <dt i18n="@@monCompte.adresseEMail">Adresse e-mail</dt>
         <dd>{{ moi.email }}</dd>
       }
-      <dt>Statut</dt>
-      <dd>{{ moi.est_mineur ? 'Mineur' : 'Majeur' }}</dd>
+      <dt i18n="@@monCompte.statut">Statut</dt>
+      <dd>@if (moi.est_mineur) {<ng-container i18n="@@monCompte.mineur">Mineur</ng-container>} @else {<ng-container i18n="@@monCompte.majeur">Majeur</ng-container>}</dd>
       @if (moi.telephone_parent) {
-        <dt>Téléphone du parent ou tuteur</dt>
+        <dt i18n="@@monCompte.telephoneParentOuTuteur">Téléphone du parent ou tuteur</dt>
         <dd>{{ numeroLisible(moi.telephone_parent) }}</dd>
       }
-      <dt>Abonnement</dt>
+      <dt i18n="@@monCompte.abonnement">Abonnement</dt>
       <dd>
         @if (moi.premium_jusqu_au) {
           Premium jusqu'au {{ moi.premium_jusqu_au.split('-').reverse().join('/') }}
         } @else {
-          Gratuit · <a routerLink="/premium">Découvrir le Premium</a>
+          Gratuit · <a i18n="@@monCompte.decouvrirPremium" routerLink="/premium">Découvrir le Premium</a>
         }
       </dd>
     </dl>
     <p class="actions">
-      <button class="bouton bouton--secondaire" type="button" (click)="ouvrir('informations')">
+      <button i18n="@@monCompte.modifierMesInformations" class="bouton bouton--secondaire" type="button" (click)="ouvrir('informations')">
         Modifier mes informations
       </button>
-      <a routerLink="/mon-parcours">Modifier mon parcours</a>
+      <a i18n="@@monCompte.modifierMonParcours" routerLink="/mon-parcours">Modifier mon parcours</a>
     </p>
     }
 
-    <h2>Mot de passe</h2>
+    <h2 i18n="@@monCompte.motPasse">Mot de passe</h2>
     @if (edition() === 'mot-de-passe') {
       <app-mon-mot-de-passe
         (enregistre)="terminer('Votre mot de passe a été changé.')"
         (annule)="terminer(null)"
       />
     } @else {
-      <button class="bouton bouton--secondaire" type="button" (click)="ouvrir('mot-de-passe')">
+      <button i18n="@@monCompte.changerMonMotPasse" class="bouton bouton--secondaire" type="button" (click)="ouvrir('mot-de-passe')">
         Changer mon mot de passe
       </button>
     }
   }
 
-  <h2>Session</h2>
+  <h2 i18n="@@monCompte.session">Session</h2>
 
-  <button class="bouton bouton--secondaire" type="button" (click)="seDeconnecter()">
+  <button i18n="@@monCompte.seDeconnecter" class="bouton bouton--secondaire" type="button" (click)="seDeconnecter()">
     Se déconnecter
   </button>
 
-  <h2>Supprimer mon compte</h2>
-  <p>
+  <h2 i18n="@@monCompte.supprimerMonCompte">Supprimer mon compte</h2>
+  <p i18n="@@monCompte.suppressionEstDefinitiveCompte">
     La suppression est <strong>définitive</strong> : votre compte et vos données personnelles seront
     effacés.
   </p>
 
   @if (!suppressionDemandee()) {
-    <button class="bouton bouton--danger" type="button" (click)="demanderSuppression()">
+    <button i18n="@@monCompte.boutonSupprimer" class="bouton bouton--danger" type="button" (click)="demanderSuppression()">
       Supprimer mon compte
     </button>
   } @else {
@@ -87,7 +87,7 @@
       novalidate
     >
       <div class="champ">
-        <label for="password-suppression">Saisissez votre mot de passe pour confirmer</label>
+        <label i18n="@@monCompte.saisissezMotPasseConfirmer" for="password-suppression">Saisissez votre mot de passe pour confirmer</label>
         <input
           id="password-suppression"
           type="password"
@@ -100,9 +100,9 @@
       </div>
 
       <button class="bouton bouton--danger" type="submit" [disabled]="envoiEnCours()">
-        {{ envoiEnCours() ? 'Suppression…' : 'Confirmer la suppression définitive' }}
+        @if (envoiEnCours()) {<ng-container i18n="@@monCompte.suppression">Suppression…</ng-container>} @else {<ng-container i18n="@@monCompte.confirmerSuppressionDefinitive">Confirmer la suppression définitive</ng-container>}
       </button>
-      <button class="bouton bouton--secondaire" type="button" (click)="annulerSuppression()">
+      <button i18n="@@monCompte.annuler" class="bouton bouton--secondaire" type="button" (click)="annulerSuppression()">
         Annuler
       </button>
     </form>

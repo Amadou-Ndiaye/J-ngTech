@@ -43,9 +43,9 @@ export interface Etablissement {
 /** Titres des groupes d'établissements, dans l'ordre d'affichage. */
 export const CATEGORIES_ETABLISSEMENT: readonly { code: CategorieEtablissement; titre: string }[] =
   [
-    { code: 'universite', titre: 'Universités' },
-    { code: 'ecole', titre: 'Écoles supérieures' },
-    { code: 'institut', titre: 'Instituts de formation' },
+    { code: 'universite', titre: $localize`:@@parcours.universites:Universités` },
+    { code: 'ecole', titre: $localize`:@@parcours.ecolesSuperieures:Écoles supérieures` },
+    { code: 'institut', titre: $localize`:@@parcours.institutsFormation:Instituts de formation` },
   ];
 
 export interface Filiere {
@@ -170,7 +170,7 @@ export function resumerParcours(parcours: Parcours): string {
     morceaux.push(
       parcours.filiere
         ? `${parcours.filiere.libelle} (${nomCourt(parcours.filiere.etablissement)})`
-        : 'Contenus généraux',
+        : $localize`:@@parcours.contenusGeneraux:Contenus généraux`,
     );
   }
   if (parcours.semestre) {

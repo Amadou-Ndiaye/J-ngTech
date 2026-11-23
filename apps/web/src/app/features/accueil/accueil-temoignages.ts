@@ -22,8 +22,10 @@ export interface Temoignage {
     @if (temoignages().length > 0) {
       <section class="section conteneur" aria-labelledby="titre-temoignages">
         <header class="section__tete">
-          <p class="surtitre">Témoignages</p>
-          <h2 id="titre-temoignages">Ils révisent avec JàngTech</h2>
+          <p i18n="@@accueilTemoignages.temoignages" class="surtitre">Témoignages</p>
+          <h2 i18n="@@accueilTemoignages.ilsRevisentAvecJangtech" id="titre-temoignages">
+            Ils révisent avec JàngTech
+          </h2>
         </header>
         <ul class="temoignages">
           @for (t of temoignages(); track t.id) {

@@ -12,10 +12,15 @@ ajouter une langue plus tard.
 - Langue source déclarée dans `apps/web/angular.json` : `"i18n": { "sourceLocale": "fr" }`.
 - Extraction des textes : `pnpm --filter @minka/web i18n:extraire`. Elle produit
   `apps/web/src/locale/messages.xlf` (format XLIFF 2.0, lisible par les outils de traduction).
-- Textes déjà marqués : le cadre présent sur toutes les pages (lien d'évitement, menu,
-  boutons de compte, pied de page, slogan) et les titres des onglets.
+- Textes marqués (716 au 23/11/2026) : toutes les pages publiques et toutes les pages de
+  l'élève — cadre commun, titres des onglets, gabarits, libellés d'accessibilité, messages
+  des formulaires et textes écrits dans le code (listes, avantages Premium, conseils…).
+- Pluriels écrits avec la syntaxe ICU (`{n, plural, one {…} other {…}}`) là où le nombre
+  change la phrase, pour que chaque langue applique ses propres règles.
+- Libellés d'accessibilité avec une partie variable (« Avancement en Mathématiques ») :
+  regroupés dans `apps/web/src/app/core/i18n/libelles.ts`, avec `$localize`.
 - Essai réalisé le 23/11/2026 avec une langue fictive (« [WO] … ») : la version « wo » se
-  construit, avec `lang="wo"` et les textes remplacés ; la version française est inchangée.
+  construit, avec `lang="wo"` et les 716 textes remplacés ; la version française est inchangée.
   L'essai a été retiré : aucune traduction n'est inventée.
 
 ## Règle pour tout nouveau texte
@@ -30,7 +35,14 @@ ajouter une langue plus tard.
    texte réutilisé garde le même identifiant et exactement le même contenu.
 5. Relancer `i18n:extraire` et enregistrer `messages.xlf` avec la modification.
 
-Les autres pages seront marquées progressivement, en suivant cette règle.
+## Ce qui n'est volontairement pas marqué
+
+- L'**administration** (`features/admin`) : elle sert seulement à l'équipe JàngTech et reste
+  en français.
+- La fonction `pluriel()` de `features/cours/cours.ts` (ajout d'un « s ») sert encore pour
+  quelques résumés (« 3 chapitres · 12 leçons »). Elle suit la règle française : à remplacer
+  par des pluriels ICU au moment d'ajouter une langue.
+- Les textes que le code compare à des données reçues de l'API.
 
 ## Ce qui ne se traduit pas ici
 

@@ -2,8 +2,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { pluriel } from '../cours/cours';
 import { MatiereCatalogue } from './parcours';
+import { LIBELLES } from '../../core/i18n/libelles';
 
 /**
  * Carte d'un cours dans l'espace de l'élève : image, accès, ressources,
@@ -20,7 +20,7 @@ import { MatiereCatalogue } from './parcours';
         <img [ngSrc]="image()" width="400" height="220" alt="" />
         <span class="acces" [class.acces--premium]="acces() !== 'Gratuit'">{{ acces() }}</span>
         @if (c.nouveau) {
-          <span class="nouveau">Nouveau</span>
+          <span i18n="@@carteMonCours.nouveau" class="nouveau">Nouveau</span>
         }
       </div>
       <div class="corps">
@@ -30,15 +30,29 @@ import { MatiereCatalogue } from './parcours';
         <h3>{{ c.libelle }}</h3>
 
         @if (c.nombre_lecons === 0) {
-          <p class="vide">Contenus en préparation</p>
+          <p i18n="@@carteMonCours.contenusPreparation" class="vide">Contenus en préparation</p>
         } @else {
-          <ul class="infos" aria-label="Ressources du cours">
-            <li>{{ pluriel(c.nombre_lecons, 'leçon') }}</li>
+          <ul
+            class="infos"
+            aria-label="Ressources du cours"
+            i18n-aria-label="@@carteMonCours.ressourcesCours"
+          >
+            <li i18n="@@carteMonCours.lecons">
+              {c.nombre_lecons, plural,
+                one {{{ c.nombre_lecons }} leçon}
+                other {{{ c.nombre_lecons }} leçons}
+              }
+            </li>
             @if (c.nombre_videos > 0) {
-              <li>{{ pluriel(c.nombre_videos, 'vidéo') }}</li>
+              <li i18n="@@carteMonCours.videos">
+                {c.nombre_videos, plural,
+                  one {{{ c.nombre_videos }} vidéo}
+                  other {{{ c.nombre_videos }} vidéos}
+                }
+              </li>
             }
             @if (c.nombre_documents > 0) {
-              <li>{{ c.nombre_documents }} PDF</li>
+              <li i18n="@@carteMonCours.pdf">{{ c.nombre_documents }} PDF</li>
             }
           </ul>
 
@@ -46,14 +60,21 @@ import { MatiereCatalogue } from './parcours';
             <progress
               [value]="c.lecons_terminees"
               [max]="c.nombre_lecons"
-              [attr.aria-label]="'Avancement en ' + c.libelle"
+              [attr.aria-label]="libelle.avancement(c.libelle)"
             ></progress>
-            <span>{{ c.lecons_terminees }} / {{ c.nombre_lecons }} terminée(s)</span>
+            <span i18n="@@carteMonCours.terminee"
+              >{{ c.lecons_terminees }} / {{ c.nombre_lecons }} terminée(s)</span
+            >
           </div>
 
           @if (c.lecons_premium > 0) {
-            <p class="premium">
-              🔒 {{ pluriel(c.lecons_premium, 'leçon') }} Premium ·
+            <p class="premium" i18n="@@carteMonCours.leconsPremium">
+              🔒
+              {c.lecons_premium, plural,
+                one {{{ c.lecons_premium }} leçon Premium}
+                other {{{ c.lecons_premium }} leçons Premium}
+              }
+              ·
               <a routerLink="/premium">Découvrir</a>
             </p>
           }
@@ -62,14 +83,26 @@ import { MatiereCatalogue } from './parcours';
         <div class="action">
           @if (c.suite; as suite) {
             <a class="bouton" [routerLink]="['/lecons', suite.lecon_id]">
-              {{ suite.type === 'commencer' ? 'Commencer' : 'Continuer le cours' }}
+              @if (suite.type === 'commencer') {
+                <ng-container i18n="@@carteMonCours.commencer">Commencer</ng-container>
+              } @else {
+                <ng-container i18n="@@carteMonCours.continuerCours"
+                  >Continuer le cours</ng-container
+                >
+              }
             </a>
           } @else {
-            <a class="bouton bouton--secondaire" [routerLink]="['/matieres', c.id]">
+            <a
+              i18n="@@carteMonCours.voirCours"
+              class="bouton bouton--secondaire"
+              [routerLink]="['/matieres', c.id]"
+            >
               Voir le cours
             </a>
           }
-          <a class="plan" [routerLink]="['/matieres', c.id]">Plan et exercices</a>
+          <a i18n="@@carteMonCours.planExercices" class="plan" [routerLink]="['/matieres', c.id]"
+            >Plan et exercices</a
+          >
         </div>
       </div>
     </article>
@@ -214,6 +247,7 @@ import { MatiereCatalogue } from './parcours';
   `,
 })
 export class CarteMonCours {
+  protected readonly libelle = LIBELLES;
   readonly cours = input.required<MatiereCatalogue>();
   readonly image = input.required<string>();
   /** Précision sous l'image : série, filière, crédits. */
@@ -221,13 +255,13 @@ export class CarteMonCours {
   /** L'élève a le Premium (tout est ouvert). */
   readonly premiumActif = input(false);
 
-  protected readonly pluriel = pluriel;
-
   /** Badge : « Premium » si l'élève l'a, sinon « Gratuit » ou « Gratuit + Premium ». */
   protected readonly acces = computed(() => {
     if (this.premiumActif()) {
-      return 'Premium';
+      return $localize`:@@carteMonCours.premium:Premium`;
     }
-    return this.cours().lecons_premium > 0 ? 'Gratuit + Premium' : 'Gratuit';
+    return this.cours().lecons_premium > 0
+      ? 'Gratuit + Premium'
+      : $localize`:@@carteMonCours.gratuit:Gratuit`;
   });
 }

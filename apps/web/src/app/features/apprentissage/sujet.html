@@ -1,10 +1,10 @@
 <article class="page">
   @if (erreur(); as e) {
-    <p><a routerLink="/catalogue">← Mes cours</a></p>
+    <p i18n="@@sujet.mesCours"><a routerLink="/catalogue">← Mes cours</a></p>
     @if (e.premium) {
-      <h1>Sujet réservé au Premium</h1>
+      <h1 i18n="@@sujet.sujetReservePremium">Sujet réservé au Premium</h1>
       <p>{{ e.message }}</p>
-      <a class="bouton" routerLink="/premium">Découvrir le Premium</a>
+      <a i18n="@@sujet.decouvrirPremium" class="bouton" routerLink="/premium">Découvrir le Premium</a>
     } @else {
       <p class="alerte" role="alert">{{ e.message }}</p>
     }
@@ -14,23 +14,23 @@
         ← {{ s.matiere.libelle }} ({{ s.matiere.niveau }})
       </a>
     </p>
-    <p class="aide">Entraînement au {{ s.examen }}</p>
+    <p i18n="@@sujet.entrainement" class="aide">Entraînement au {{ s.examen }}</p>
     <h1>{{ s.titre }}</h1>
     @if (s.duree_minutes) {
-      <p><span class="badge">Durée : {{ duree(s.duree_minutes) }}</span></p>
+      <p i18n="@@sujet.duree"><span class="badge">Durée : {{ duree(s.duree_minutes) }}</span></p>
     }
 
     <app-statut-contenu [statut]="s.statut" [source]="s.source" />
 
     <section aria-labelledby="enonce">
-      <h2 id="enonce">Énoncé</h2>
+      <h2 i18n="@@sujet.enonce" id="enonce">Énoncé</h2>
       @if (s.enonce) {
         <app-contenu-riche [texte]="s.enonce" />
       }
       @if (s.enonce_pdf; as pdf) {
         <div class="pdf">
           <app-carte-pdf
-            [document]="{ id: s.id, titre: 'Énoncé : ' + s.titre, taille: pdf.taille }"
+            [document]="{ id: s.id, titre: titreEnonce(s.titre), taille: pdf.taille }"
             [lien]="'/api/sujets/' + s.id + '/pdf/enonce'"
           />
         </div>
@@ -39,10 +39,18 @@
 
     @if (s.corrige || s.corrige_pdf) {
       <section class="corrige" aria-labelledby="corrige">
-        <h2 id="corrige">Corrigé</h2>
+        <h2 i18n="@@sujet.corrige" id="corrige">Corrigé</h2>
         <p class="aide">
-          Traitez d'abord le sujet seul{{ s.duree_minutes ? ', en ' + duree(s.duree_minutes) : '' }},
-          puis comparez avec le corrigé.
+          @if (s.duree_minutes) {
+            <ng-container i18n="@@sujet.conseilAvecDuree"
+              >Traitez d'abord le sujet seul, en {{ duree(s.duree_minutes) }}, puis comparez avec le
+              corrigé.</ng-container
+            >
+          } @else {
+            <ng-container i18n="@@sujet.conseil"
+              >Traitez d'abord le sujet seul, puis comparez avec le corrigé.</ng-container
+            >
+          }
         </p>
         <button
           class="bouton bouton--secondaire"
@@ -51,7 +59,7 @@
           [attr.aria-expanded]="corrigeVisible()"
           (click)="basculerCorrige()"
         >
-          {{ corrigeVisible() ? 'Masquer le corrigé' : 'Voir le corrigé' }}
+          @if (corrigeVisible()) {<ng-container i18n="@@sujet.masquerCorrige">Masquer le corrigé</ng-container>} @else {<ng-container i18n="@@sujet.voirCorrige">Voir le corrigé</ng-container>}
         </button>
         <div id="contenu-corrige" [hidden]="!corrigeVisible()">
           @if (corrigeVisible()) {
@@ -61,7 +69,7 @@
             @if (s.corrige_pdf; as pdf) {
               <div class="pdf">
                 <app-carte-pdf
-                  [document]="{ id: s.id, titre: 'Corrigé : ' + s.titre, taille: pdf.taille }"
+                  [document]="{ id: s.id, titre: titreCorrige(s.titre), taille: pdf.taille }"
                   [lien]="'/api/sujets/' + s.id + '/pdf/corrige'"
                 />
               </div>
@@ -70,13 +78,13 @@
         </div>
       </section>
     } @else {
-      <p class="aide">Le corrigé de ce sujet n'est pas encore disponible.</p>
+      <p i18n="@@sujet.corrigeCeSujetN" class="aide">Le corrigé de ce sujet n'est pas encore disponible.</p>
     }
 
-    <p>
+    <p i18n="@@sujet.retourSujetsMatiere">
       <a [routerLink]="['/matieres', s.matiere.programme_id]">← Retour aux sujets de la matière</a>
     </p>
   } @else {
-    <p role="status">Chargement…</p>
+    <p i18n="@@sujet.chargement" role="status">Chargement…</p>
   }
 </article>

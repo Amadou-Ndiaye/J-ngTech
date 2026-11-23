@@ -20,9 +20,9 @@ export interface CoursPublic {
 
 /** Les trois cycles, dans l'ordre d'affichage. */
 export const CYCLES: readonly { code: CodeCycle; nom: string }[] = [
-  { code: 'moyen', nom: 'Collège' },
-  { code: 'secondaire', nom: 'Lycée' },
-  { code: 'superieur', nom: 'Université' },
+  { code: 'moyen', nom: $localize`:@@cours.college:Collège` },
+  { code: 'secondaire', nom: $localize`:@@cours.lycee:Lycée` },
+  { code: 'superieur', nom: $localize`:@@cours.universite:Université` },
 ];
 
 const NOMS_CYCLES = Object.fromEntries(CYCLES.map((c) => [c.code, c.nom])) as Record<
@@ -76,7 +76,7 @@ export function versCarte(c: CoursPublic): CarteCoursVue {
       acces === 'premium'
         ? `${leconsGratuites(gratuites ?? 0)} sur ${c.lecons}`
         : acces === 'gratuit'
-          ? 'Toutes les leçons sont gratuites'
+          ? $localize`:@@cours.toutesLeconsSontGratuites:Toutes les leçons sont gratuites`
           : null,
   };
 }

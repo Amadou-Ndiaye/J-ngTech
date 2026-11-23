@@ -7,9 +7,9 @@ import { numeroLisible } from '../../core/format/telephone';
 import { telephoneSenegal } from '../../core/validation/validateurs';
 
 const MESSAGES: Record<string, string> = {
-  required: 'Ce champ est obligatoire.',
-  telephoneSenegal: 'Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).',
-  email: 'Saisissez une adresse e-mail valide (ex. awa@exemple.com).',
+  required: $localize`:@@mesInformations.ceChampEstObligatoire:Ce champ est obligatoire.`,
+  telephoneSenegal: $localize`:@@mesInformations.saisissezNumeroMobileSenegalais:Saisissez un numéro mobile sénégalais valide (ex. 77 123 45 67).`,
+  email: $localize`:@@mesInformations.saisissezAdresseEMail:Saisissez une adresse e-mail valide (ex. awa@exemple.com).`,
 };
 
 /**
@@ -26,7 +26,7 @@ const MESSAGES: Record<string, string> = {
     }
     <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
       <div class="champ">
-        <label for="info-prenom">Prénom</label>
+        <label i18n="@@mesInformations.prenom" for="info-prenom">Prénom</label>
         <input
           id="info-prenom"
           autocomplete="given-name"
@@ -37,7 +37,7 @@ const MESSAGES: Record<string, string> = {
         <p id="info-prenom-erreur" class="erreur">{{ erreur('prenom') }}</p>
       </div>
       <div class="champ">
-        <label for="info-nom">Nom</label>
+        <label i18n="@@mesInformations.nom" for="info-nom">Nom</label>
         <input
           id="info-nom"
           autocomplete="family-name"
@@ -47,12 +47,14 @@ const MESSAGES: Record<string, string> = {
         />
         <p id="info-nom-erreur" class="erreur">{{ erreur('nom') }}</p>
       </div>
-      <p class="aide" id="info-contact-aide">
+      <p i18n="@@mesInformations.gardezMoinsNumeroTelephone" class="aide" id="info-contact-aide">
         Gardez au moins un numéro de téléphone ou une adresse e-mail : c'est votre identifiant de
         connexion.
       </p>
       <div class="champ">
-        <label for="info-telephone">Numéro de téléphone</label>
+        <label i18n="@@mesInformations.numeroTelephone" for="info-telephone"
+          >Numéro de téléphone</label
+        >
         <input
           id="info-telephone"
           type="tel"
@@ -65,7 +67,7 @@ const MESSAGES: Record<string, string> = {
         <p id="info-telephone-erreur" class="erreur">{{ erreur('telephone') }}</p>
       </div>
       <div class="champ">
-        <label for="info-email">Adresse e-mail</label>
+        <label i18n="@@mesInformations.adresseEMail" for="info-email">Adresse e-mail</label>
         <input
           id="info-email"
           type="email"
@@ -79,7 +81,9 @@ const MESSAGES: Record<string, string> = {
       </div>
       @if (estMineur) {
         <div class="champ">
-          <label for="info-parent">Téléphone de votre parent ou tuteur</label>
+          <label i18n="@@mesInformations.telephoneParentOuTuteur" for="info-parent"
+            >Téléphone de votre parent ou tuteur</label
+          >
           <input
             id="info-parent"
             type="tel"
@@ -93,9 +97,18 @@ const MESSAGES: Record<string, string> = {
       }
       <div class="boutons">
         <button class="bouton" type="submit" [disabled]="envoiEnCours()">
-          {{ envoiEnCours() ? 'Enregistrement…' : 'Enregistrer' }}
+          @if (envoiEnCours()) {
+            <ng-container i18n="@@mesInformations.enregistrement">Enregistrement…</ng-container>
+          } @else {
+            <ng-container i18n="@@mesInformations.enregistrer">Enregistrer</ng-container>
+          }
         </button>
-        <button class="bouton bouton--secondaire" type="button" (click)="annule.emit()">
+        <button
+          i18n="@@mesInformations.annuler"
+          class="bouton bouton--secondaire"
+          type="button"
+          (click)="annule.emit()"
+        >
           Annuler
         </button>
       </div>
@@ -136,7 +149,7 @@ export class MesInformations {
     const controle = this.formulaire.controls[champ];
     if (controle.invalid && controle.touched) {
       const cle = Object.keys(controle.errors ?? {})[0];
-      return MESSAGES[cle] ?? 'Valeur invalide.';
+      return MESSAGES[cle] ?? $localize`:@@mesInformations.valeurInvalide:Valeur invalide.`;
     }
     return this.erreurs().champs[champ] ?? null;
   }
@@ -147,7 +160,9 @@ export class MesInformations {
       this.formulaire.markAllAsTouched();
       if (!v.telephone.trim() && !v.email.trim()) {
         this.erreurs.set({
-          champs: { telephone: 'Saisissez votre numéro de téléphone ou votre adresse e-mail.' },
+          champs: {
+            telephone: $localize`:@@mesInformations.saisissezNumeroTelephoneOu:Saisissez votre numéro de téléphone ou votre adresse e-mail.`,
+          },
           general: null,
         });
       }

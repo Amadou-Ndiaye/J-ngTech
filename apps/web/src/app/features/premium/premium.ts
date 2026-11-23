@@ -23,8 +23,16 @@ export class Premium {
 
   protected readonly comparaison = COMPARAISON;
   protected readonly formules: { cle: Formule; nom: string; precision: string }[] = [
-    { cle: 'mensuelle', nom: 'Mensuelle', precision: 'Un mois de Premium.' },
-    { cle: 'annuelle', nom: 'Annuelle', precision: 'Une année scolaire complète.' },
+    {
+      cle: 'mensuelle',
+      nom: $localize`:@@premium.mensuelle:Mensuelle`,
+      precision: $localize`:@@premium.moisPremium:Un mois de Premium.`,
+    },
+    {
+      cle: 'annuelle',
+      nom: $localize`:@@premium.annuelle:Annuelle`,
+      precision: $localize`:@@premium.anneeScolaireComplete:Une année scolaire complète.`,
+    },
   ];
   protected readonly libellePrix = libellePrix;
   protected readonly lienQuestion = CONTACT.whatsappLien;
@@ -32,9 +40,18 @@ export class Premium {
   /** Message WhatsApp prérempli : le compte est indiqué pour faciliter l'activation. */
   protected readonly lienPremium = computed(() => {
     const u = this.auth.utilisateur();
-    const action = this.auth.premiumJusquAu() ? 'prolonger mon' : 'passer au';
-    const compte = u ? ` Mon compte : ${u.prenom} ${u.nom}, ${u.telephone ?? u.email}.` : '';
-    return lienWhatsappAvecMessage(`Bonjour, je souhaite ${action} Premium JàngTech.${compte}`);
+    const demande = this.auth.premiumJusquAu()
+      ? $localize`:@@premium.messageProlonger:Bonjour, je souhaite prolonger mon Premium JàngTech.`
+      : $localize`:@@premium.messagePasser:Bonjour, je souhaite passer au Premium JàngTech.`;
+    if (!u) {
+      return lienWhatsappAvecMessage(demande);
+    }
+    const nom = `${u.prenom} ${u.nom}`;
+    const contact = u.telephone ?? u.email ?? '';
+    return lienWhatsappAvecMessage(
+      `${demande} ` +
+        $localize`:@@premium.messageCompte:Mon compte : ${nom}:nom:, ${contact}:contact:.`,
+    );
   });
 
   /** Date AAAA-MM-JJ affichée en JJ/MM/AAAA. */

@@ -1,5 +1,5 @@
 <section class="page">
-  <h1>Se connecter</h1>
+  <h1 i18n="@@connexion.seConnecter">Se connecter</h1>
 
   @if (erreurs().general; as message) {
     <p class="alerte" role="alert">{{ message }}</p>
@@ -7,7 +7,7 @@
 
   <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="seConnecter()" novalidate>
     <div class="champ">
-      <label for="identifiant">Téléphone ou adresse e-mail</label>
+      <label i18n="@@connexion.telephoneOuAdresseE" for="identifiant">Téléphone ou adresse e-mail</label>
       <input
         id="identifiant"
         type="text"
@@ -18,7 +18,7 @@
         [attr.aria-invalid]="afficherErreurLocale('identifiant') || !!erreurs().champs['identifiant']"
         aria-describedby="identifiant-aide identifiant-erreur"
       />
-      <p id="identifiant-aide" class="aide">Celui que vous avez choisi en créant votre compte.</p>
+      <p i18n="@@connexion.celuiVousAvezChoisi" id="identifiant-aide" class="aide">Celui que vous avez choisi en créant votre compte.</p>
       <p id="identifiant-erreur" class="erreur">
         @if (afficherErreurLocale('identifiant')) {
           Saisissez votre numéro de téléphone ou votre adresse e-mail.
@@ -29,7 +29,7 @@
     </div>
 
     <div class="champ">
-      <label for="password">Mot de passe</label>
+      <label i18n="@@connexion.motPasse" for="password">Mot de passe</label>
       <input
         id="password"
         type="password"
@@ -46,12 +46,12 @@
     </div>
 
     <button class="bouton" type="submit" [disabled]="envoiEnCours()">
-      {{ envoiEnCours() ? 'Connexion…' : 'Se connecter' }}
+      @if (envoiEnCours()) {<ng-container i18n="@@connexion.connexion">Connexion…</ng-container>} @else {<ng-container i18n="@@connexion.seConnecter">Se connecter</ng-container>}
     </button>
   </form>
 
-  <p>Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
-  <p class="aide">
+  <p i18n="@@connexion.pasEncoreCompteCreer">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+  <p i18n="@@connexion.motPasseOublieInstant" class="aide">
     Mot de passe oublié ? Pour l'instant, contactez l'administrateur de JàngTech pour le
     réinitialiser.
   </p>

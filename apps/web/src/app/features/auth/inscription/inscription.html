@@ -1,5 +1,5 @@
 <section class="page">
-  <h1>Créer un compte</h1>
+  <h1 i18n="@@inscription.creerCompte">Créer un compte</h1>
 
   @if (erreurs().general; as message) {
     <p class="alerte" role="alert">{{ message }}</p>
@@ -7,7 +7,7 @@
 
   <form class="formulaire" [formGroup]="formulaire" (ngSubmit)="creerCompte()" novalidate>
     <div class="champ">
-      <label for="prenom">Prénom</label>
+      <label i18n="@@inscription.prenom" for="prenom">Prénom</label>
       <input
         id="prenom"
         type="text"
@@ -20,7 +20,7 @@
     </div>
 
     <div class="champ">
-      <label for="nom">Nom</label>
+      <label i18n="@@inscription.nom" for="nom">Nom</label>
       <input
         id="nom"
         type="text"
@@ -34,7 +34,7 @@
 
     <div class="champ">
       <fieldset>
-        <legend>Je crée mon compte avec :</legend>
+        <legend i18n="@@inscription.jeCreeMonCompte">Je crée mon compte avec :</legend>
         <label class="choix">
           <input type="radio" formControlName="mode" value="telephone" />
           Mon numéro de téléphone
@@ -48,7 +48,7 @@
 
     @if (mode() === 'email') {
       <div class="champ">
-        <label for="email">Adresse e-mail</label>
+        <label i18n="@@inscription.adresseEMail" for="email">Adresse e-mail</label>
         <input
           id="email"
           type="email"
@@ -57,16 +57,16 @@
           autocapitalize="none"
           spellcheck="false"
           formControlName="email"
-          placeholder="awa@exemple.com"
+          placeholder="awa@exemple.com" i18n-placeholder="@@inscription.awaExempleCom"
           [attr.aria-invalid]="!!messageErreur('email')"
           aria-describedby="email-aide email-erreur"
         />
-        <p id="email-aide" class="aide">Elle servira à vous connecter.</p>
+        <p i18n="@@inscription.elleServiraVousConnecter" id="email-aide" class="aide">Elle servira à vous connecter.</p>
         <p id="email-erreur" class="erreur">{{ messageErreur('email') }}</p>
       </div>
     } @else {
       <div class="champ">
-        <label for="telephone">Numéro de téléphone</label>
+        <label i18n="@@inscription.numeroTelephone" for="telephone">Numéro de téléphone</label>
         <input
           id="telephone"
           type="tel"
@@ -77,7 +77,7 @@
           [attr.aria-invalid]="!!messageErreur('telephone')"
           aria-describedby="telephone-aide telephone-erreur"
         />
-        <p id="telephone-aide" class="aide">
+        <p i18n="@@inscription.numeroMobileSenegalaisIl" id="telephone-aide" class="aide">
           Numéro mobile sénégalais. Il servira à vous connecter.
         </p>
         <p id="telephone-erreur" class="erreur">{{ messageErreur('telephone') }}</p>
@@ -85,7 +85,7 @@
     }
 
     <div class="champ">
-      <label for="password">Mot de passe</label>
+      <label i18n="@@inscription.motPasse" for="password">Mot de passe</label>
       <input
         id="password"
         type="password"
@@ -94,14 +94,14 @@
         [attr.aria-invalid]="!!messageErreur('password')"
         aria-describedby="password-aide password-erreur"
       />
-      <p id="password-aide" class="aide">
+      <p i18n="@@inscription.moins8CaracteresAvec" id="password-aide" class="aide">
         Au moins 8 caractères, avec au moins une lettre et un chiffre.
       </p>
       <p id="password-erreur" class="erreur">{{ messageErreur('password') }}</p>
     </div>
 
     <div class="champ">
-      <label for="password_confirmation">Confirmer le mot de passe</label>
+      <label i18n="@@inscription.confirmerMotPasse" for="password_confirmation">Confirmer le mot de passe</label>
       <input
         id="password_confirmation"
         type="password"
@@ -117,7 +117,7 @@
 
     <div class="champ">
       <fieldset aria-describedby="est_mineur-erreur">
-        <legend>Vous êtes :</legend>
+        <legend i18n="@@inscription.vousEtes">Vous êtes :</legend>
         <label class="choix">
           <input type="radio" formControlName="est_mineur" [value]="false" />
           Majeur (18 ans ou plus)
@@ -132,7 +132,7 @@
 
     @if (estMineur()) {
       <div class="champ">
-        <label for="telephone_parent">Téléphone d'un parent ou tuteur</label>
+        <label i18n="@@inscription.telephoneParentOuTuteur" for="telephone_parent">Téléphone d'un parent ou tuteur</label>
         <input
           id="telephone_parent"
           type="tel"
@@ -167,7 +167,7 @@
           [attr.aria-invalid]="!!messageErreur('cgu_acceptees')"
           aria-describedby="cgu_acceptees-erreur"
         />
-        <span>
+        <span i18n="@@inscription.jAccepteConditionsUtilisation">
           J'accepte les
           <a routerLink="/conditions-utilisation" target="_blank">conditions d'utilisation</a>.
         </span>
@@ -176,9 +176,9 @@
     </div>
 
     <button class="bouton" type="submit" [disabled]="envoiEnCours()">
-      {{ envoiEnCours() ? 'Création du compte…' : 'Créer mon compte' }}
+      @if (envoiEnCours()) {<ng-container i18n="@@inscription.creationCompte">Création du compte…</ng-container>} @else {<ng-container i18n="@@inscription.creerMonCompte">Créer mon compte</ng-container>}
     </button>
   </form>
 
-  <p>Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
+  <p i18n="@@inscription.dejaCompteSeConnecter">Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
 </section>

@@ -42,9 +42,14 @@ import { NotificationInterne, NotificationsService } from './notifications.servi
     @if (ouvert()) {
       <section id="panneau-notifications" class="panneau" aria-labelledby="titre-notifications">
         <div class="panneau__haut">
-          <h2 id="titre-notifications">Notifications</h2>
+          <h2 i18n="@@cloche.notifications" id="titre-notifications">Notifications</h2>
           @if (service.nonLues() > 0) {
-            <button type="button" class="tout-lire" (click)="service.toutLire()">
+            <button
+              i18n="@@cloche.toutMarquerCommeLu"
+              type="button"
+              class="tout-lire"
+              (click)="service.toutLire()"
+            >
               Tout marquer comme lu
             </button>
           }
@@ -52,17 +57,26 @@ import { NotificationInterne, NotificationsService } from './notifications.servi
 
         @switch (service.etat()) {
           @case ('chargement') {
-            <p class="etat" role="status">Chargement…</p>
+            <p i18n="@@cloche.chargement" class="etat" role="status">Chargement…</p>
           }
           @case ('erreur') {
             <p class="etat" role="alert">
               Impossible de charger les notifications.
-              <button type="button" class="tout-lire" (click)="service.charger()">Réessayer</button>
+              <button
+                i18n="@@cloche.reessayer"
+                type="button"
+                class="tout-lire"
+                (click)="service.charger()"
+              >
+                Réessayer
+              </button>
             </p>
           }
           @default {
             @if (service.liste().length === 0) {
-              <p class="etat">Aucune notification pour l'instant.</p>
+              <p i18n="@@cloche.aucuneNotificationInstant" class="etat">
+                Aucune notification pour l'instant.
+              </p>
             } @else {
               <ul>
                 @for (n of service.liste(); track n.id) {
@@ -70,7 +84,7 @@ import { NotificationInterne, NotificationsService } from './notifications.servi
                     <a [routerLink]="n.lien ?? '/catalogue'" (click)="ouvrir(n)">
                       <strong>
                         @if (!n.lue) {
-                          <span class="visuellement-cache">Non lue : </span>
+                          <span i18n="@@cloche.nonLue" class="visuellement-cache">Non lue : </span>
                         }
                         {{ n.titre }}
                       </strong>
@@ -239,9 +253,11 @@ export class Cloche {
   protected readonly libelle = computed(() => {
     const n = this.service.nonLues();
     if (n === 0) {
-      return 'Notifications';
+      return $localize`:@@cloche.notifications:Notifications`;
     }
-    return `Notifications, ${n} non lue${n > 1 ? 's' : ''}`;
+    return n > 1
+      ? $localize`:@@cloche.nonLues:Notifications, ${n}:nombre: non lues`
+      : $localize`:@@cloche.uneNonLue:Notifications, ${n}:nombre: non lue`;
   });
 
   protected basculer(): void {

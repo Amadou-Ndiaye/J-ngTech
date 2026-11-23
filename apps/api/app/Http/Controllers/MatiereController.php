@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chapitre;
+use App\Models\Competence;
 use App\Models\Exercice;
 use App\Models\Lecon;
 use App\Models\Programme;
@@ -41,6 +42,7 @@ class MatiereController extends Controller
             'ue' => $programme->uniteEnseignement?->intitule(),
             'premium_actif' => $acces->toutOuvert(),
             // Sujets d'entraînement : titres visibles par tous, ouverts au Premium seulement.
+            'competences' => $programme->competences->map(fn (Competence $c) => $c->presenter()),
             'examen' => Sujet::examen($programme->niveau->cycle->code),
             'sujets' => $programme->sujets()->where('publie', true)->get()->map(fn (Sujet $sujet) => [
                 'id' => $sujet->id,
@@ -58,6 +60,7 @@ class MatiereController extends Controller
                     'id' => $chapitre->id,
                     'titre' => $chapitre->titre,
                     'resume' => $chapitre->resume,
+                    'objectifs' => $chapitre->listeObjectifs(),
                     'score' => $score,
                     'maitrise' => $progression->maitrise($score),
                     'lecons' => $acces->lecons($chapitre)->map(fn (Lecon $lecon) => [

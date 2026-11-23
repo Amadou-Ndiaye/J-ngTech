@@ -105,6 +105,13 @@ export const CHAPITRES: ConfigRessource = {
     { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
     ORDRE,
     { cle: 'resume', libelle: 'Résumé', type: 'texte-long', lignes: 3 },
+    {
+      cle: 'objectifs',
+      libelle: 'Objectifs d’apprentissage',
+      type: 'texte-long',
+      lignes: 4,
+      aide: 'Un objectif par ligne, ex. « Résoudre une équation du premier degré ». Affichés sous « À la fin de ce chapitre, vous saurez ».',
+    },
   ],
 };
 
@@ -267,6 +274,46 @@ const PDF_SUJET = {
   accepte: 'application/pdf,.pdf',
   aide: 'PDF de 10 Mo au maximum. À la modification, laissez vide pour garder le fichier actuel.',
 } as const;
+
+export const COMPETENCES: ConfigRessource = {
+  titre: 'Compétences',
+  singulier: 'compétence',
+  endpoint: 'competences',
+  description:
+    'Compétences visées par une matière à un niveau, affichées sur la page du cours. Reprenez-les du programme officiel ou du référentiel de l’établissement, et indiquez la source.',
+  nomElement: (c) => texte(c, 'libelle'),
+  colonnes: [
+    { libelle: 'Matière', valeur: (c) => texte(c, 'programme') },
+    { libelle: 'Ordre', valeur: (c) => texte(c, 'ordre') },
+    { libelle: 'Code', valeur: (c) => texte(c, 'code') },
+    { libelle: 'Compétence', valeur: (c) => texte(c, 'libelle') },
+  ],
+  champs: [
+    {
+      cle: 'programme_id',
+      libelle: 'Matière du programme',
+      type: 'choix',
+      obligatoire: true,
+      options: { endpoint: 'programmes', libelle: libelleProgramme },
+    },
+    { cle: 'code', libelle: 'Code', type: 'texte', aide: 'Facultatif, ex. « C1 ».' },
+    {
+      cle: 'libelle',
+      libelle: 'Compétence',
+      type: 'texte-long',
+      lignes: 2,
+      obligatoire: true,
+      aide: 'Ex. « Résoudre des problèmes en utilisant les équations ».',
+    },
+    {
+      cle: 'source',
+      libelle: 'Source de référence',
+      type: 'texte',
+      aide: 'Ex. programme officiel de 3e (avec la page).',
+    },
+    { ...ORDRE, min: 1, max: 99 },
+  ],
+};
 
 export const SUJETS: ConfigRessource = {
   titre: 'Sujets d’examen',

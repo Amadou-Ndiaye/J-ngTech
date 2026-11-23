@@ -246,6 +246,7 @@ describe('Matière', () => {
       semestre: null,
       credits: null,
       premium_actif: false,
+      competences: [{ code: 'C1', libelle: 'Résoudre des problèmes' }],
       examen: 'BFEM',
       sujets: [
         {
@@ -263,6 +264,7 @@ describe('Matière', () => {
           id: 1,
           titre: 'Équations',
           resume: null,
+          objectifs: ['Résoudre une équation du premier degré'],
           score: 40,
           maitrise: 'a_revoir',
           lecons: [
@@ -309,6 +311,17 @@ describe('Matière', () => {
     expect(element.textContent).toContain('Dernier score : 40 %');
     expect(element.textContent).toContain('▶ Vidéo');
     expect(element.textContent).toContain('PDF ×2');
+  });
+
+  it('montre les compétences visées et les objectifs du chapitre', async () => {
+    const element: HTMLElement = (await afficher(Matiere)).nativeElement;
+
+    const competences = element.querySelector('[aria-labelledby="competences-visees"]');
+    expect(competences?.textContent).toContain('C1');
+    expect(competences?.textContent).toContain('Résoudre des problèmes');
+    expect(element.querySelector('.objectifs')?.textContent).toContain(
+      'Résoudre une équation du premier degré',
+    );
   });
 
   it('liste les sujets d’examen, verrouillés sans Premium', async () => {

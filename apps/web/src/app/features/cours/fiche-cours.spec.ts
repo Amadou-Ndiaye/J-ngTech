@@ -22,9 +22,11 @@ const FICHE = {
   lecons_gratuites: 3,
   exercices: 3,
   lecons_gratuites_par_chapitre: 2,
+  competences: [{ code: 'C1', libelle: 'Résoudre des problèmes' }],
   plan: [
     {
       titre: 'Équations',
+      objectifs: ['Résoudre une équation du premier degré'],
       lecons: [
         { titre: "Qu'est-ce qu'une équation ?", gratuit: true },
         { titre: 'Résoudre ax + b = 0', gratuit: true },
@@ -34,6 +36,7 @@ const FICHE = {
     },
     {
       titre: 'Théorème de Thalès',
+      objectifs: [],
       lecons: [{ titre: 'Énoncé', gratuit: true }],
       exercices: [{ titre: 'Quiz : Thalès', gratuit: false }],
     },
@@ -96,6 +99,24 @@ describe('FicheCours', () => {
     expect(chapitres[0].open).toBe(true);
     expect(chapitres[1].open).toBe(false);
     expect(chapitres[0].querySelectorAll('.elements li')).toHaveLength(4);
+  });
+
+  it('montre les compétences visées et les objectifs des chapitres qui en ont', async () => {
+    const page = await afficher();
+    const chapitres = page.querySelectorAll('details.chapitre');
+
+    expect(page.querySelector('app-competences')?.textContent).toContain('Résoudre des problèmes');
+    expect(chapitres[0].querySelector('.objectifs')?.textContent).toContain(
+      'Résoudre une équation du premier degré',
+    );
+    expect(chapitres[1].querySelector('.objectifs')).toBeNull();
+  });
+
+  it('n’affiche pas de compétences quand il n’y en a pas', async () => {
+    const page = await afficher({ ...FICHE, competences: [] });
+
+    expect(page.querySelector('app-competences')).toBeNull();
+    expect(page.textContent).not.toContain('Compétences visées');
   });
 
   it('marque chaque leçon Gratuit ou Premium', async () => {

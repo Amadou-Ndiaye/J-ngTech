@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Chapitre;
+use App\Models\Competence;
 use App\Models\Exercice;
 use App\Models\Lecon;
 use App\Models\Programme;
@@ -25,6 +26,7 @@ class FicheCoursController extends Controller
             'matiere',
             'niveau.cycle',
             'serie',
+            'competences',
             'chapitres.lecons' => fn ($requete) => $requete
                 ->where('publie', true)
                 ->select(['id', 'chapitre_id', 'titre', 'premium', 'ordre']),
@@ -45,6 +47,7 @@ class FicheCoursController extends Controller
             ->values()
             ->map(fn (Chapitre $chapitre) => [
                 'titre' => $chapitre->titre,
+                'objectifs' => $chapitre->listeObjectifs(),
                 'lecons' => $chapitre->lecons->values()->map(fn (Lecon $lecon, int $rang) => [
                     'titre' => $lecon->titre,
                     'gratuit' => ! $lecon->premium && $rang < $limiteLecons,
@@ -70,6 +73,7 @@ class FicheCoursController extends Controller
             'lecons_gratuites' => $lecons->where('gratuit', true)->count(),
             'exercices' => $exercices->count(),
             'lecons_gratuites_par_chapitre' => $limiteLecons,
+            'competences' => $programme->competences->map(fn (Competence $c) => $c->presenter()),
             'plan' => $chapitres,
         ]]);
     }

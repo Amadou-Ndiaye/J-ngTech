@@ -61,6 +61,11 @@
       Cliquez sur un chapitre pour voir ses leçons et ses exercices.
       <span class="badge badge--gratuit">Gratuit</span> = ouvert avec un compte gratuit.
     </p>
+    @if (v.competences.length > 0) {
+      <h3 class="sous-titre">Compétences visées</h3>
+      <app-competences [competences]="v.competences" />
+      <h3 class="sous-titre">Chapitres</h3>
+    }
     <div class="chapitres">
       @for (chapitre of v.chapitres; track chapitre.numero; let premier = $first) {
         <details class="chapitre" [open]="premier">
@@ -72,6 +77,16 @@
               <small>{{ chapitre.resume }}</small>
             </span>
           </summary>
+          @if (chapitre.objectifs.length > 0) {
+            <div class="objectifs">
+              <p>À la fin de ce chapitre, vous saurez :</p>
+              <ul>
+                @for (objectif of chapitre.objectifs; track $index) {
+                  <li>{{ objectif }}</li>
+                }
+              </ul>
+            </div>
+          }
           <ul class="elements">
             @for (el of chapitre.elements; track $index) {
               <li>

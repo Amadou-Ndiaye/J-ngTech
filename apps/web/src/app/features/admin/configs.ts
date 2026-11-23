@@ -1,6 +1,7 @@
 import {
   ABONNEMENTS,
   CHAPITRES,
+  COMPETENCES,
   DOCUMENTS,
   EXERCICES,
   LECONS,
@@ -371,6 +372,7 @@ export const UNITES_ENSEIGNEMENT: ConfigRessource = {
 export const PAGES_ADMIN = [
   { chemin: 'programme', config: PROGRAMMES },
   { chemin: 'chapitres', config: CHAPITRES },
+  { chemin: 'competences', config: COMPETENCES },
   { chemin: 'lecons', config: LECONS },
   { chemin: 'documents', config: DOCUMENTS },
   { chemin: 'exercices', config: EXERCICES },

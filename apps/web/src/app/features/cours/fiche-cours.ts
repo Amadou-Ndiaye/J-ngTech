@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { CONTACT } from '../../core/contact';
+import { Competence, Competences } from './competences';
 import { CYCLES, CoursPublic, pluriel } from './cours';
 import { PARCOURS } from './parcours';
 
@@ -12,8 +13,10 @@ import { PARCOURS } from './parcours';
 interface FicheCoursApi extends CoursPublic {
   lecons_gratuites: number;
   lecons_gratuites_par_chapitre: number;
+  competences: Competence[];
   plan: {
     titre: string;
+    objectifs: string[];
     lecons: { titre: string; gratuit: boolean }[];
     exercices: { titre: string; gratuit: boolean }[];
   }[];
@@ -25,7 +28,7 @@ interface FicheCoursApi extends CoursPublic {
  */
 @Component({
   selector: 'app-fiche-cours',
-  imports: [RouterLink],
+  imports: [RouterLink, Competences],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fiche-cours.html',
   styleUrl: './fiche-cours.scss',
@@ -70,9 +73,11 @@ export class FicheCours {
       gratuites: c.lecons_gratuites,
       lecons: c.lecons,
       limite: c.lecons_gratuites_par_chapitre,
+      competences: c.competences,
       chapitres: c.plan.map((chapitre, i) => ({
         numero: String(i + 1).padStart(2, '0'),
         titre: chapitre.titre,
+        objectifs: chapitre.objectifs,
         resume: [
           pluriel(chapitre.lecons.length, 'leçon'),
           pluriel(chapitre.exercices.length, 'exercice'),

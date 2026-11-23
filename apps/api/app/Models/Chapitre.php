@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** Chapitre d'une matière à un niveau (ligne de programme). */
-#[Fillable(['programme_id', 'titre', 'ordre', 'resume'])]
+#[Fillable(['programme_id', 'titre', 'ordre', 'resume', 'objectifs'])]
 class Chapitre extends Model
 {
     protected $table = 'chapitres';
@@ -23,6 +23,20 @@ class Chapitre extends Model
     public function lecons(): HasMany
     {
         return $this->hasMany(Lecon::class)->orderBy('ordre')->orderBy('id');
+    }
+
+    /**
+     * Objectifs d'apprentissage : un par ligne, lignes vides et puces ignorées.
+     *
+     * @return list<string>
+     */
+    public function listeObjectifs(): array
+    {
+        return collect(preg_split('/\R/', (string) $this->objectifs))
+            ->map(fn (string $ligne) => trim(ltrim(trim($ligne), '-•*')))
+            ->filter()
+            ->values()
+            ->all();
     }
 
     /** @return HasMany<Exercice, $this> */

@@ -22,6 +22,7 @@ class ChapitreController extends RessourceAdminController
             'titre' => ['required', 'string', 'max:200'],
             'ordre' => ['required', 'integer', 'between:1,500'],
             'resume' => ['nullable', 'string', 'max:2000'],
+            'objectifs' => ['nullable', 'string', 'max:3000'],
         ];
     }
 
@@ -40,6 +41,7 @@ class ChapitreController extends RessourceAdminController
             'titre' => $element->titre,
             'ordre' => $element->ordre,
             'resume' => $element->resume,
+            'objectifs' => $element->objectifs,
         ];
     }
 }

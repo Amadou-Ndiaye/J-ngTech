@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AbonnementController;
 use App\Http\Controllers\Admin\ChapitreController;
+use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\Admin\CycleController;
 use App\Http\Controllers\Admin\DocumentAdminController;
 use App\Http\Controllers\Admin\EtablissementController;
@@ -134,6 +135,8 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         Route::apiResource('abonnements', AbonnementController::class)->parameters(['abonnements' => 'id'])->except('show');
         Route::apiResource('questions-frequentes', QuestionFrequenteAdminController::class)
             ->parameters(['questions-frequentes' => 'id'])->except('show');
+        Route::apiResource('competences', CompetenceController::class)
+            ->parameters(['competences' => 'id'])->except('show');
         Route::apiResource('sujets', SujetAdminController::class)
             ->parameters(['sujets' => 'id'])->except('show');
         Route::apiResource('unites-enseignement', UniteEnseignementController::class)

@@ -1,3 +1,5 @@
+import { Competence } from '../cours/competences';
+
 /** Données des étapes 4 à 6 telles que renvoyées par l'API. */
 
 export type Statut = 'demonstration' | 'relecture' | 'valide';
@@ -28,6 +30,8 @@ export interface ChapitreMatiere {
   id: number;
   titre: string;
   resume: string | null;
+  /** Objectifs d'apprentissage du chapitre. */
+  objectifs: string[];
   score: number | null;
   maitrise: Maitrise;
   lecons: LeconResume[];
@@ -67,6 +71,7 @@ export interface PageMatiere {
   /** Supérieur : intitulé de l'UE, ex. « UE1 – Mathématiques fondamentales ». */
   ue?: string | null;
   premium_actif: boolean;
+  competences: Competence[];
   examen: string;
   sujets: SujetResume[];
   score: number | null;

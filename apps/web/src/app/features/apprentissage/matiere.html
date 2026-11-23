@@ -22,6 +22,13 @@
       }
     </p>
 
+    @if (m.competences.length > 0) {
+      <section class="carte" aria-labelledby="competences-visees">
+        <h2 id="competences-visees">Compétences visées</h2>
+        <app-competences [competences]="m.competences" />
+      </section>
+    }
+
     @if (m.chapitres.length === 0) {
       <p>Les chapitres de cette matière sont en préparation. Revenez bientôt.</p>
     }
@@ -41,6 +48,16 @@
         </p>
         @if (chapitre.resume) {
           <p class="aide">{{ chapitre.resume }}</p>
+        }
+        @if (chapitre.objectifs.length > 0) {
+          <div class="objectifs">
+            <p>À la fin de ce chapitre, vous saurez :</p>
+            <ul>
+              @for (objectif of chapitre.objectifs; track $index) {
+                <li>{{ objectif }}</li>
+              }
+            </ul>
+          </div>
         }
 
         @if (chapitre.lecons.length > 0) {

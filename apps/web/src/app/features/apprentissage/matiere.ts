@@ -10,6 +10,7 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { dureeLisible } from '../../core/format/duree';
+import { Competences } from '../cours/competences';
 import { PageMatiere, libelleMaitrise, libelleStatut } from './apprentissage';
 import { ApprentissageService } from './apprentissage.service';
 import { ErreurContenu, lireErreurContenu } from './erreur-contenu';
@@ -17,7 +18,7 @@ import { ErreurContenu, lireErreurContenu } from './erreur-contenu';
 /** Plan d'une matière : chapitres, leçons et exercices, avec la progression. */
 @Component({
   selector: 'app-matiere',
-  imports: [RouterLink],
+  imports: [RouterLink, Competences],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './matiere.html',
 })

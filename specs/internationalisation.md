@@ -12,7 +12,7 @@ ajouter une langue plus tard.
 - Langue source déclarée dans `apps/web/angular.json` : `"i18n": { "sourceLocale": "fr" }`.
 - Extraction des textes : `pnpm --filter @minka/web i18n:extraire`. Elle produit
   `apps/web/src/locale/messages.xlf` (format XLIFF 2.0, lisible par les outils de traduction).
-- Textes marqués (775 au 23/11/2026) : toutes les pages publiques et toutes les pages de
+- Textes marqués (779 au 23/11/2026) : toutes les pages publiques et toutes les pages de
   l'élève — cadre commun, titres des onglets, gabarits, libellés d'accessibilité, messages
   des formulaires et textes écrits dans le code (listes, avantages Premium, conseils…).
 - Pluriels écrits avec la syntaxe ICU (`{n, plural, one {…} other {…}}`) là où le nombre

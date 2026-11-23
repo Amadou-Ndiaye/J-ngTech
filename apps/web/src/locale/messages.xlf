@@ -11,7 +11,7 @@
     </unit>
     <unit id="cadre.logoAccueil">
       <notes>
-        <note category="location">src/app/app.html:8,9</note>
+        <note category="location">src/app/app.html:9,10</note>
       </notes>
       <segment>
         <source>JàngTech, accueil</source>
@@ -19,7 +19,7 @@
     </unit>
     <unit id="cadre.fermerMenu">
       <notes>
-        <note category="location">src/app/app.html:27,28</note>
+        <note category="location">src/app/app.html:28,29</note>
       </notes>
       <segment>
         <source>Fermer le menu</source>
@@ -27,7 +27,7 @@
     </unit>
     <unit id="cadre.ouvrirMenu">
       <notes>
-        <note category="location">src/app/app.html:29,31</note>
+        <note category="location">src/app/app.html:30,32</note>
       </notes>
       <segment>
         <source>Ouvrir le menu</source>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="cadre.navigationPrincipale">
       <notes>
-        <note category="location">src/app/app.html:44,45</note>
+        <note category="location">src/app/app.html:45,46</note>
       </notes>
       <segment>
         <source>Navigation principale</source>
@@ -43,7 +43,7 @@
     </unit>
     <unit id="cadre.tableauDeBord">
       <notes>
-        <note category="location">src/app/app.html:75,76</note>
+        <note category="location">src/app/app.html:76,77</note>
         <note category="location">src/app/core/layout/pied-de-page.ts:49,50</note>
       </notes>
       <segment>
@@ -52,7 +52,7 @@
     </unit>
     <unit id="cadre.mesCours">
       <notes>
-        <note category="location">src/app/app.html:77,78</note>
+        <note category="location">src/app/app.html:78,79</note>
         <note category="location">src/app/core/layout/pied-de-page.ts:51,52</note>
       </notes>
       <segment>
@@ -61,7 +61,7 @@
     </unit>
     <unit id="cadre.monCompte">
       <notes>
-        <note category="location">src/app/app.html:86,88</note>
+        <note category="location">src/app/app.html:87,89</note>
         <note category="location">src/app/core/layout/pied-de-page.ts:54,56</note>
       </notes>
       <segment>
@@ -70,7 +70,7 @@
     </unit>
     <unit id="cadre.seDeconnecter">
       <notes>
-        <note category="location">src/app/app.html:95,96</note>
+        <note category="location">src/app/app.html:96,97</note>
       </notes>
       <segment>
         <source> Se déconnecter </source>
@@ -78,7 +78,7 @@
     </unit>
     <unit id="cadre.connexion">
       <notes>
-        <note category="location">src/app/app.html:105,107</note>
+        <note category="location">src/app/app.html:106,108</note>
       </notes>
       <segment>
         <source> Connexion </source>
@@ -86,7 +86,7 @@
     </unit>
     <unit id="cadre.inscription">
       <notes>
-        <note category="location">src/app/app.html:108,111</note>
+        <note category="location">src/app/app.html:109,112</note>
       </notes>
       <segment>
         <source>Inscription</source>
@@ -370,6 +370,38 @@
       </notes>
       <segment>
         <source>Retirer de mon historique : <ph id="0" equiv="resume" disp="resume"/></source>
+      </segment>
+    </unit>
+    <unit id="etatNavigation.chargementPage">
+      <notes>
+        <note category="location">src/app/core/layout/etat-navigation.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>Chargement de la page</source>
+      </segment>
+    </unit>
+    <unit id="etatNavigation.chargement">
+      <notes>
+        <note category="location">src/app/core/layout/etat-navigation.ts:35,39</note>
+      </notes>
+      <segment>
+        <source>Chargement de la page…</source>
+      </segment>
+    </unit>
+    <unit id="etatNavigation.echec">
+      <notes>
+        <note category="location">src/app/core/layout/etat-navigation.ts:42,44</note>
+      </notes>
+      <segment>
+        <source> La page n&apos;a pas pu s&apos;ouvrir. Vérifiez votre connexion internet, puis réessayez. </source>
+      </segment>
+    </unit>
+    <unit id="etatNavigation.reessayer">
+      <notes>
+        <note category="location">src/app/core/layout/etat-navigation.ts:50,52</note>
+      </notes>
+      <segment>
+        <source> Réessayer </source>
       </segment>
     </unit>
     <unit id="cadre.slogan">

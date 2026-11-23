@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 
 import { AuthService } from './core/auth/auth.service';
+import { EtatNavigation } from './core/layout/etat-navigation';
 import { Logo } from './core/layout/logo';
 import { PiedDePage } from './core/layout/pied-de-page';
 import { LIENS_MENU } from './core/navigation';
@@ -13,7 +14,7 @@ import { NotificationsService } from './core/notifications/notifications.service
 /** Coquille de l'application : menu commun, page affichée et pied de page. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo, PiedDePage, Cloche],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo, PiedDePage, Cloche, EtatNavigation],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

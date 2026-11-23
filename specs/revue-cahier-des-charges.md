@@ -23,14 +23,14 @@ Comparaison de `cahier-des-charges.md` avec ce qui existe réellement dans le co
 
 ## Manque
 
-| #   | Section                | Exigence                                                                                | État                                                                                                                           |
-| --- | ---------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 9.D                    | « L'apprenant peut consulter **et corriger** ses données »                              | consultation et suppression seulement : pas de modification du prénom, du nom, du téléphone ou de l'e-mail, ni du mot de passe |
-| 2   | 7.B                    | Premium : « sujets d'entraînement au BFEM, au baccalauréat et aux examens semestriels » | absent                                                                                                                         |
-| 3   | 7.B                    | Premium : « statistiques de progression détaillées »                                    | la progression est la même en Gratuit et en Premium                                                                            |
-| 4   | 4.A–C                  | « Compétences » et « objectifs d'apprentissage »                                        | absents (ni en base, ni à l'écran)                                                                                             |
-| 5   | 10.D                   | « Code préparé pour l'internationalisation »                                            | textes écrits directement dans les gabarits, aucun outil de traduction en place                                                |
-| 6   | 9.A, 9.E, 11 (étape 9) | HTTPS, sauvegardes, déclaration CDP, relecture des documents légaux, mise en ligne      | dépend de l'hébergement (à choisir) et du porteur de projet                                                                    |
+| #   | Section                | Exigence                                                                                | État                                                                                                                         |
+| --- | ---------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 9.D                    | « L'apprenant peut consulter **et corriger** ses données »                              | **fait** : « Mon compte » permet de corriger prénom, nom, téléphone, e-mail, numéro du parent, et de changer le mot de passe |
+| 2   | 7.B                    | Premium : « sujets d'entraînement au BFEM, au baccalauréat et aux examens semestriels » | absent                                                                                                                       |
+| 3   | 7.B                    | Premium : « statistiques de progression détaillées »                                    | la progression est la même en Gratuit et en Premium                                                                          |
+| 4   | 4.A–C                  | « Compétences » et « objectifs d'apprentissage »                                        | absents (ni en base, ni à l'écran)                                                                                           |
+| 5   | 10.D                   | « Code préparé pour l'internationalisation »                                            | textes écrits directement dans les gabarits, aucun outil de traduction en place                                              |
+| 6   | 9.A, 9.E, 11 (étape 9) | HTTPS, sauvegardes, déclaration CDP, relecture des documents légaux, mise en ligne      | dépend de l'hébergement (à choisir) et du porteur de projet                                                                  |
 
 ## Ordre proposé
 

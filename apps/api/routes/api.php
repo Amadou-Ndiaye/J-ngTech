@@ -68,6 +68,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/deconnexion', [SessionController::class, 'destroy'])->name('deconnexion');
 
     Route::get('/moi', [CompteController::class, 'show'])->name('moi');
+    Route::put('/moi', [CompteController::class, 'update'])->name('moi.modifier');
+    Route::put('/moi/mot-de-passe', [CompteController::class, 'changerMotDePasse'])
+        ->middleware('throttle:6,1')->name('moi.mot-de-passe');
     Route::delete('/moi', [CompteController::class, 'destroy'])->name('moi.supprimer');
 
     Route::get('/referentiel', [ParcoursController::class, 'referentiel'])->name('referentiel');

@@ -1,13 +1,23 @@
 <section class="page">
   <h1>Mon compte</h1>
 
+  <!-- Toujours présent (même vide) : les lecteurs d'écran annoncent le message qui y apparaît. -->
+  <p role="status" [class.succes]="!!confirmation()">{{ confirmation() }}</p>
+
   @if (utilisateur(); as moi) {
+    <h2>Mes informations</h2>
+    @if (edition() === 'informations') {
+      <app-mes-informations
+        (enregistre)="terminer('Vos informations ont été enregistrées.')"
+        (annule)="terminer(null)"
+      />
+    } @else {
     <dl class="infos">
       <dt>Nom</dt>
       <dd>{{ moi.prenom }} {{ moi.nom }}</dd>
       @if (moi.telephone) {
         <dt>Téléphone</dt>
-        <dd>{{ moi.telephone }}</dd>
+        <dd>{{ numeroLisible(moi.telephone) }}</dd>
       }
       @if (moi.email) {
         <dt>Adresse e-mail</dt>
@@ -15,6 +25,10 @@
       }
       <dt>Statut</dt>
       <dd>{{ moi.est_mineur ? 'Mineur' : 'Majeur' }}</dd>
+      @if (moi.telephone_parent) {
+        <dt>Téléphone du parent ou tuteur</dt>
+        <dd>{{ numeroLisible(moi.telephone_parent) }}</dd>
+      }
       <dt>Abonnement</dt>
       <dd>
         @if (moi.premium_jusqu_au) {
@@ -24,8 +38,28 @@
         }
       </dd>
     </dl>
-    <p><a routerLink="/mon-parcours">Modifier mon parcours</a></p>
+    <p class="actions">
+      <button class="bouton bouton--secondaire" type="button" (click)="ouvrir('informations')">
+        Modifier mes informations
+      </button>
+      <a routerLink="/mon-parcours">Modifier mon parcours</a>
+    </p>
+    }
+
+    <h2>Mot de passe</h2>
+    @if (edition() === 'mot-de-passe') {
+      <app-mon-mot-de-passe
+        (enregistre)="terminer('Votre mot de passe a été changé.')"
+        (annule)="terminer(null)"
+      />
+    } @else {
+      <button class="bouton bouton--secondaire" type="button" (click)="ouvrir('mot-de-passe')">
+        Changer mon mot de passe
+      </button>
+    }
   }
+
+  <h2>Session</h2>
 
   <button class="bouton bouton--secondaire" type="button" (click)="seDeconnecter()">
     Se déconnecter

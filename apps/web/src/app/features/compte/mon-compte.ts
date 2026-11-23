@@ -4,10 +4,13 @@ import { Router, RouterLink } from '@angular/router';
 
 import { ErreursFormulaire, lireErreursApi } from '../../core/api/erreurs-api';
 import { AuthService } from '../../core/auth/auth.service';
+import { numeroLisible } from '../../core/format/telephone';
+import { MesInformations } from './mes-informations';
+import { MonMotDePasse } from './mon-mot-de-passe';
 
 @Component({
   selector: 'app-mon-compte',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, MesInformations, MonMotDePasse],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mon-compte.html',
 })
@@ -16,6 +19,22 @@ export class MonCompte {
   private readonly router = inject(Router);
 
   protected readonly utilisateur = this.auth.utilisateur;
+  protected readonly numeroLisible = numeroLisible;
+
+  /** Formulaire ouvert : informations, mot de passe, ou aucun. */
+  protected readonly edition = signal<'informations' | 'mot-de-passe' | null>(null);
+  /** Confirmation après un enregistrement (annoncée aux lecteurs d'écran). */
+  protected readonly confirmation = signal<string | null>(null);
+
+  protected ouvrir(formulaire: 'informations' | 'mot-de-passe'): void {
+    this.confirmation.set(null);
+    this.edition.set(formulaire);
+  }
+
+  protected terminer(message: string | null): void {
+    this.edition.set(null);
+    this.confirmation.set(message);
+  }
 
   /** La suppression se fait en deux temps pour éviter un clic malheureux. */
   protected readonly suppressionDemandee = signal(false);

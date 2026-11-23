@@ -3,7 +3,12 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { CsrfService } from '../api/csrf.service';
-import { DonneesInscription, Utilisateur } from './utilisateur';
+import {
+  ChangementMotDePasse,
+  DonneesInscription,
+  MesInformations,
+  Utilisateur,
+} from './utilisateur';
 
 interface ReponseUtilisateur {
   data: Utilisateur;
@@ -65,6 +70,19 @@ export class AuthService {
     await this.preparerProtectionCsrf();
     await firstValueFrom(this.http.post('/api/deconnexion', {}));
     this.utilisateurCourant.set(null);
+  }
+
+  /** Corrige prénom, nom, téléphone, e-mail (et numéro du parent pour un mineur). */
+  async modifierInformations(donnees: MesInformations): Promise<void> {
+    await this.preparerProtectionCsrf();
+    const reponse = await firstValueFrom(this.http.put<ReponseUtilisateur>('/api/moi', donnees));
+    this.utilisateurCourant.set(reponse.data);
+  }
+
+  /** Les autres appareils sont déconnectés ; celui-ci reste connecté. */
+  async changerMotDePasse(donnees: ChangementMotDePasse): Promise<void> {
+    await this.preparerProtectionCsrf();
+    await firstValueFrom(this.http.put('/api/moi/mot-de-passe', donnees));
   }
 
   async supprimerCompte(password: string): Promise<void> {

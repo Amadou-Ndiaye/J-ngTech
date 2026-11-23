@@ -27,6 +27,8 @@ class UtilisateurResource extends JsonResource
             'email' => $this->email,
             'role' => $this->role,
             'est_mineur' => $this->est_mineur,
+            // Seulement pour un mineur : il peut le corriger dans « Mon compte ».
+            'telephone_parent' => $this->est_mineur ? $this->telephone_parent : null,
             // Le front s'en sert pour envoyer l'apprenant définir son parcours.
             'a_un_parcours' => $this->parcours()->exists(),
             // Dernier jour de Premium (AAAA-MM-JJ), ou null.

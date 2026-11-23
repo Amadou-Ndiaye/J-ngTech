@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MesInformationsRequest;
+use App\Http\Requests\MotDePasseRequest;
 use App\Http\Resources\UtilisateurResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -18,6 +21,35 @@ class CompteController extends Controller
     public function show(Request $request): UtilisateurResource
     {
         return new UtilisateurResource($request->user());
+    }
+
+    /** Corrige le prénom, le nom, le téléphone, l'e-mail ou le numéro du parent. */
+    public function update(MesInformationsRequest $request): UtilisateurResource
+    {
+        $request->user()->update($request->donnees());
+
+        return new UtilisateurResource($request->user()->fresh());
+    }
+
+    /**
+     * Change le mot de passe. Les autres appareils connectés sont déconnectés ;
+     * celui-ci reste connecté.
+     */
+    public function changerMotDePasse(MotDePasseRequest $request): Response
+    {
+        $utilisateur = $request->user();
+        $utilisateur->forceFill([
+            'password' => $request->string('password'),
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        DB::table('sessions')
+            ->where('user_id', $utilisateur->id)
+            ->where('id', '!=', $request->session()->getId())
+            ->delete();
+        $request->session()->migrate(true);
+
+        return response()->noContent();
     }
 
     /**

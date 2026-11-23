@@ -50,16 +50,17 @@ import { RouterLink } from '@angular/router';
       <h2>Vos droits</h2>
       <ul>
         <li>consulter vos informations dans <a routerLink="/mon-compte">Mon compte</a> ;</li>
+        <li>
+          corriger vous-même, depuis Mon compte, votre prénom, votre nom, votre numéro, votre
+          adresse e-mail et, pour un mineur, le numéro de votre parent ou tuteur ;
+        </li>
+        <li>changer votre mot de passe ;</li>
         <li>modifier votre parcours à tout moment ;</li>
         <li>
           supprimer vous-même votre compte depuis Mon compte : vos données personnelles, vos
           lectures et vos résultats sont alors effacés.
         </li>
       </ul>
-      <p>
-        Pour corriger votre nom, votre numéro ou votre adresse e-mail, contactez l'équipe JàngTech
-        (adresse de contact à compléter).
-      </p>
 
       <h2>À préciser avant le lancement</h2>
       <ul>

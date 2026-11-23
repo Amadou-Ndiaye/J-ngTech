@@ -165,6 +165,7 @@ main::before {
   font-weight: 600;
 }
 
+.champ input:not([type]),
 .champ input[type='text'],
 .champ input[type='tel'],
 .champ input[type='email'],

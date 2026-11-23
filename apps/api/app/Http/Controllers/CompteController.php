@@ -49,6 +49,13 @@ class CompteController extends Controller
             ->delete();
         $request->session()->migrate(true);
 
+        // Cet appareil était « resté connecté » : son cookie est renouvelé avec le nouveau jeton
+        // (sinon il serait déconnecté à la prochaine longue pause).
+        $garde = Auth::guard('web');
+        if ($request->hasCookie($garde->getRecallerName())) {
+            $garde->login($utilisateur, remember: true);
+        }
+
         return response()->noContent();
     }
 

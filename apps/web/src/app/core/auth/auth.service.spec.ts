@@ -66,11 +66,26 @@ describe('AuthService', () => {
 
     const requete = http.expectOne('/api/connexion');
     expect(requete.request.method).toBe('POST');
-    expect(requete.request.body).toEqual({ identifiant: '771234567', password: 'motdepasse1' });
+    expect(requete.request.body).toEqual({
+      identifiant: '771234567',
+      password: 'motdepasse1',
+      rester_connecte: true,
+    });
     requete.flush({ data: AWA });
     await connexion;
 
     expect(service.utilisateur()).toEqual(AWA);
+  });
+
+  it('transmet le choix de ne pas rester connecté (téléphone partagé)', async () => {
+    const connexion = service.connecter('771234567', 'motdepasse1', false);
+
+    http.expectOne('/sanctum/csrf-cookie').flush(null, { status: 204, statusText: 'No Content' });
+    await attendre();
+    const requete = http.expectOne('/api/connexion');
+    expect(requete.request.body.rester_connecte).toBe(false);
+    requete.flush({ data: AWA });
+    await connexion;
   });
 
   it("n'enregistre pas d'utilisateur si la connexion échoue", async () => {

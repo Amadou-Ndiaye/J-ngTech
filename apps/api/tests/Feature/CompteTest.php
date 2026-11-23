@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -154,6 +155,24 @@ class CompteTest extends TestCase
         ])->assertNoContent();
 
         $this->assertTrue(Hash::check('nouveau2026', $moi->fresh()->password));
+    }
+
+    public function test_changer_son_mot_de_passe_garde_rester_connecte_sur_cet_appareil(): void
+    {
+        $moi = User::factory()->create(['remember_token' => 'ancien-jeton']);
+        $cookie = Auth::guard('web')->getRecallerName();
+
+        $this->actingAs($moi)
+            ->withCredentials() // les requêtes JSON de test n'envoient les cookies qu'avec cette option
+            ->withCookie($cookie, $moi->id.'|ancien-jeton|'.$moi->password)
+            ->putJson('/api/moi/mot-de-passe', [
+                'mot_de_passe_actuel' => 'motdepasse1',
+                'password' => 'nouveau2026',
+                'password_confirmation' => 'nouveau2026',
+            ])->assertNoContent()->assertCookie($cookie);
+
+        // Nouveau jeton : les autres appareils « restés connectés » sont déconnectés.
+        $this->assertNotSame('ancien-jeton', $moi->fresh()->remember_token);
     }
 
     public function test_le_mot_de_passe_actuel_est_obligatoire_et_verifie(): void

@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 /**
@@ -32,8 +33,12 @@ class UtilisateurController extends Controller
         ], [], ['nouveau_mot_de_passe' => 'nouveau mot de passe']);
 
         DB::transaction(function () use ($request, $utilisateur) {
-            $utilisateur->update(['password' => $request->string('nouveau_mot_de_passe')]);
-            // Les sessions ouvertes avec l'ancien mot de passe sont fermées.
+            // Nouveau jeton « se souvenir de moi » : les appareils « restés connectés » sont
+            // déconnectés, comme les sessions ouvertes avec l'ancien mot de passe.
+            $utilisateur->forceFill([
+                'password' => $request->string('nouveau_mot_de_passe'),
+                'remember_token' => Str::random(60),
+            ])->save();
             DB::table('sessions')->where('user_id', $utilisateur->id)->delete();
         });
 

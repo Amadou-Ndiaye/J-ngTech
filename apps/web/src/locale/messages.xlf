@@ -2441,7 +2441,7 @@
     <unit id="connexion.seConnecter">
       <notes>
         <note category="location">src/app/features/auth/connexion/connexion.html:2,4</note>
-        <note category="location">src/app/features/auth/connexion/connexion.html:49,51</note>
+        <note category="location">src/app/features/auth/connexion/connexion.html:59,61</note>
       </notes>
       <segment>
         <source>Se connecter</source>
@@ -2463,6 +2463,14 @@
         <source>Celui que vous avez choisi en créant votre compte.</source>
       </segment>
     </unit>
+    <unit id="connexion.saisissezIdentifiant">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:24,26</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre numéro de téléphone ou votre adresse e-mail.</source>
+      </segment>
+    </unit>
     <unit id="connexion.motPasse">
       <notes>
         <note category="location">src/app/features/auth/connexion/connexion.html:32,34</note>
@@ -2471,9 +2479,33 @@
         <source>Mot de passe</source>
       </segment>
     </unit>
+    <unit id="connexion.saisissezMotDePasse">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:43,46</note>
+      </notes>
+      <segment>
+        <source>Saisissez votre mot de passe.</source>
+      </segment>
+    </unit>
+    <unit id="connexion.resterConnecte">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:51,53</note>
+      </notes>
+      <segment>
+        <source>Rester connecté</source>
+      </segment>
+    </unit>
+    <unit id="connexion.resterConnecteAide">
+      <notes>
+        <note category="location">src/app/features/auth/connexion/connexion.html:54,58</note>
+      </notes>
+      <segment>
+        <source> Décochez sur un téléphone ou un ordinateur partagé. </source>
+      </segment>
+    </unit>
     <unit id="connexion.connexion">
       <notes>
-        <note category="location">src/app/features/auth/connexion/connexion.html:49</note>
+        <note category="location">src/app/features/auth/connexion/connexion.html:59</note>
       </notes>
       <segment>
         <source>Connexion…</source>
@@ -2481,7 +2513,7 @@
     </unit>
     <unit id="connexion.pasEncoreCompteCreer">
       <notes>
-        <note category="location">src/app/features/auth/connexion/connexion.html:53,54</note>
+        <note category="location">src/app/features/auth/connexion/connexion.html:63,64</note>
       </notes>
       <segment>
         <source>Pas encore de compte ? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/inscription&quot;&gt;" dispEnd="&lt;/a&gt;">Créer un compte</pc></source>
@@ -2489,7 +2521,7 @@
     </unit>
     <unit id="connexion.motPasseOublieInstant">
       <notes>
-        <note category="location">src/app/features/auth/connexion/connexion.html:55,59</note>
+        <note category="location">src/app/features/auth/connexion/connexion.html:65,69</note>
       </notes>
       <segment>
         <source> Mot de passe oublié ? Pour l&apos;instant, contactez l&apos;administrateur de JàngTech pour le réinitialiser. </source>
@@ -4400,9 +4432,17 @@
         <source> Donnez des informations exactes. Vous pouvez les corriger à tout moment dans <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/mon-compte&quot;&gt;" dispEnd="&lt;/a&gt;">Mon compte</pc>. </source>
       </segment>
     </unit>
-    <unit id="conditionsUtilisation.compteMotDePasseOublie">
+    <unit id="conditionsUtilisation.compteTelephonePartage">
       <notes>
         <note category="location">src/app/features/legal/conditions-utilisation.ts:59,62</note>
+      </notes>
+      <segment>
+        <source> Sur un téléphone ou un ordinateur partagé, décochez « Rester connecté » à la connexion et déconnectez-vous après usage. </source>
+      </segment>
+    </unit>
+    <unit id="conditionsUtilisation.compteMotDePasseOublie">
+      <notes>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:63,66</note>
       </notes>
       <segment>
         <source> Mot de passe oublié : écrivez-nous sur WhatsApp ; après vérification, nous vous donnons un nouveau mot de passe. </source>
@@ -4410,7 +4450,7 @@
     </unit>
     <unit id="conditionsUtilisation.compteSuppression">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:63,68</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:67,72</note>
       </notes>
       <segment>
         <source> Vous pouvez supprimer votre compte vous-même, à tout moment, depuis Mon compte, en confirmant avec votre mot de passe. </source>
@@ -4418,7 +4458,7 @@
     </unit>
     <unit id="conditionsUtilisation.mineurs">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:68,69</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:72,73</note>
       </notes>
       <segment>
         <source>Élèves mineurs</source>
@@ -4426,7 +4466,7 @@
     </unit>
     <unit id="conditionsUtilisation.mineursAccord">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:70,75</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:74,79</note>
       </notes>
       <segment>
         <source> À l&apos;inscription, vous indiquez si vous avez moins de 18 ans. Dans ce cas, vous donnez le numéro de téléphone d&apos;un parent ou tuteur et vous confirmez qu&apos;il est d&apos;accord. Le parent n&apos;a pas de compte et n&apos;agit pas sur le site. </source>
@@ -4434,7 +4474,7 @@
     </unit>
     <unit id="conditionsUtilisation.gratuitPremium">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:75,77</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:79,81</note>
       </notes>
       <segment>
         <source>Gratuit et Premium</source>
@@ -4442,7 +4482,7 @@
     </unit>
     <unit id="conditionsUtilisation.gratuit">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:78,82</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:82,86</note>
       </notes>
       <segment>
         <source> La version gratuite ne s&apos;arrête jamais. Elle ouvre le plan complet de vos matières, les premières leçons et une partie des exercices de chaque chapitre, votre note à chaque quiz et votre progression. </source>
@@ -4450,7 +4490,7 @@
     </unit>
     <unit id="conditionsUtilisation.premium">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:83,86</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:87,90</note>
       </notes>
       <segment>
         <source> Le Premium ouvre toutes les leçons et tous les exercices de votre parcours, avec le corrigé détaillé, les sujets d&apos;entraînement aux examens et les statistiques détaillées. </source>
@@ -4458,7 +4498,7 @@
     </unit>
     <unit id="conditionsUtilisation.prix">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:87,91</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:91,95</note>
       </notes>
       <segment>
         <source> Les prix dépendent de votre cycle (collège, lycée ou université) et de la formule (mensuelle ou annuelle). Ils sont affichés sur la page <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/premium&quot;&gt;" dispEnd="&lt;/a&gt;">Gratuit et Premium</pc>. </source>
@@ -4466,7 +4506,7 @@
     </unit>
     <unit id="conditionsUtilisation.paiement">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:92,96</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:96,100</note>
       </notes>
       <segment>
         <source> Vous payez par mobile money (Wave, Orange Money…) après nous avoir écrit sur WhatsApp. Une fois le paiement reçu, l&apos;équipe JàngTech active votre Premium, avec une date de début et une date de fin. </source>
@@ -4474,7 +4514,7 @@
     </unit>
     <unit id="conditionsUtilisation.finPremium">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:97,101</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:101,105</note>
       </notes>
       <segment>
         <source> Le Premium s&apos;arrête automatiquement à la date de fin : pas de renouvellement automatique ni de prélèvement. Vous êtes prévenu sur le site 7 jours avant. Ensuite, votre compte repasse en version gratuite et vous gardez votre progression. </source>
@@ -4482,7 +4522,7 @@
     </unit>
     <unit id="conditionsUtilisation.contenus">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:103,105</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:107,109</note>
       </notes>
       <segment>
         <source>Les contenus</source>
@@ -4490,7 +4530,7 @@
     </unit>
     <unit id="conditionsUtilisation.contenusStatut">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:106,109</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:110,113</note>
       </notes>
       <segment>
         <source> Chaque leçon et chaque exercice indique son statut : « démonstration » (pas encore vérifié par un enseignant), « en relecture » ou « validé ». </source>
@@ -4498,7 +4538,7 @@
     </unit>
     <unit id="conditionsUtilisation.contenusErreurs">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:110,114</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:114,118</note>
       </notes>
       <segment>
         <source> Malgré nos vérifications, un contenu peut contenir une erreur : signalez-la-nous sur WhatsApp. JàngTech aide à réviser ; il ne remplace ni votre enseignant ni le programme officiel. </source>
@@ -4506,7 +4546,7 @@
     </unit>
     <unit id="conditionsUtilisation.contenusVideos">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:115,120</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:119,124</note>
       </notes>
       <segment>
         <source> Les vidéos sont hébergées sur YouTube et ne se chargent que si vous appuyez sur « Regarder la vidéo ». Les règles de YouTube s&apos;appliquent alors à la vidéo. </source>
@@ -4514,7 +4554,7 @@
     </unit>
     <unit id="conditionsUtilisation.regles">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:120,121</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:124,125</note>
       </notes>
       <segment>
         <source>Règles d&apos;utilisation</source>
@@ -4522,7 +4562,7 @@
     </unit>
     <unit id="conditionsUtilisation.reglesIntro">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:121,123</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:125,127</note>
       </notes>
       <segment>
         <source>En utilisant JàngTech, vous vous engagez à :</source>
@@ -4530,7 +4570,7 @@
     </unit>
     <unit id="conditionsUtilisation.reglePartage">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:124,126</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:128,130</note>
       </notes>
       <segment>
         <source> ne pas prêter votre compte ni partager votre mot de passe ; </source>
@@ -4538,7 +4578,7 @@
     </unit>
     <unit id="conditionsUtilisation.regleAcces">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:127,130</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:131,134</note>
       </notes>
       <segment>
         <source> ne pas essayer d&apos;accéder aux données d&apos;un autre élève, ni aux contenus Premium sans abonnement ; </source>
@@ -4546,7 +4586,7 @@
     </unit>
     <unit id="conditionsUtilisation.regleDiffusion">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:131,136</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:135,140</note>
       </notes>
       <segment>
         <source> ne pas recopier ni diffuser les leçons, exercices, corrigés et PDF en dehors de votre usage personnel, sans l&apos;accord de JàngTech. </source>
@@ -4554,7 +4594,7 @@
     </unit>
     <unit id="conditionsUtilisation.donnees">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:136,137</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:140,141</note>
       </notes>
       <segment>
         <source>Vos données personnelles</source>
@@ -4562,7 +4602,7 @@
     </unit>
     <unit id="conditionsUtilisation.donneesRenvoi">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:138,141</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:142,145</note>
       </notes>
       <segment>
         <source> Les données que nous gardons, pourquoi, et vos droits sont expliqués dans la <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/confidentialite&quot;&gt;" dispEnd="&lt;/a&gt;">politique de confidentialité</pc>. Nous ne vendons pas vos données et il n&apos;y a pas de publicité ciblée. </source>
@@ -4570,7 +4610,7 @@
     </unit>
     <unit id="conditionsUtilisation.disponibilite">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:143,144</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:147,148</note>
       </notes>
       <segment>
         <source>Disponibilité du site</source>
@@ -4578,7 +4618,7 @@
     </unit>
     <unit id="conditionsUtilisation.disponibiliteTexte">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:145,150</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:149,154</note>
       </notes>
       <segment>
         <source> Le site peut être momentanément indisponible, par exemple pendant une mise à jour. Si la connexion coupe pendant un quiz, vos réponses sont gardées sur votre téléphone pour être envoyées plus tard. </source>
@@ -4586,7 +4626,7 @@
     </unit>
     <unit id="conditionsUtilisation.contact">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:150,151</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:154,155</note>
       </notes>
       <segment>
         <source>Nous contacter</source>
@@ -4594,7 +4634,7 @@
     </unit>
     <unit id="conditionsUtilisation.contactTexte">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:152,156</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:156,160</note>
       </notes>
       <segment>
         <source> Pour une question, un paiement ou une erreur dans un contenu : <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;lienWhatsapp&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;" dispEnd="&lt;/a&gt;">écrivez-nous sur WhatsApp</pc>. </source>
@@ -4602,7 +4642,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleter">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:156,158</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:160,162</note>
       </notes>
       <segment>
         <source>À compléter avant le lancement</source>
@@ -4610,7 +4650,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterEditeur">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:159,161</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:163,165</note>
       </notes>
       <segment>
         <source> qui édite JàngTech : nom, statut juridique, adresse et contact du responsable ; </source>
@@ -4618,7 +4658,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterRemboursement">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:162,164</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:166,168</note>
       </notes>
       <segment>
         <source> s&apos;il est possible d&apos;être remboursé, et dans quels cas ; </source>
@@ -4626,7 +4666,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterChangementCycle">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:165,168</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:169,172</note>
       </notes>
       <segment>
         <source> ce qui se passe quand un élève change de cycle pendant son Premium (le prix n&apos;est pas le même au collège) ; </source>
@@ -4634,7 +4674,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterNonRespect">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:169,171</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:173,175</note>
       </notes>
       <segment>
         <source> ce que JàngTech peut faire si les règles d&apos;utilisation ne sont pas respectées ; </source>
@@ -4642,7 +4682,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterContenus">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:172,174</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:176,178</note>
       </notes>
       <segment>
         <source> à qui appartiennent les contenus (leçons, exercices, corrigés) ; </source>
@@ -4650,7 +4690,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterModification">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:175,178</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:179,182</note>
       </notes>
       <segment>
         <source> comment les élèves sont prévenus quand ces conditions changent, et la date d&apos;entrée en vigueur ; </source>
@@ -4658,7 +4698,7 @@
     </unit>
     <unit id="conditionsUtilisation.aCompleterDroit">
       <notes>
-        <note category="location">src/app/features/legal/conditions-utilisation.ts:179,183</note>
+        <note category="location">src/app/features/legal/conditions-utilisation.ts:183,187</note>
       </notes>
       <segment>
         <source> le droit applicable et le tribunal compétent en cas de litige. </source>
@@ -4824,9 +4864,57 @@
         <source> supprimer vous-même votre compte depuis Mon compte : vos données personnelles, vos lectures et vos résultats sont alors effacés. </source>
       </segment>
     </unit>
+    <unit id="confidentialite.cookies">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:81,82</note>
+      </notes>
+      <segment>
+        <source>Cookies</source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.cookiesNecessaires">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:83,86</note>
+      </notes>
+      <segment>
+        <source> JàngTech utilise uniquement les cookies nécessaires à son fonctionnement : </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.cookieSession">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:87,89</note>
+      </notes>
+      <segment>
+        <source> un cookie de connexion, effacé après 2 heures sans activité ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.cookieSecurite">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:90,92</note>
+      </notes>
+      <segment>
+        <source> un cookie de sécurité, qui protège vos envois de formulaire ; </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.cookieResterConnecte">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:93,97</note>
+      </notes>
+      <segment>
+        <source> si vous cochez « Rester connecté » : un cookie qui vous garde connecté jusqu&apos;à 400 jours, effacé dès que vous vous déconnectez. </source>
+      </segment>
+    </unit>
+    <unit id="confidentialite.pasDeCookiePublicitaire">
+      <notes>
+        <note category="location">src/app/features/legal/confidentialite.ts:98,102</note>
+      </notes>
+      <segment>
+        <source> Il n&apos;y a ni cookie publicitaire ni mesure d&apos;audience. Les vidéos YouTube ne se chargent que si vous appuyez sur « Regarder la vidéo » ; les règles de YouTube s&apos;appliquent alors. </source>
+      </segment>
+    </unit>
     <unit id="confidentialite.preciserAvantLancement">
       <notes>
-        <note category="location">src/app/features/legal/confidentialite.ts:81,83</note>
+        <note category="location">src/app/features/legal/confidentialite.ts:102,104</note>
       </notes>
       <segment>
         <source>À préciser avant le lancement</source>
@@ -4834,7 +4922,7 @@
     </unit>
     <unit id="confidentialite.dureeConservationInformationsAbonnement">
       <notes>
-        <note category="location">src/app/features/legal/confidentialite.ts:84,86</note>
+        <note category="location">src/app/features/legal/confidentialite.ts:105,107</note>
       </notes>
       <segment>
         <source> la durée de conservation des informations d&apos;abonnement après la suppression d&apos;un compte ; </source>
@@ -4842,7 +4930,7 @@
     </unit>
     <unit id="confidentialite.lieuHebergementDonnees">
       <notes>
-        <note category="location">src/app/features/legal/confidentialite.ts:86,87</note>
+        <note category="location">src/app/features/legal/confidentialite.ts:107,108</note>
       </notes>
       <segment>
         <source>le lieu d&apos;hébergement des données ;</source>
@@ -4850,7 +4938,7 @@
     </unit>
     <unit id="confidentialite.coordonneesResponsableDonnees">
       <notes>
-        <note category="location">src/app/features/legal/confidentialite.ts:88,94</note>
+        <note category="location">src/app/features/legal/confidentialite.ts:109,115</note>
       </notes>
       <segment>
         <source> les coordonnées du responsable des données. </source>

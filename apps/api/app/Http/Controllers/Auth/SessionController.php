@@ -17,7 +17,9 @@ class SessionController extends Controller
 {
     public function store(ConnexionRequest $request): UtilisateurResource
     {
-        if (! Auth::guard('web')->attempt($request->identifiants())) {
+        // « Rester connecté » : la connexion survit aux longues pauses et à la fermeture du
+        // navigateur. Décochée (téléphone partagé) : fin après SESSION_LIFETIME sans activité.
+        if (! Auth::guard('web')->attempt($request->identifiants(), $request->boolean('rester_connecte'))) {
             // Message volontairement vague : on ne révèle pas si le compte existe.
             throw ValidationException::withMessages([
                 'identifiant' => 'Identifiant ou mot de passe incorrect.',

@@ -58,10 +58,18 @@ export class AuthService {
   }
 
   /** `identifiant` : numéro de téléphone ou adresse e-mail. */
-  async connecter(identifiant: string, password: string): Promise<void> {
+  /**
+   * resterConnecte : la session survit à la fermeture du navigateur et aux longues pauses
+   * (cookie « se souvenir de moi »). À décocher sur un téléphone partagé.
+   */
+  async connecter(identifiant: string, password: string, resterConnecte = true): Promise<void> {
     await this.preparerProtectionCsrf();
     const reponse = await firstValueFrom(
-      this.http.post<ReponseUtilisateur>('/api/connexion', { identifiant, password }),
+      this.http.post<ReponseUtilisateur>('/api/connexion', {
+        identifiant,
+        password,
+        rester_connecte: resterConnecte,
+      }),
     );
     this.utilisateurCourant.set(reponse.data);
   }

@@ -78,6 +78,27 @@ import { RouterLink } from '@angular/router';
         </li>
       </ul>
 
+      <h2 i18n="@@confidentialite.cookies">Cookies</h2>
+      <p i18n="@@confidentialite.cookiesNecessaires">
+        JàngTech utilise uniquement les cookies nécessaires à son fonctionnement :
+      </p>
+      <ul>
+        <li i18n="@@confidentialite.cookieSession">
+          un cookie de connexion, effacé après 2 heures sans activité ;
+        </li>
+        <li i18n="@@confidentialite.cookieSecurite">
+          un cookie de sécurité, qui protège vos envois de formulaire ;
+        </li>
+        <li i18n="@@confidentialite.cookieResterConnecte">
+          si vous cochez « Rester connecté » : un cookie qui vous garde connecté jusqu'à 400 jours,
+          effacé dès que vous vous déconnectez.
+        </li>
+      </ul>
+      <p i18n="@@confidentialite.pasDeCookiePublicitaire">
+        Il n'y a ni cookie publicitaire ni mesure d'audience. Les vidéos YouTube ne se chargent que
+        si vous appuyez sur « Regarder la vidéo » ; les règles de YouTube s'appliquent alors.
+      </p>
+
       <h2 i18n="@@confidentialite.preciserAvantLancement">À préciser avant le lancement</h2>
       <ul>
         <li i18n="@@confidentialite.dureeConservationInformationsAbonnement">

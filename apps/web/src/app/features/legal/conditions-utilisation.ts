@@ -55,6 +55,10 @@ import { CONTACT } from '../../core/contact';
           Donnez des informations exactes. Vous pouvez les corriger à tout moment dans
           <a routerLink="/mon-compte">Mon compte</a>.
         </li>
+        <li i18n="@@conditionsUtilisation.compteTelephonePartage">
+          Sur un téléphone ou un ordinateur partagé, décochez « Rester connecté » à la connexion et
+          déconnectez-vous après usage.
+        </li>
         <li i18n="@@conditionsUtilisation.compteMotDePasseOublie">
           Mot de passe oublié : écrivez-nous sur WhatsApp ; après vérification, nous vous donnons un
           nouveau mot de passe.

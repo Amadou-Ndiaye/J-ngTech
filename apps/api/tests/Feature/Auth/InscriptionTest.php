@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class InscriptionTest extends TestCase
@@ -41,7 +42,9 @@ class InscriptionTest extends TestCase
             ->assertJsonPath('data.prenom', 'Awa')
             ->assertJsonPath('data.telephone', '+221771234567')
             ->assertJsonPath('data.role', 'apprenant')
-            ->assertJsonMissingPath('data.password');
+            ->assertJsonMissingPath('data.password')
+            // Reste connecté sur son appareil, comme avec la case cochée à la connexion.
+            ->assertCookie(Auth::guard('web')->getRecallerName());
 
         $utilisateur = User::firstWhere('telephone', '+221771234567');
         $this->assertNotNull($utilisateur);

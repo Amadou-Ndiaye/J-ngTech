@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class SessionTest extends TestCase
@@ -26,6 +27,36 @@ class SessionTest extends TestCase
         ])->assertOk()->assertJsonPath('data.id', $utilisateur->id);
 
         $this->assertAuthenticatedAs($utilisateur, 'web');
+    }
+
+    /** Nom du cookie « se souvenir de moi » de Laravel. */
+    private function cookieResterConnecte(): string
+    {
+        return Auth::guard('web')->getRecallerName();
+    }
+
+    public function test_rester_connecte_coche_pose_le_cookie_de_longue_duree(): void
+    {
+        User::factory()->create(['telephone' => '+221771234567']);
+
+        $this->postJson('/api/connexion', [
+            'identifiant' => '771234567',
+            'password' => 'motdepasse1',
+            'rester_connecte' => true,
+        ])->assertOk()->assertCookie($this->cookieResterConnecte());
+    }
+
+    public function test_rester_connecte_decoche_pas_de_cookie_de_longue_duree(): void
+    {
+        User::factory()->create(['telephone' => '+221771234567']);
+
+        $this->postJson('/api/connexion', [
+            'identifiant' => '771234567',
+            'password' => 'motdepasse1',
+            'rester_connecte' => false,
+        ])->assertOk()->assertCookieMissing($this->cookieResterConnecte());
+
+        $this->assertAuthenticated('web');
     }
 
     public function test_connexion_avec_l_e_mail_quelle_que_soit_la_casse(): void

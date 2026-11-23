@@ -129,10 +129,12 @@ class ContenusAdminTest extends AdminTestCase
 
     public function test_reinitialiser_le_mot_de_passe_d_un_apprenant(): void
     {
-        $eleve = User::factory()->create();
+        $eleve = User::factory()->create(['remember_token' => 'ancien-jeton']);
 
         $this->putJson("/api/admin/utilisateurs/{$eleve->id}", ['nouveau_mot_de_passe' => 'nouveau123'])->assertOk();
         $this->assertTrue(Hash::check('nouveau123', $eleve->fresh()->password));
+        // Les appareils « restés connectés » avec l'ancien mot de passe sont déconnectés.
+        $this->assertNotSame('ancien-jeton', $eleve->fresh()->remember_token);
 
         $this->putJson("/api/admin/utilisateurs/{$eleve->id}", ['nouveau_mot_de_passe' => 'court'])
             ->assertJsonValidationErrors('nouveau_mot_de_passe');

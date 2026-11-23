@@ -21,7 +21,7 @@
       <p i18n="@@connexion.celuiVousAvezChoisi" id="identifiant-aide" class="aide">Celui que vous avez choisi en créant votre compte.</p>
       <p id="identifiant-erreur" class="erreur">
         @if (afficherErreurLocale('identifiant')) {
-          Saisissez votre numéro de téléphone ou votre adresse e-mail.
+          <ng-container i18n="@@connexion.saisissezIdentifiant">Saisissez votre numéro de téléphone ou votre adresse e-mail.</ng-container>
         } @else {
           {{ erreurs().champs['identifiant'] }}
         }
@@ -40,8 +40,18 @@
       />
       <p id="password-erreur" class="erreur">
         @if (afficherErreurLocale('password')) {
-          Saisissez votre mot de passe.
+          <ng-container i18n="@@connexion.saisissezMotDePasse">Saisissez votre mot de passe.</ng-container>
         }
+      </p>
+    </div>
+
+    <div class="champ">
+      <label class="choix">
+        <input type="checkbox" formControlName="resterConnecte" aria-describedby="rester-connecte-aide" />
+        <span i18n="@@connexion.resterConnecte">Rester connecté</span>
+      </label>
+      <p id="rester-connecte-aide" class="aide" i18n="@@connexion.resterConnecteAide">
+        Décochez sur un téléphone ou un ordinateur partagé.
       </p>
     </div>
 

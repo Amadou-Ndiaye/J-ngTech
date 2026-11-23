@@ -18,6 +18,8 @@ class ConnexionRequest extends FormRequest
         return [
             'identifiant' => ['required', 'string', 'max:191'],
             'password' => ['required', 'string'],
+            // Case « Rester connecté » (cookie « se souvenir de moi »).
+            'rester_connecte' => ['sometimes', 'boolean'],
         ];
     }
 

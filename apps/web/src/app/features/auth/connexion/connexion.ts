@@ -18,6 +18,8 @@ export class Connexion {
   protected readonly formulaire = inject(FormBuilder).nonNullable.group({
     identifiant: ['', Validators.required],
     password: ['', Validators.required],
+    // Coché par défaut : sur son téléphone, l'élève n'a pas à se reconnecter sans cesse.
+    resterConnecte: [true],
   });
 
   protected readonly envoiEnCours = signal(false);
@@ -33,8 +35,8 @@ export class Connexion {
     this.erreurs.set({ champs: {}, general: null });
 
     try {
-      const { identifiant, password } = this.formulaire.getRawValue();
-      await this.auth.connecter(identifiant, password);
+      const { identifiant, password, resterConnecte } = this.formulaire.getRawValue();
+      await this.auth.connecter(identifiant, password, resterConnecte);
       await this.router.navigate([this.auth.pageDArrivee()]);
     } catch (erreur) {
       this.erreurs.set(lireErreursApi(erreur));

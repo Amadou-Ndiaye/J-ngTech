@@ -31,7 +31,9 @@ class InscriptionController extends Controller
             'cgu_acceptees_at' => now(),
         ]);
 
-        Auth::guard('web')->login($utilisateur);
+        // Comme la case « Rester connecté » de la connexion, cochée par défaut : l'élève vient de
+        // créer son compte sur son propre appareil.
+        Auth::guard('web')->login($utilisateur, remember: true);
         $request->session()->regenerate();
 
         return (new UtilisateurResource($utilisateur))

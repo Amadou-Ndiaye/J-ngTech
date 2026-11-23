@@ -77,34 +77,22 @@
       <p>Passez au Premium quand vous voulez aller plus loin.</p>
     </header>
     <div class="grille grille--2 offres">
-      <article class="offre">
-        <h3>Gratuit</h3>
-        <p class="offre__sous-titre">Pour bien démarrer</p>
-        <ul class="coches">
-          <li>Toutes vos matières et le plan des chapitres</li>
-          <li>Les premières leçons de chaque chapitre</li>
-          <li>Des exercices pour vous entraîner</li>
-          <li>Votre progression et des conseils de révision</li>
-        </ul>
+      <app-carte-abonnement
+        titre="Gratuit"
+        sousTitre="Pour bien démarrer"
+        [points]="pointsGratuit"
+      >
         <a class="bouton bouton--secondaire" [routerLink]="lienDepart()">Commencer</a>
-      </article>
-      <article class="offre offre--premium">
-        <p class="offre__etiquette">Pour aller plus loin</p>
-        <h3>Premium</h3>
-        <p class="offre__sous-titre">Formule mensuelle ou annuelle</p>
-        <ul class="coches">
-          <li>Toutes les leçons, avec leurs vidéos et PDF</li>
-          <li>Tous les exercices</li>
-          <li>Le corrigé détaillé de chaque question</li>
-          <li>Paiement par mobile money (Wave, Orange Money…)</li>
-        </ul>
-        <a
-          class="bouton bouton--clair"
-          routerLink="/premium"
-        >
-          Découvrir Premium
-        </a>
-      </article>
+      </app-carte-abonnement>
+      <app-carte-abonnement
+        titre="Premium"
+        sousTitre="Formule mensuelle ou annuelle"
+        etiquette="Pour aller plus loin"
+        [points]="pointsPremium"
+        miseEnAvant
+      >
+        <a class="bouton bouton--clair" routerLink="/premium">Découvrir Premium</a>
+      </app-carte-abonnement>
     </div>
   </div>
 </section>

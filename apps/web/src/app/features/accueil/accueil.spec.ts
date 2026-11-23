@@ -225,6 +225,27 @@ describe('Accueil', () => {
     expect(page.querySelector('#titre-cours')).toBeNull();
   });
 
+  it('présente les offres Gratuit et Premium en cartes d’abonnement', async () => {
+    utilisateur.set(null);
+    const page = await afficher();
+    const offres = [...page.querySelectorAll('#offres app-carte-abonnement')];
+
+    expect(offres.map((o) => o.querySelector('h3')?.textContent?.trim())).toEqual([
+      'Gratuit',
+      'Premium',
+    ]);
+    expect(offres[1].classList).toContain('mise-en-avant');
+    expect(offres[1].querySelector('a')?.getAttribute('href')).toBe('/premium');
+  });
+
+  it('présente les trois cycles en cartes', async () => {
+    const page = await afficher();
+    const cycles = [...page.querySelectorAll('app-carte-cycle')];
+
+    expect(cycles.length).toBe(3);
+    expect(cycles[0].querySelector('a')?.getAttribute('href')).toBe('/college');
+  });
+
   it('propose de nous écrire sur WhatsApp', async () => {
     utilisateur.set(null);
     const page = await afficher();

@@ -51,10 +51,12 @@
   <h2>Les formules Premium</h2>
   <ul class="formules">
     @for (formule of formules; track formule.cle) {
-      <li class="formule">
-        <h3>{{ formule.nom }}</h3>
-        <p class="formule__prix">{{ libellePrix(formule.cle) }}</p>
-        <p class="aide">{{ formule.precision }}</p>
+      <li>
+        <app-carte-abonnement
+          [titre]="formule.nom"
+          [prix]="libellePrix(formule.cle)"
+          [sousTitre]="formule.precision"
+        />
       </li>
     }
   </ul>

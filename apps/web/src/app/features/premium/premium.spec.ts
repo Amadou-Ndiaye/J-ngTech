@@ -62,7 +62,9 @@ describe('Premium', () => {
   it("n'invente aucun prix", async () => {
     const page = await afficher(null);
 
-    const prix = [...page.querySelectorAll('.formule__prix')].map((p) => p.textContent?.trim());
+    const prix = [...page.querySelectorAll('app-carte-abonnement .prix')].map((p) =>
+      p.textContent?.trim(),
+    );
     expect(prix).toEqual(['Prix bientôt disponible', 'Prix bientôt disponible']);
   });
 

@@ -129,6 +129,29 @@ describe('Leçon', () => {
     );
   });
 
+  it('ne montre pas de vidéo si son identifiant YouTube est invalide', async () => {
+    service.lecon.mockResolvedValue({ ...LECON, video_youtube_id: 'pas-valide' });
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.querySelector('#titre-video')).toBeNull();
+    expect(element.querySelector('app-carte-video')).toBeNull();
+  });
+
+  it('présente la vidéo et chaque PDF dans leur propre carte', async () => {
+    service.lecon.mockResolvedValue({
+      ...LECON,
+      video_youtube_id: 'dQw4w9WgXcQ',
+      documents: [
+        { id: 4, titre: 'Fiche de révision', taille: 870_000 },
+        { id: 5, titre: 'Exercices', taille: 1_200_000 },
+      ],
+    });
+    const element: HTMLElement = (await afficher(Lecon)).nativeElement;
+
+    expect(element.querySelector('app-carte-video h3')?.textContent).toContain(LECON.titre);
+    expect(element.querySelectorAll('app-carte-pdf').length).toBe(2);
+  });
+
   it('propose d’ouvrir et de télécharger chaque PDF', async () => {
     service.lecon.mockResolvedValue({
       ...LECON,

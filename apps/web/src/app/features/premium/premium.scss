@@ -67,28 +67,6 @@ h2 {
   }
 }
 
-.formule {
-  padding: 1.25rem;
-  border: 1px solid var(--jt-bordure);
-  border-top: 4px solid var(--jt-vert);
-  border-radius: 1rem;
-
-  h3 {
-    margin: 0;
-  }
-
-  .aide {
-    margin: 0;
-  }
-}
-
-.formule__prix {
-  margin: 0.5rem 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--jt-vert-fonce);
-}
-
 .etapes {
   display: grid;
   gap: 0.5rem;

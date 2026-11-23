@@ -9,6 +9,7 @@ import { AccueilBanniere } from './accueil-banniere';
 import { AccueilCours } from './accueil-cours';
 import { AccueilParcours } from './accueil-parcours';
 import { AccueilTemoignages } from './accueil-temoignages';
+import { CarteAbonnement } from '../premium/carte-abonnement';
 
 type Couleur = 'vert' | 'bleu' | 'orange' | 'violet';
 
@@ -38,12 +39,27 @@ function libelle(nombre: number, singulier: string, pluriel: string): string {
     AccueilCours,
     AccueilParcours,
     AccueilTemoignages,
+    CarteAbonnement,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accueil.html',
   styleUrl: './accueil.scss',
 })
 export class Accueil {
+  protected readonly pointsGratuit = [
+    'Toutes vos matières et le plan des chapitres',
+    'Les premières leçons de chaque chapitre',
+    'Des exercices pour vous entraîner',
+    'Votre progression et des conseils de révision',
+  ];
+
+  protected readonly pointsPremium = [
+    'Toutes les leçons, avec leurs vidéos et PDF',
+    'Tous les exercices',
+    'Le corrigé détaillé de chaque question',
+    'Paiement par mobile money (Wave, Orange Money…)',
+  ];
+
   protected readonly auth = inject(AuthService);
   protected readonly contact = CONTACT;
 

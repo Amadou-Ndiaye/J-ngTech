@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { CONTACT, lienWhatsappAvecMessage } from '../../core/contact';
 import { COMPARAISON, Formule, libellePrix } from '../../core/offres';
+import { CarteAbonnement } from './carte-abonnement';
 
 /**
  * Page publique « Gratuit et Premium ».
@@ -12,7 +13,7 @@ import { COMPARAISON, Formule, libellePrix } from '../../core/offres';
  */
 @Component({
   selector: 'app-premium',
-  imports: [RouterLink],
+  imports: [RouterLink, CarteAbonnement],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './premium.html',
   styleUrl: './premium.scss',

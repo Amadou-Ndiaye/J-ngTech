@@ -21,7 +21,7 @@
 
     <app-contenu-riche [texte]="l.contenu" />
 
-    <app-medias-lecon [videoYoutubeId]="l.video_youtube_id" [documents]="l.documents" />
+    <app-medias-lecon [videoYoutubeId]="l.video_youtube_id" [documents]="l.documents" [titre]="l.titre" />
 
     @if (erreurAction(); as message) {
       <p class="alerte" role="alert">{{ message }}</p>

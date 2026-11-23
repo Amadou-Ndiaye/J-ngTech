@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { CsrfService } from '../../core/api/csrf.service';
-import { PageExercice, PageLecon, PageMatiere, ResultatExercice } from './apprentissage';
+import { PageExercice, PageLecon, PageMatiere, PageSujet, ResultatExercice } from './apprentissage';
 
 interface Reponse<T> {
   data: T;
@@ -21,6 +21,10 @@ export class ApprentissageService {
 
   async lecon(id: number): Promise<PageLecon> {
     return (await firstValueFrom(this.http.get<Reponse<PageLecon>>(`/api/lecons/${id}`))).data;
+  }
+
+  async sujet(id: number): Promise<PageSujet> {
+    return (await firstValueFrom(this.http.get<Reponse<PageSujet>>(`/api/sujets/${id}`))).data;
   }
 
   async terminerLecon(id: number): Promise<void> {

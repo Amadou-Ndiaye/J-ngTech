@@ -1,5 +1,11 @@
 import { tailleLisible } from '../../core/format/taille';
-import { ChampAdmin, ConfigRessource, OptionChoix, texte } from './ressource/ressource';
+import {
+  ChampAdmin,
+  ConfigRessource,
+  ElementAdmin,
+  OptionChoix,
+  texte,
+} from './ressource/ressource';
 
 /*
  * Pages d'administration des étapes 4 à 7 : contenus, exercices, utilisateurs,
@@ -14,6 +20,18 @@ const STATUTS: OptionChoix[] = [
 
 const libelleStatut = (valeur: string): string =>
   STATUTS.find((s) => s.valeur === valeur)?.libelle.split(' (')[0] ?? valeur;
+
+/** « 3e · Mathématiques », « Terminale · Physique · Série S2 », « Licence 1 · … · S1 ». */
+const libelleProgramme = (p: ElementAdmin): string =>
+  [
+    texte(p, 'niveau', 'libelle'),
+    texte(p, 'matiere', 'libelle'),
+    texte(p, 'serie', 'code') && `Série ${texte(p, 'serie', 'code')}`,
+    texte(p, 'filiere', 'libelle'),
+    texte(p, 'semestre') && `S${texte(p, 'semestre')}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
 const ouiNon = (valeur: unknown): string => (valeur ? 'Oui' : 'Non');
 
@@ -81,16 +99,7 @@ export const CHAPITRES: ConfigRessource = {
       obligatoire: true,
       options: {
         endpoint: 'programmes',
-        libelle: (p) =>
-          [
-            texte(p, 'niveau', 'libelle'),
-            texte(p, 'matiere', 'libelle'),
-            texte(p, 'serie', 'code') && `Série ${texte(p, 'serie', 'code')}`,
-            texte(p, 'filiere', 'libelle'),
-            texte(p, 'semestre') && `S${texte(p, 'semestre')}`,
-          ]
-            .filter(Boolean)
-            .join(' · '),
+        libelle: libelleProgramme,
       },
     },
     { cle: 'titre', libelle: 'Titre', type: 'texte', obligatoire: true },
@@ -250,6 +259,70 @@ export const DOCUMENTS: ConfigRessource = {
       obligatoire: true,
       aide: 'À la modification, laissez vide pour garder le fichier actuel.',
     },
+  ],
+};
+
+const PDF_SUJET = {
+  type: 'fichier',
+  accepte: 'application/pdf,.pdf',
+  aide: 'PDF de 10 Mo au maximum. À la modification, laissez vide pour garder le fichier actuel.',
+} as const;
+
+export const SUJETS: ConfigRessource = {
+  titre: 'Sujets d’examen',
+  singulier: 'sujet',
+  endpoint: 'sujets',
+  description:
+    'Sujets d’entraînement au BFEM, au baccalauréat ou aux examens semestriels, toujours réservés au Premium. L’énoncé (texte ou PDF) est obligatoire ; le corrigé ne s’affiche que lorsque l’élève le demande. N’utilisez que des sujets dont vous avez le droit de vous servir.',
+  nomElement: (s) => texte(s, 'titre'),
+  colonnes: [
+    { libelle: 'Matière', valeur: (s) => texte(s, 'programme') },
+    { libelle: 'Ordre', valeur: (s) => texte(s, 'ordre') },
+    { libelle: 'Sujet', valeur: (s) => texte(s, 'titre') },
+    {
+      libelle: 'PDF',
+      valeur: (s) =>
+        [s['enonce_pdf_taille'] && 'énoncé', s['corrige_pdf_taille'] && 'corrigé']
+          .filter(Boolean)
+          .join(', ') || '—',
+    },
+    { libelle: 'Statut', valeur: (s) => libelleStatut(texte(s, 'statut')) },
+    { libelle: 'Publié', valeur: (s) => ouiNon(s['publie']) },
+  ],
+  champs: [
+    {
+      cle: 'programme_id',
+      libelle: 'Matière du programme',
+      type: 'choix',
+      obligatoire: true,
+      options: { endpoint: 'programmes', libelle: libelleProgramme },
+    },
+    {
+      cle: 'titre',
+      libelle: 'Titre',
+      type: 'texte',
+      obligatoire: true,
+      aide: 'Ex. « BFEM 2024 – Mathématiques », « Sujet type n° 1 ».',
+    },
+    ORDRE,
+    {
+      cle: 'duree_minutes',
+      libelle: 'Durée de l’épreuve (en minutes)',
+      type: 'nombre',
+      min: 5,
+      max: 600,
+    },
+    {
+      cle: 'enonce',
+      libelle: 'Énoncé (texte)',
+      type: 'texte-long',
+      lignes: 10,
+      aide: 'Même écriture que les leçons (formules entre $…$). Facultatif si l’énoncé est en PDF.',
+    },
+    { cle: 'fichier_enonce', libelle: 'Énoncé (PDF)', ...PDF_SUJET },
+    { cle: 'corrige', libelle: 'Corrigé (texte)', type: 'texte-long', lignes: 10 },
+    { cle: 'fichier_corrige', libelle: 'Corrigé (PDF)', ...PDF_SUJET },
+    ...CHAMPS_STATUT.filter((c) => c.cle !== 'premium'),
   ],
 };
 

@@ -23,7 +23,7 @@ import { DocumentLecon } from './apprentissage';
         <p class="actions">
           <a
             class="action"
-            [href]="'/api/documents/' + d.id"
+            [href]="adresse()"
             target="_blank"
             rel="noopener"
             [attr.aria-label]="'Ouvrir ' + d.titre + ' (nouvel onglet)'"
@@ -31,7 +31,7 @@ import { DocumentLecon } from './apprentissage';
           >
           <a
             class="action action--pleine"
-            [href]="'/api/documents/' + d.id + '?telecharger=1'"
+            [href]="adresse() + '?telecharger=1'"
             download
             [attr.aria-label]="'Télécharger ' + d.titre"
             >Télécharger</a
@@ -143,6 +143,11 @@ import { DocumentLecon } from './apprentissage';
 })
 export class CartePdf {
   readonly document = input.required<DocumentLecon>();
+  /** Adresse du PDF ; par défaut, celle d'un document de leçon. */
+  readonly lien = input<string>();
+  protected readonly adresse = computed(
+    () => this.lien() ?? `/api/documents/${this.document().id}`,
+  );
 
   protected readonly taille = computed(() => tailleLisible(this.document().taille));
 }

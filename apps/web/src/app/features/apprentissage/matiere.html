@@ -98,6 +98,36 @@
         }
       </section>
     }
+
+    @if (m.sujets.length > 0) {
+      <section class="carte" aria-labelledby="sujets-examen">
+        <h2 id="sujets-examen">S'entraîner au {{ m.examen }}</h2>
+        @if (!m.premium_actif) {
+          <p>
+            Des sujets d'examen avec leur corrigé, réservés aux abonnés Premium.
+            <a routerLink="/premium">Découvrir le Premium</a>
+          </p>
+        }
+        <ul class="liste-contenus">
+          @for (sujet of m.sujets; track sujet.id) {
+            <li>
+              @if (sujet.ouvert) {
+                <a [routerLink]="['/sujets', sujet.id]">{{ sujet.titre }}</a>
+              } @else {
+                <span>🔒 {{ sujet.titre }}</span>
+                <a class="badge badge--premium" routerLink="/premium">Premium</a>
+              }
+              @if (sujet.duree_minutes) {
+                <span class="badge">{{ duree(sujet.duree_minutes) }}</span>
+              }
+              @if (sujet.statut !== 'valide') {
+                <span class="badge">{{ libelleStatut(sujet.statut) }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
   } @else {
     <p role="status">Chargement…</p>
   }

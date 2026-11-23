@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { dureeLisible } from '../../core/format/duree';
 import { PageMatiere, libelleMaitrise, libelleStatut } from './apprentissage';
 import { ApprentissageService } from './apprentissage.service';
 import { ErreurContenu, lireErreurContenu } from './erreur-contenu';
@@ -30,6 +31,7 @@ export class Matiere {
   protected readonly erreur = signal<ErreurContenu | null>(null);
   protected readonly libelleMaitrise = libelleMaitrise;
   protected readonly libelleStatut = libelleStatut;
+  protected readonly duree = dureeLisible;
 
   constructor() {
     effect(() => {

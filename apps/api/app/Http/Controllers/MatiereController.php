@@ -6,6 +6,7 @@ use App\Models\Chapitre;
 use App\Models\Exercice;
 use App\Models\Lecon;
 use App\Models\Programme;
+use App\Models\Sujet;
 use App\Services\AccesContenu;
 use App\Services\Progression;
 use Illuminate\Http\JsonResponse;
@@ -28,7 +29,7 @@ class MatiereController extends Controller
 
         $progression = new Progression($utilisateur);
         $lectures = $utilisateur->lectures()->pluck('terminee_at', 'lecon_id');
-        $programme->load(['matiere', 'niveau', 'chapitres']);
+        $programme->load(['matiere', 'niveau.cycle', 'chapitres']);
         $score = $progression->scoreMatiere($programme);
 
         return response()->json(['data' => [
@@ -39,6 +40,15 @@ class MatiereController extends Controller
             'credits' => $programme->credits,
             'ue' => $programme->uniteEnseignement?->intitule(),
             'premium_actif' => $acces->toutOuvert(),
+            // Sujets d'entraînement : titres visibles par tous, ouverts au Premium seulement.
+            'examen' => Sujet::examen($programme->niveau->cycle->code),
+            'sujets' => $programme->sujets()->where('publie', true)->get()->map(fn (Sujet $sujet) => [
+                'id' => $sujet->id,
+                'titre' => $sujet->titre,
+                'duree_minutes' => $sujet->duree_minutes,
+                'statut' => $sujet->statut,
+                'ouvert' => $acces->toutOuvert(),
+            ]),
             'score' => $score,
             'maitrise' => $progression->maitrise($score),
             'chapitres' => $programme->chapitres->map(function (Chapitre $chapitre) use ($acces, $progression, $lectures) {

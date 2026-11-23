@@ -68,6 +68,12 @@ class Programme extends Model
         return implode(' · ', $morceaux);
     }
 
+    /** @return HasMany<Sujet, $this> */
+    public function sujets(): HasMany
+    {
+        return $this->hasMany(Sujet::class)->orderBy('ordre')->orderBy('id');
+    }
+
     /** @return HasMany<Chapitre, $this> */
     public function chapitres(): HasMany
     {

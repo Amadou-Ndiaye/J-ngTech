@@ -34,6 +34,30 @@ export interface ChapitreMatiere {
   exercices: ExerciceResume[];
 }
 
+/** Sujet d'entraînement à l'examen (toujours Premium). */
+export interface SujetResume {
+  id: number;
+  titre: string;
+  duree_minutes: number | null;
+  statut: Statut;
+  ouvert: boolean;
+}
+
+export interface PageSujet {
+  id: number;
+  titre: string;
+  /** « BFEM », « baccalauréat » ou « examens semestriels ». */
+  examen: string;
+  duree_minutes: number | null;
+  enonce: string | null;
+  enonce_pdf: { taille: number } | null;
+  corrige: string | null;
+  corrige_pdf: { taille: number } | null;
+  statut: Statut;
+  source: string | null;
+  matiere: { programme_id: number; libelle: string; niveau: string };
+}
+
 export interface PageMatiere {
   id: number;
   matiere: string;
@@ -43,6 +67,8 @@ export interface PageMatiere {
   /** Supérieur : intitulé de l'UE, ex. « UE1 – Mathématiques fondamentales ». */
   ue?: string | null;
   premium_actif: boolean;
+  examen: string;
+  sujets: SujetResume[];
   score: number | null;
   maitrise: Maitrise;
   chapitres: ChapitreMatiere[];

@@ -3,11 +3,12 @@ import { Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { PageExercice, PageLecon, PageMatiere, ResultatExercice } from './apprentissage';
+import { PageExercice, PageLecon, PageMatiere, PageSujet, ResultatExercice } from './apprentissage';
 import { ApprentissageService } from './apprentissage.service';
 import { Exercice } from './exercice';
 import { Lecon } from './lecon';
 import { Matiere } from './matiere';
+import { Sujet } from './sujet';
 
 async function stabiliser<T>(fixture: ComponentFixture<T>): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve));
@@ -21,6 +22,7 @@ const service = {
   lecon: vi.fn<(id: number) => Promise<PageLecon>>(),
   terminerLecon: vi.fn<(id: number) => Promise<void>>(),
   exercice: vi.fn<(id: number) => Promise<PageExercice>>(),
+  sujet: vi.fn<(id: number) => Promise<PageSujet>>(),
   repondre: vi.fn<(id: number, r: Record<number, number>) => Promise<ResultatExercice>>(),
 };
 
@@ -244,6 +246,16 @@ describe('Matière', () => {
       semestre: null,
       credits: null,
       premium_actif: false,
+      examen: 'BFEM',
+      sujets: [
+        {
+          id: 3,
+          titre: 'Sujet type n° 1',
+          duree_minutes: 120,
+          statut: 'demonstration',
+          ouvert: false,
+        },
+      ],
       score: 40,
       maitrise: 'a_revoir',
       chapitres: [
@@ -297,5 +309,70 @@ describe('Matière', () => {
     expect(element.textContent).toContain('Dernier score : 40 %');
     expect(element.textContent).toContain('▶ Vidéo');
     expect(element.textContent).toContain('PDF ×2');
+  });
+
+  it('liste les sujets d’examen, verrouillés sans Premium', async () => {
+    const element: HTMLElement = (await afficher(Matiere)).nativeElement;
+    const section = element.querySelector('[aria-labelledby="sujets-examen"]')!;
+
+    expect(section.querySelector('h2')?.textContent).toContain('au BFEM');
+    expect(section.textContent).toContain('🔒 Sujet type n° 1');
+    expect(section.textContent).toContain('2 h');
+    expect(section.querySelector('a[href="/sujets/3"]')).toBeNull();
+    expect(section.querySelector('a[href="/premium"]')).not.toBeNull();
+  });
+});
+
+const SUJET: PageSujet = {
+  id: 7,
+  titre: 'Sujet type n° 1',
+  examen: 'BFEM',
+  duree_minutes: 90,
+  enonce: 'Résoudre $2x + 3 = 7$.',
+  enonce_pdf: null,
+  corrige: 'La solution est $x = 2$.',
+  corrige_pdf: { taille: 2048 },
+  statut: 'demonstration',
+  source: null,
+  matiere: { programme_id: 4, libelle: 'Mathématiques', niveau: '3e' },
+};
+
+describe('Sujet', () => {
+  it('montre l’énoncé et ne dévoile le corrigé qu’à la demande', async () => {
+    service.sujet.mockReset().mockResolvedValue(SUJET);
+    const fixture = await afficher(Sujet);
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(service.sujet).toHaveBeenCalledWith(7);
+    expect(element.querySelector('h1')?.textContent).toContain('Sujet type n° 1');
+    expect(element.textContent).toContain('Entraînement au BFEM');
+    expect(element.textContent).toContain('Durée : 1 h 30');
+    expect(element.textContent).not.toContain('La solution est');
+
+    const bouton = [...element.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Voir le corrigé'),
+    )!;
+    expect(bouton.getAttribute('aria-expanded')).toBe('false');
+    bouton.click();
+    await stabiliser(fixture);
+
+    expect(bouton.getAttribute('aria-expanded')).toBe('true');
+    expect(element.textContent).toContain('La solution est');
+    expect(
+      element.querySelector('a[href="/api/sujets/7/pdf/corrige?telecharger=1"]'),
+    ).not.toBeNull();
+  });
+
+  it('invite à passer au Premium si le sujet est réservé', async () => {
+    service.sujet.mockReset().mockRejectedValue(
+      new HttpErrorResponse({
+        status: 403,
+        error: { message: 'Ce contenu est réservé aux abonnés Premium.', premium: true },
+      }),
+    );
+    const element: HTMLElement = (await afficher(Sujet)).nativeElement;
+
+    expect(element.querySelector('h1')?.textContent).toContain('Sujet réservé au Premium');
+    expect(element.querySelector('a[href="/premium"]')).not.toBeNull();
   });
 });

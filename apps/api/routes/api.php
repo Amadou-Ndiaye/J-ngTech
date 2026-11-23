@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\QuestionFrequenteAdminController;
 use App\Http\Controllers\Admin\ReglageController;
 use App\Http\Controllers\Admin\SerieController;
 use App\Http\Controllers\Admin\StatistiquesController;
+use App\Http\Controllers\Admin\SujetAdminController;
 use App\Http\Controllers\Admin\TemoignageAdminController;
 use App\Http\Controllers\Admin\UniteEnseignementController;
 use App\Http\Controllers\Admin\UtilisateurController;
@@ -35,6 +36,7 @@ use App\Http\Controllers\MatiereController as MatiereApprenantController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ParcoursController;
 use App\Http\Controllers\QuestionsFrequentesController;
+use App\Http\Controllers\SujetController;
 use App\Http\Controllers\TemoignagesController;
 use App\Http\Middleware\EstAdmin;
 use App\Http\Middleware\SeulementVisiteur;
@@ -93,6 +95,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/lecons/{lecon}', [LeconController::class, 'show'])->name('lecon');
     Route::post('/lecons/{lecon}/terminee', [LeconController::class, 'terminer'])->name('lecon.terminee');
     Route::get('/documents/{document}', DocumentController::class)->name('document');
+    Route::get('/sujets/{sujet}', [SujetController::class, 'show'])->name('sujet');
+    Route::get('/sujets/{sujet}/pdf/{piece}', [SujetController::class, 'pdf'])->name('sujet.pdf');
     Route::get('/exercices/{exercice}', [ExerciceController::class, 'show'])->name('exercice');
     Route::post('/exercices/{exercice}/tentatives', [ExerciceController::class, 'repondre'])
         ->middleware('throttle:60,1')
@@ -128,6 +132,8 @@ Route::middleware(['auth:sanctum', EstAdmin::class])
         Route::apiResource('abonnements', AbonnementController::class)->parameters(['abonnements' => 'id'])->except('show');
         Route::apiResource('questions-frequentes', QuestionFrequenteAdminController::class)
             ->parameters(['questions-frequentes' => 'id'])->except('show');
+        Route::apiResource('sujets', SujetAdminController::class)
+            ->parameters(['sujets' => 'id'])->except('show');
         Route::apiResource('unites-enseignement', UniteEnseignementController::class)
             ->parameters(['unites-enseignement' => 'id'])->except('show');
         Route::apiResource('temoignages', TemoignageAdminController::class)

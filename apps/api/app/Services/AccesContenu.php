@@ -7,6 +7,7 @@ use App\Models\Exercice;
 use App\Models\Lecon;
 use App\Models\Programme;
 use App\Models\Reglage;
+use App\Models\Sujet;
 use App\Models\User;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Collection;
@@ -99,6 +100,12 @@ class AccesContenu
     public function autoriserExercice(Exercice $exercice): void
     {
         $this->autoriser($exercice->publie, $exercice->chapitre->programme, fn () => $this->exerciceOuvert($exercice));
+    }
+
+    /** Sujets d'entraînement aux examens : réservés au Premium. */
+    public function autoriserSujet(Sujet $sujet): void
+    {
+        $this->autoriser($sujet->publie, $sujet->programme, fn () => $this->toutOuvert);
     }
 
     private function autoriser(bool $publie, Programme $programme, callable $ouvert): void

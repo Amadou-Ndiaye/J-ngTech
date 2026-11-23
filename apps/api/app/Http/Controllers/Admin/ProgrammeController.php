@@ -9,6 +9,7 @@ use App\Models\Programme;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Validation\ValidationException;
 
 class ProgrammeController extends Controller
 {
@@ -46,6 +47,11 @@ class ProgrammeController extends Controller
 
     public function destroy(Programme $programme): Response
     {
+        if ($programme->sujets()->exists()) {
+            throw ValidationException::withMessages([
+                'programme' => 'Cette matière a des sujets d’entraînement : supprimez-les d’abord (page « Sujets d’examen »).',
+            ]);
+        }
         $programme->delete();
 
         return response()->noContent();

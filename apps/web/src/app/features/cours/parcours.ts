@@ -24,7 +24,7 @@ export interface Parcours {
   examen: string;
   /** Points forts propres au parcours. */
   points: readonly { titre: string; texte: string }[];
-  /** Fichier de public/images, à remplacer par une photo (400 × 220). */
+  /** Photo dans public/images (800 × 440) : voir docs/photos.md pour la changer. */
   image: string;
 }
 
@@ -54,7 +54,7 @@ export const PARCOURS: readonly Parcours[] = [
         texte: $localize`:@@parcours.savoirQuelsChapitresRevoir:Savoir quels chapitres revoir avant l’examen.`,
       },
     ],
-    image: 'images/college.svg',
+    image: 'images/college.webp',
   },
   {
     slug: 'lycee',
@@ -85,7 +85,7 @@ export const PARCOURS: readonly Parcours[] = [
         texte: $localize`:@@parcours.suivreSaMaitriseChapitre:Suivre sa maîtrise chapitre par chapitre.`,
       },
     ],
-    image: 'images/lycee.svg',
+    image: 'images/lycee.webp',
   },
   {
     slug: 'universite',
@@ -112,6 +112,6 @@ export const PARCOURS: readonly Parcours[] = [
         texte: $localize`:@@parcours.revisezQuandVousVoulez:Révisez quand vous voulez, sur votre téléphone.`,
       },
     ],
-    image: 'images/universite.svg',
+    image: 'images/universite.webp',
   },
 ];

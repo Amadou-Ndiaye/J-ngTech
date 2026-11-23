@@ -42,7 +42,7 @@ export const COMPARAISON: LigneComparaison[] = [
     premium: true,
   },
   {
-    element: 'Leçons (texte, vidéos, PDF)',
+    element: $localize`:@@offres.leconsContenus:Leçons (texte, schémas, vidéos, PDF)`,
     gratuit: $localize`:@@offres.premieresChaqueChapitre:Les premières de chaque chapitre`,
     premium: $localize`:@@offres.toutes:Toutes`,
   },

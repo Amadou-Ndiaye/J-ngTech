@@ -30,11 +30,11 @@ const NOMS_CYCLES = Object.fromEntries(CYCLES.map((c) => [c.code, c.nom])) as Re
   string
 >;
 
-/** Image de chaque cycle (public/images) : à remplacer par une photo (400 × 220). */
+/** Photo de chaque cycle (public/images, 800 × 440) : voir docs/photos.md pour la changer. */
 export const IMAGES: Record<CodeCycle, string> = {
-  moyen: 'images/college.svg',
-  secondaire: 'images/lycee.svg',
-  superieur: 'images/universite.svg',
+  moyen: 'images/college.webp',
+  secondaire: 'images/lycee.webp',
+  superieur: 'images/universite.webp',
 };
 
 export function pluriel(n: number, mot: string): string {

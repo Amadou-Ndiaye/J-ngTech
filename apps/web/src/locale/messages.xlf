@@ -616,6 +616,14 @@
         <source>Plan complet de chaque matière</source>
       </segment>
     </unit>
+    <unit id="offres.leconsContenus">
+      <notes>
+        <note category="location">src/app/core/offres.ts:45</note>
+      </notes>
+      <segment>
+        <source>Leçons (texte, schémas, vidéos, PDF)</source>
+      </segment>
+    </unit>
     <unit id="offres.premieresChaqueChapitre">
       <notes>
         <note category="location">src/app/core/offres.ts:46</note>
@@ -1125,12 +1133,12 @@
         <source>Pensé pour le téléphone</source>
       </segment>
     </unit>
-    <unit id="accueilBanniere.eleveReviseSesLecons">
+    <unit id="accueilBanniere.eleveLitDevantClasse">
       <notes>
         <note category="location">src/app/features/accueil/accueil-banniere.html:53</note>
       </notes>
       <segment>
-        <source>Un élève révise ses leçons sur son téléphone</source>
+        <source>Une élève lit son livre devant sa classe</source>
       </segment>
     </unit>
     <unit id="accueilCours.plusSuivis">

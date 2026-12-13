@@ -46,6 +46,20 @@ class SessionTest extends TestCase
         ])->assertOk()->assertCookie($this->cookieResterConnecte());
     }
 
+    public function test_rester_connecte_dure_10_mois(): void
+    {
+        User::factory()->create(['telephone' => '+221771234567']);
+
+        $cookie = $this->postJson('/api/connexion', [
+            'identifiant' => '771234567',
+            'password' => 'motdepasse1',
+            'rester_connecte' => true,
+        ])->getCookie($this->cookieResterConnecte(), decrypt: false);
+
+        $jours = (int) round(($cookie->getExpiresTime() - time()) / 86400);
+        $this->assertSame(300, $jours);
+    }
+
     public function test_rester_connecte_decoche_pas_de_cookie_de_longue_duree(): void
     {
         User::factory()->create(['telephone' => '+221771234567']);

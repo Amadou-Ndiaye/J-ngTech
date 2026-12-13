@@ -41,6 +41,9 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            // Case « Rester connecté » : 10 mois (une année scolaire), en minutes.
+            // Décision du 23/11/2026 ; au-delà, l'élève se reconnecte.
+            'remember' => 300 * 24 * 60,
         ],
     ],
 

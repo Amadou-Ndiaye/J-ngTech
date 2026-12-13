@@ -13,6 +13,7 @@ describe('Politique de confidentialité', () => {
     const titre = [...page.querySelectorAll('h2')].find((h) => h.textContent?.trim() === 'Cookies');
     expect(titre).toBeDefined();
     expect(page.textContent).toContain('Rester connecté');
+    expect(page.textContent).toContain('10 mois');
     expect(page.textContent).toContain('ni cookie publicitaire ni mesure d');
   });
 });

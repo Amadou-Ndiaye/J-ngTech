@@ -90,7 +90,7 @@ import { RouterLink } from '@angular/router';
           un cookie de sécurité, qui protège vos envois de formulaire ;
         </li>
         <li i18n="@@confidentialite.cookieResterConnecte">
-          si vous cochez « Rester connecté » : un cookie qui vous garde connecté jusqu'à 400 jours,
+          si vous cochez « Rester connecté » : un cookie qui vous garde connecté jusqu'à 10 mois,
           effacé dès que vous vous déconnectez.
         </li>
       </ul>
